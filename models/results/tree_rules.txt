@@ -1,0 +1,10 @@
+|--- application_name=S1-AP <= 0.50
+|   |--- server=E-AMF1 <= 0.50
+|   |   |--- weights: [5434.87, 4307.17] class: False
+|   |--- server=E-AMF1 >  0.50
+|   |   |--- weights: [20.19, 348.31] class: True
+|--- application_name=S1-AP >  0.50
+|   |--- device_interface_type=N1 <= 0.50
+|   |   |--- weights: [28.69, 0.00] class: False
+|   |--- device_interface_type=N1 >  0.50
+|   |   |--- weights: [72.25, 900.51] class: True

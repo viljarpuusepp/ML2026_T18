@@ -1,0 +1,4 @@
+method,rows_removed,pct_rows_removed,suspicious_removed,suspicious_total,normal_removed,precision,recall,f1,pct_seconds_kept,pct_10s_windows_kept,validation_f1,max_depth,threshold,test_pr_auc
+A: network attributes,87,1.8,87,235,0,1.0,0.37,0.54,94.7,94.3,0.391,2,0.55,0.402
+B: attributes + per-second,13,0.3,13,235,0,1.0,0.055,0.105,99.1,99.2,0.391,2,0.7,0.115
+C: attributes + per-second + geometry,450,9.4,18,235,432,0.04,0.077,0.053,81.3,82.5,0.325,4,0.55,0.099
