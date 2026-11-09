@@ -1,0 +1,10 @@
+|--- dist_prev_m <= 18298.43
+|   |--- weights: [11078.00, 0.00] class: False
+|--- dist_prev_m >  18298.43
+|   |--- speed_prev_kmh <= 1221034.31
+|   |   |--- dist_prev3_m <= 48691.55
+|   |   |   |--- weights: [14.00, 0.00] class: False
+|   |   |--- dist_prev3_m >  48691.55
+|   |   |   |--- weights: [4.00, 1.00] class: False
+|   |--- speed_prev_kmh >  1221034.31
+|   |   |--- weights: [0.00, 15.00] class: True

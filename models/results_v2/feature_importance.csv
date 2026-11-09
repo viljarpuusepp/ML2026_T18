@@ -1,0 +1,12 @@
+feature_set,feature,importance
+A,server=W-AMF2,0.7285
+A,message_name=5GMM-SEC-MODE-CNTRL,0.256
+A,message_name=NsmfPDUSession_RetrieveSMContext,0.0096
+A,cell_updated_flag=missing,0.0047
+A,message_name=5GMM-REG-MOBILITY,0.0012
+B,dist_to_sec_median_m,0.9769
+B,spread_in_sec_m,0.0124
+B,cell_share_in_sec,0.0107
+C,speed_prev_kmh,0.4957
+C,dist_prev_m,0.4946
+C,dist_prev3_m,0.0097

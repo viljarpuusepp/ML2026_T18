@@ -2,6 +2,9 @@
 
 Owner: Ibrahim Alibayov (feature engineering, rule-based baseline)
 
+> Newer model on ground truth v2 with context features (with and without sorting):
+> see [README_context_v2.md](README_context_v2.md).
+
 ## What it does
 Trains a shallow **Decision Tree** that predicts whether a record is `suspicious`
 (ground truth v1) using **only attributes a database can read on unsorted data**.
