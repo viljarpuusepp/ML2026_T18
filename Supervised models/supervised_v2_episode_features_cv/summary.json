@@ -1,0 +1,83 @@
+{
+  "input": "C:\\Run\\ut\\Machine Learning\\ReachU\\ground_truth_v2_labeled.csv",
+  "input_sha256": "19728e734b318658be4e42e4c6039d0fe39b36228e5baf17154e6561e19c0788",
+  "split": "five expanding file-order folds by episode",
+  "features": [
+    "log_prev_center_m",
+    "log_next_center_m",
+    "log_prev_separation_m",
+    "log_next_separation_m",
+    "log_bridge_separation_m",
+    "overlap_prev",
+    "overlap_next",
+    "support_before",
+    "support_after",
+    "log_episode_size",
+    "log_duration_s",
+    "duration_invalid",
+    "log_prev_gap_s",
+    "log_next_gap_s",
+    "prev_gap_nonpositive",
+    "next_gap_nonpositive",
+    "log_prev_speed_kmh",
+    "log_next_speed_kmh",
+    "log_radius_m"
+  ],
+  "threshold": 0.5,
+  "models": [
+    {
+      "model": "categorical_naive_bayes",
+      "evaluated_rows": 13602,
+      "evaluated_suspicious": 58,
+      "TP": 32,
+      "FP": 61,
+      "FN": 26,
+      "TN": 13483,
+      "precision": 0.34408602150537637,
+      "recall": 0.5517241379310345,
+      "f1": 0.423841059602649,
+      "accuracy": 0.9936038817820909
+    },
+    {
+      "model": "random_forest",
+      "evaluated_rows": 13602,
+      "evaluated_suspicious": 58,
+      "TP": 46,
+      "FP": 117,
+      "FN": 12,
+      "TN": 13427,
+      "precision": 0.2822085889570552,
+      "recall": 0.7931034482758621,
+      "f1": 0.416289592760181,
+      "accuracy": 0.9905161005734451
+    },
+    {
+      "model": "episode_tree",
+      "evaluated_rows": 13602,
+      "evaluated_suspicious": 58,
+      "TP": 55,
+      "FP": 390,
+      "FN": 3,
+      "TN": 13154,
+      "precision": 0.12359550561797752,
+      "recall": 0.9482758620689655,
+      "f1": 0.21868787276341947,
+      "accuracy": 0.9711071901191002
+    },
+    {
+      "model": "knn",
+      "evaluated_rows": 13602,
+      "evaluated_suspicious": 58,
+      "TP": 3,
+      "FP": 5,
+      "FN": 55,
+      "TN": 13539,
+      "precision": 0.375,
+      "recall": 0.05172413793103448,
+      "f1": 0.09090909090909091,
+      "accuracy": 0.9955888839876489
+    }
+  ],
+  "initial_unscored_rows": 2273,
+  "note": "Offline features use future context within each block; same journey, no independent validation."
+}

@@ -1,0 +1,29 @@
+{
+  "input": "C:\\Run\\ut\\Machine Learning\\ReachU\\ground_truth_v2_labeled.csv",
+  "input_sha256": "19728e734b318658be4e42e4c6039d0fe39b36228e5baf17154e6561e19c0788",
+  "training_input": "C:\\Run\\ut\\Machine Learning\\ReachU\\ground_truth_v2_labeled.csv",
+  "training_sha256": "19728e734b318658be4e42e4c6039d0fe39b36228e5baf17154e6561e19c0788",
+  "model_source": null,
+  "same_content_as_training": true,
+  "sklearn_version": "1.9.1",
+  "threshold": 0.5,
+  "records": 15875,
+  "models": {
+    "categorical_naive_bayes": {
+      "flagged": 703,
+      "retained": 15172
+    },
+    "random_forest": {
+      "flagged": 291,
+      "retained": 15584
+    },
+    "episode_tree": {
+      "flagged": 1209,
+      "retained": 14666
+    },
+    "knn": {
+      "flagged": 62,
+      "retained": 15813
+    }
+  }
+}
