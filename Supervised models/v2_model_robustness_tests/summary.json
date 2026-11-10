@@ -1,0 +1,27 @@
+{
+  "bootstrap_replicates": 1000,
+  "seed": 42,
+  "block_lengths_episodes": [
+    10,
+    25,
+    50
+  ],
+  "out_of_fold_rows": 13602,
+  "fully_scored_positive_runs": 13,
+  "positive_runs_all": 23,
+  "leave_one_run_buffer_episodes": 4,
+  "threshold_grid": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "threshold_selection": "training-only inner validation F1; default 0.5 if no detectable validation positives; higher threshold on ties",
+  "notes": "All analyses use the same journey; retrospective features; v2 endpoint labels not independent physical truth."
+}
