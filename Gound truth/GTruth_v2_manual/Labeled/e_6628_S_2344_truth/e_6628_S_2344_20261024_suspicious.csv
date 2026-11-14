@@ -1,0 +1,2 @@
+source_file,from_record_index,from_step,from_timestamp,from_latitude,from_longitude,from_outer_radius_m,to_record_index,to_step,to_timestamp,to_latitude,to_longitude,to_outer_radius_m,center_distance_m,suspicious_jump
+"e_6628_S_2344_2026-10-24.csv",448,"14224","2026-10-24T00:28:54.437521Z",48.167475,11.378197,"2439",449,"14233","2026-10-24T00:28:55.779796Z",48.140356,11.310656,"1782",5847.77,true
