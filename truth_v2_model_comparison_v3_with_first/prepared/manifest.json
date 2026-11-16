@@ -1,0 +1,230 @@
+{
+  "groups": [
+    "Data_track1",
+    "e_6601_QC_752",
+    "e_6602_QC_208",
+    "e_6603_QC_198",
+    "e_6604_QC_329",
+    "e_6606_PE-NS_260",
+    "e_6611_MB_1259",
+    "e_6612_MB-SC_1-ON_1563",
+    "e_6615_NS_192",
+    "e_6620_BC_825",
+    "e_6621_SC_1_128",
+    "e_6622_SC_1-ON_53",
+    "e_6623_SC_1_197",
+    "e_6624_SC_1-ON-SC_2_99",
+    "e_6626_AB-SK_714",
+    "e_6627_SK_1298",
+    "e_6628_SK_2344",
+    "e_6638_ON-SC_3_413",
+    "e_6640_ON-SC_3_163",
+    "e_6645_AB_284",
+    "e_6649_NS-NB_330",
+    "e_6652_QC-NB_801",
+    "e_6675_SC_1-ON-SC_2_143",
+    "e_6678_SC_1-ON_524"
+  ],
+  "boundaries": [
+    {
+      "trajectory_id": "Data_track1",
+      "row_start": 0,
+      "row_end": 6695,
+      "episode_start": 0,
+      "episode_end": 1203
+    },
+    {
+      "trajectory_id": "e_6601_QC_752",
+      "row_start": 6695,
+      "row_end": 22077,
+      "episode_start": 1203,
+      "episode_end": 5041
+    },
+    {
+      "trajectory_id": "e_6602_QC_208",
+      "row_start": 22077,
+      "row_end": 29536,
+      "episode_start": 5041,
+      "episode_end": 8152
+    },
+    {
+      "trajectory_id": "e_6603_QC_198",
+      "row_start": 29536,
+      "row_end": 56335,
+      "episode_start": 8152,
+      "episode_end": 14834
+    },
+    {
+      "trajectory_id": "e_6604_QC_329",
+      "row_start": 56335,
+      "row_end": 70454,
+      "episode_start": 14834,
+      "episode_end": 18393
+    },
+    {
+      "trajectory_id": "e_6606_PE-NS_260",
+      "row_start": 70454,
+      "row_end": 88338,
+      "episode_start": 18393,
+      "episode_end": 23748
+    },
+    {
+      "trajectory_id": "e_6611_MB_1259",
+      "row_start": 88338,
+      "row_end": 95888,
+      "episode_start": 23748,
+      "episode_end": 26938
+    },
+    {
+      "trajectory_id": "e_6612_MB-SC_1-ON_1563",
+      "row_start": 95888,
+      "row_end": 121026,
+      "episode_start": 26938,
+      "episode_end": 32925
+    },
+    {
+      "trajectory_id": "e_6615_NS_192",
+      "row_start": 121026,
+      "row_end": 148416,
+      "episode_start": 32925,
+      "episode_end": 38664
+    },
+    {
+      "trajectory_id": "e_6620_BC_825",
+      "row_start": 148416,
+      "row_end": 151498,
+      "episode_start": 38664,
+      "episode_end": 39898
+    },
+    {
+      "trajectory_id": "e_6621_SC_1_128",
+      "row_start": 151498,
+      "row_end": 187564,
+      "episode_start": 39898,
+      "episode_end": 50231
+    },
+    {
+      "trajectory_id": "e_6622_SC_1-ON_53",
+      "row_start": 187564,
+      "row_end": 221132,
+      "episode_start": 50231,
+      "episode_end": 58347
+    },
+    {
+      "trajectory_id": "e_6623_SC_1_197",
+      "row_start": 221132,
+      "row_end": 244772,
+      "episode_start": 58347,
+      "episode_end": 67660
+    },
+    {
+      "trajectory_id": "e_6624_SC_1-ON-SC_2_99",
+      "row_start": 244772,
+      "row_end": 251351,
+      "episode_start": 67660,
+      "episode_end": 70467
+    },
+    {
+      "trajectory_id": "e_6626_AB-SK_714",
+      "row_start": 251351,
+      "row_end": 261262,
+      "episode_start": 70467,
+      "episode_end": 72603
+    },
+    {
+      "trajectory_id": "e_6627_SK_1298",
+      "row_start": 261262,
+      "row_end": 291186,
+      "episode_start": 72603,
+      "episode_end": 79539
+    },
+    {
+      "trajectory_id": "e_6628_SK_2344",
+      "row_start": 291186,
+      "row_end": 302185,
+      "episode_start": 79539,
+      "episode_end": 83700
+    },
+    {
+      "trajectory_id": "e_6638_ON-SC_3_413",
+      "row_start": 302185,
+      "row_end": 333030,
+      "episode_start": 83700,
+      "episode_end": 92337
+    },
+    {
+      "trajectory_id": "e_6640_ON-SC_3_163",
+      "row_start": 333030,
+      "row_end": 364665,
+      "episode_start": 92337,
+      "episode_end": 102192
+    },
+    {
+      "trajectory_id": "e_6645_AB_284",
+      "row_start": 364665,
+      "row_end": 391303,
+      "episode_start": 102192,
+      "episode_end": 112301
+    },
+    {
+      "trajectory_id": "e_6649_NS-NB_330",
+      "row_start": 391303,
+      "row_end": 401302,
+      "episode_start": 112301,
+      "episode_end": 115731
+    },
+    {
+      "trajectory_id": "e_6652_QC-NB_801",
+      "row_start": 401302,
+      "row_end": 423255,
+      "episode_start": 115731,
+      "episode_end": 122702
+    },
+    {
+      "trajectory_id": "e_6675_SC_1-ON-SC_2_143",
+      "row_start": 423255,
+      "row_end": 445194,
+      "episode_start": 122702,
+      "episode_end": 129475
+    },
+    {
+      "trajectory_id": "e_6678_SC_1-ON_524",
+      "row_start": 445194,
+      "row_end": 455740,
+      "episode_start": 129475,
+      "episode_end": 132155
+    }
+  ],
+  "episode_features": [
+    "log_prev_center_m",
+    "log_next_center_m",
+    "log_prev_separation_m",
+    "log_next_separation_m",
+    "log_bridge_separation_m",
+    "overlap_prev",
+    "overlap_next",
+    "support_before",
+    "support_after",
+    "log_episode_size",
+    "log_duration_s",
+    "duration_invalid",
+    "log_prev_gap_s",
+    "log_next_gap_s",
+    "prev_gap_nonpositive",
+    "next_gap_nonpositive",
+    "log_prev_speed_kmh",
+    "log_next_speed_kmh",
+    "log_radius_m"
+  ],
+  "isolation_features": [
+    "prev_log_center_distance_m",
+    "prev_log_gap_s",
+    "prev_nonpositive_gap",
+    "next_log_center_distance_m",
+    "next_log_gap_s",
+    "next_nonpositive_gap",
+    "log_episode_rows",
+    "log_episode_duration_s"
+  ],
+  "v1_radius_multiplier": 1.0
+}

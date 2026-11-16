@@ -1,0 +1,12 @@
+{
+  "description": "One sequential wall-clock pass on this computer; includes source CSV reads. Model loading is reported separately. Timings are approximate and not out-of-fold model quality. Truth v1 includes a sanitized temporary CSV write and an additional read. ML methods use the shared 19-feature episode implementation.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.12.6",
+  "threads_limit": 4,
+  "model_load_seconds": {
+    "rare_cluster": 1.681634800042957,
+    "isolation_forest": 0.08141650026664138,
+    "knn": 0.03867749962955713
+  }
+}
