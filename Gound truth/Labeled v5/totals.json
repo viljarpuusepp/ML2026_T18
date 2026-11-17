@@ -1,0 +1,10 @@
+{
+  "records": 551447,
+  "suspicious": 194376,
+  "retained": 357071,
+  "both_suspicious": 5493,
+  "v3_only_suspicious": 4774,
+  "v4_only_suspicious": 152452,
+  "extra_v4_records": 86527,
+  "extra_v4_suspicious": 31657
+}
