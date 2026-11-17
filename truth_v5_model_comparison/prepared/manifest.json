@@ -1,0 +1,219 @@
+{
+  "boundaries": [
+    {
+      "trajectory_id": "e_6601_QC_752",
+      "row_start": 0,
+      "row_end": 19053,
+      "episode_start": 0,
+      "episode_end": 4779
+    },
+    {
+      "trajectory_id": "e_6602_QC_208",
+      "row_start": 19053,
+      "row_end": 29892,
+      "episode_start": 4779,
+      "episode_end": 8939
+    },
+    {
+      "trajectory_id": "e_6603_QC_198",
+      "row_start": 29892,
+      "row_end": 59477,
+      "episode_start": 8939,
+      "episode_end": 16264
+    },
+    {
+      "trajectory_id": "e_6604_QC_329",
+      "row_start": 59477,
+      "row_end": 76666,
+      "episode_start": 16264,
+      "episode_end": 20859
+    },
+    {
+      "trajectory_id": "e_6606_PE-NS_260",
+      "row_start": 76666,
+      "row_end": 100727,
+      "episode_start": 20859,
+      "episode_end": 28567
+    },
+    {
+      "trajectory_id": "e_6611_MB_1259",
+      "row_start": 100727,
+      "row_end": 109966,
+      "episode_start": 28567,
+      "episode_end": 32015
+    },
+    {
+      "trajectory_id": "e_6612_MB-SC_1-ON_1563",
+      "row_start": 109966,
+      "row_end": 137434,
+      "episode_start": 32015,
+      "episode_end": 38555
+    },
+    {
+      "trajectory_id": "e_6615_NS_192",
+      "row_start": 137434,
+      "row_end": 169500,
+      "episode_start": 38555,
+      "episode_end": 45463
+    },
+    {
+      "trajectory_id": "e_6620_BC_825",
+      "row_start": 169500,
+      "row_end": 173222,
+      "episode_start": 45463,
+      "episode_end": 46845
+    },
+    {
+      "trajectory_id": "e_6621_SC_1_128",
+      "row_start": 173222,
+      "row_end": 214955,
+      "episode_start": 46845,
+      "episode_end": 57846
+    },
+    {
+      "trajectory_id": "e_6622_SC_1-ON_53",
+      "row_start": 214955,
+      "row_end": 255521,
+      "episode_start": 57846,
+      "episode_end": 67989
+    },
+    {
+      "trajectory_id": "e_6623_SC_1_197",
+      "row_start": 255521,
+      "row_end": 285032,
+      "episode_start": 67989,
+      "episode_end": 79211
+    },
+    {
+      "trajectory_id": "e_6624_SC_1-ON-SC_2_99",
+      "row_start": 285032,
+      "row_end": 294084,
+      "episode_start": 79211,
+      "episode_end": 83016
+    },
+    {
+      "trajectory_id": "e_6626_AB-SK_714",
+      "row_start": 294084,
+      "row_end": 305668,
+      "episode_start": 83016,
+      "episode_end": 85351
+    },
+    {
+      "trajectory_id": "e_6627_SK_1298",
+      "row_start": 305668,
+      "row_end": 337194,
+      "episode_start": 85351,
+      "episode_end": 92526
+    },
+    {
+      "trajectory_id": "e_6628_SK_2344",
+      "row_start": 337194,
+      "row_end": 350813,
+      "episode_start": 92526,
+      "episode_end": 97448
+    },
+    {
+      "trajectory_id": "e_6638_ON-SC_3_413",
+      "row_start": 350813,
+      "row_end": 389979,
+      "episode_start": 97448,
+      "episode_end": 107570
+    },
+    {
+      "trajectory_id": "e_6640_ON-SC_3_163",
+      "row_start": 389979,
+      "row_end": 426589,
+      "episode_start": 107570,
+      "episode_end": 119009
+    },
+    {
+      "trajectory_id": "e_6645_AB_284",
+      "row_start": 426589,
+      "row_end": 459989,
+      "episode_start": 119009,
+      "episode_end": 131118
+    },
+    {
+      "trajectory_id": "e_6649_NS-NB_330",
+      "row_start": 459989,
+      "row_end": 472046,
+      "episode_start": 131118,
+      "episode_end": 135109
+    },
+    {
+      "trajectory_id": "e_6652_QC-NB_801",
+      "row_start": 472046,
+      "row_end": 497800,
+      "episode_start": 135109,
+      "episode_end": 143122
+    },
+    {
+      "trajectory_id": "e_6675_SC_1-ON-SC_2_143",
+      "row_start": 497800,
+      "row_end": 523729,
+      "episode_start": 143122,
+      "episode_end": 150960
+    },
+    {
+      "trajectory_id": "e_6678_SC_1-ON_524",
+      "row_start": 523729,
+      "row_end": 535572,
+      "episode_start": 150960,
+      "episode_end": 153926
+    }
+  ],
+  "episode_features": [
+    "log_prev_center_m",
+    "log_next_center_m",
+    "log_prev_separation_m",
+    "log_next_separation_m",
+    "log_bridge_separation_m",
+    "overlap_prev",
+    "overlap_next",
+    "support_before",
+    "support_after",
+    "log_episode_size",
+    "log_duration_s",
+    "duration_invalid",
+    "log_prev_gap_s",
+    "log_next_gap_s",
+    "prev_gap_nonpositive",
+    "next_gap_nonpositive",
+    "log_prev_speed_kmh",
+    "log_next_speed_kmh",
+    "log_radius_m",
+    "start_indoor",
+    "start_nonmacro",
+    "indoor_change_in_episode",
+    "macro_change_in_episode",
+    "prev_indoor_change",
+    "next_indoor_change",
+    "prev_macro_change",
+    "next_macro_change",
+    "start_indoor_unknown",
+    "start_nonmacro_unknown",
+    "indoor_change_in_episode_unknown",
+    "macro_change_in_episode_unknown",
+    "prev_indoor_change_unknown",
+    "next_indoor_change_unknown",
+    "prev_macro_change_unknown",
+    "next_macro_change_unknown"
+  ],
+  "isolation_features": [
+    "prev_log_center_distance_m",
+    "prev_log_gap_s",
+    "prev_nonpositive_gap",
+    "next_log_center_distance_m",
+    "next_log_gap_s",
+    "next_nonpositive_gap",
+    "log_episode_rows",
+    "log_episode_duration_s"
+  ],
+  "source": "Labeled v4 pattern and transition files; all records, no application allowlist",
+  "labels_used_as_features": false,
+  "truth_reference": "truth_v5_suspicious",
+  "feature_source": "teammate_v4_unsupervised after checking all feature inputs",
+  "first_dataset_excluded": true,
+  "application_filter": "none",
+  "v4_feature_arrays_sha256": "c9d84b3c4c87bc6d7e4f4d120bac752a598ad7544922fd7ca08723d1da43543d"
+}
