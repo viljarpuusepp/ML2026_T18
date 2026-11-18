@@ -1,0 +1,31 @@
+﻿# Configurable trajectory cleanup
+
+`run.py` is the root entry point. The `src/trajectory_cleanup` package contains one implementation of episode and cell features, grouped model training, prediction, I/O and configuration. Historical version directories remain available for reproducibility; they have not been rewritten and do not automatically use the new package.
+
+## Setup
+
+```powershell
+python -m pip install -e .
+python run.py --help
+```
+
+Edit `configs/truth_v5.json` to configure input files, output locations, folds, seed, thresholds and model parameters. Paths under `paths` are relative to `project_root` unless absolute. The default writes to `C:/Run/ut/Machine Learning/ReachU/pipeline_outputs/truth_v5`, outside this repository. The default input pattern selects newer v5 trajectories; the first dataset is not included and application filtering is disabled.
+
+```powershell
+python run.py train
+python run.py predict --set 'paths.prediction_input="Labeled v5/e_6601_QC_752/e_6601_QC_752_labeled.csv"' --set 'paths.prediction_output="pipeline_outputs/prediction_6601"'
+```
+
+On some PowerShell versions quoting JSON strings through a native command can be awkward; editing the JSON file is always supported. `--set` values are JSON, e.g. `--set training.outer_folds=3` or `--set data.apply_application_filter=true`. Existing output directories are never overwritten; choose a fresh output path for each run.
+
+## Outputs and validation
+
+Training performs grouped outer CV by trajectory, with training-only grouped inner CV for supervised thresholds, then refits on all input trajectories. `results/out_of_fold` contains held-out decisions; `results/full_fit` contains in-sample decisions. Each method creates labeled, retained and suspicious CSVs. `results/comparison` supports the existing five-model Trace comparison schema. `agreement_metrics.csv` compares to the configured input label, and `folds.json` and `config_used.json` record evaluation and settings. `models/bundle.joblib` is the fitted model bundle used by `predict`.
+
+This initial shared runner does not reproduce every historical report, alternate reference breakdown, coverage diagnostic, or old version's input assembly. Historic folders contain those artifacts and procedures. Prior results are not silently relabeled or overwritten; the new package should be evaluated against the original results before claiming numerical equivalence. Labels, including v5 pattern-derived labels, are reference decisions rather than verified locations. Context uses future observations, so these are offline models.
+
+The Truth v1 adapter retains the legacy rule source in the package and uses the supplied cell radii without a 4G multiplier. Its internal rule constants reflect the historical algorithm and are not yet configurable. Only load trusted joblib files.
+
+The historical `episode_features.py` files are compatibility adapters to the shared package. Earlier experiments keep their original timestamp parser; v5 uses mixed-format parsing. Other historical scripts and their historical output paths are unchanged. The new configurable runner currently covers the v5-style train and predict workflows; older standalone pipelines and reporting variants still require migration before every historical workflow is configuration-driven.
+
+For a v3-label run using the previously assembled v3 source files, use `python run.py train --config configs/truth_v3.json`. This is a new run with the shared model settings, not a guarantee of reproducing the old v3 experiment. The preset includes the first dataset if present in those source files.

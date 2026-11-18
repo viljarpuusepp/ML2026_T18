@@ -1,0 +1,16 @@
+﻿[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-cleanup"
+version = "0.1.0"
+description = "Reusable trajectory anomaly features and model pipelines"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas>=2.0", "scipy", "scikit-learn>=1.5", "joblib", "threadpoolctl"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trajectory_cleanup = ["*.txt"]
