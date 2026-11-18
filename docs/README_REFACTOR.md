@@ -16,7 +16,7 @@ python run.py train
 python run.py predict --set 'paths.prediction_input="Labeled v5/e_6601_QC_752/e_6601_QC_752_labeled.csv"' --set 'paths.prediction_output="pipeline_outputs/prediction_6601"'
 ```
 
-On some PowerShell versions quoting JSON strings through a native command can be awkward; editing the JSON file is always supported. `--set` values are JSON, e.g. `--set training.outer_folds=3` or `--set data.apply_application_filter=true`. Existing output directories are never overwritten; choose a fresh output path for each run.
+On some PowerShell versions quoting JSON strings through a native command can be awkward; editing the JSON file is always supported. `--set` values are JSON, e.g. `--set training.outer_folds=3` or `--set data.apply_application_filter=true`. If the output directory exists, a timestamped sibling is created and its path is printed. For subsequent prediction, set `paths.output_dir` to the training run you want to use.
 
 ## Outputs and validation
 
@@ -32,7 +32,7 @@ For a v3-label run using the previously assembled v3 source files, use `python r
 
 ## Applying the saved Truth v5 comparison models
 
-Use `python run.py predict-v5 --input "C:/path/to/input.csv" --output "C:/path/to/new-output"` to run the original comparison predictor and its saved models. `paths.v5_model_dir` identifies its folder. `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. The output folder must not exist.
+Use `python run.py predict-v5 --input "C:/path/to/input.csv" --output "C:/path/to/new-output"` to run the original comparison predictor and its saved models. `paths.v5_model_dir` identifies its folder. `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. If the output folder exists, a timestamped sibling is created.
 
 ## Repository layout
 
@@ -45,4 +45,4 @@ python run.py train --config configs/truth_v4_knn.json
 python run.py predict --config configs/truth_v4_knn.json --input "C:/path/new_trajectory.csv" --output "C:/path/new_predictions"
 ```
 
-The preset trains only KNN on `Labeled v4/labels_pattern`, using `label=1` for suspicious and no application filter. Five grouped outer folds evaluate held-out trajectories; two grouped inner folds select the threshold using only each outer training portion. The full-fit bundle is saved under the configured external output directory. Its predictions on the same training records are in-sample. Predictions from a new trajectory require no labels; the predictor uses the saved training settings. Change `output_dir` and `prediction_output` before rerunning: the pipeline does not overwrite an existing directory. `training.methods` currently supports `["knn"]`; omit the setting for the existing all-method workflow.
+The preset trains only KNN on `Labeled v4/labels_pattern`, using `label=1` for suspicious and no application filter. Five grouped outer folds evaluate held-out trajectories; two grouped inner folds select the threshold using only each outer training portion. The full-fit bundle is saved under the configured external output directory. Its predictions on the same training records are in-sample. Predictions from a new trajectory require no labels; the predictor uses the saved training settings. If an output folder already exists, the pipeline creates a timestamped sibling and prints its path. To use a newly timestamped training run, set `paths.output_dir` to that folder for prediction. `training.methods` currently supports `["knn"]`; omit the setting for the existing all-method workflow.

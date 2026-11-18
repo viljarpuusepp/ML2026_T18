@@ -13,6 +13,8 @@ from .features import compile_v1
 from .io import read_source
 from .models import ModelTrainer
 
+from .output_paths import available_output_path
+
 METHODS = (
     "rare_cluster",
     "isolation_forest",
@@ -150,8 +152,6 @@ class TrainingPipeline:
 
     def run(self):
         output = self.config.path("output_dir")
-        if output.exists():
-            raise FileExistsError(f"Output exists: {output}; select a new output_dir")
         frames, starts, x, iso, row_ep, groups, ep_groups, y = self.load()
         n = len(y)
         indices = np.arange(n)
@@ -229,7 +229,9 @@ class TrainingPipeline:
                 full["random_forest"] | full["hist_gradient_boosting"]
             )
             full["both_models"] = full["random_forest"] & full["hist_gradient_boosting"]
+        output = available_output_path(output)
         output.mkdir(parents=True)
+        self.cfg["paths"]["output_dir"] = str(output)
         (output / "models").mkdir()
         joblib.dump(
             {
@@ -298,8 +300,6 @@ class PredictionPipeline:
 
     def run(self):
         output = self.config.path("prediction_output")
-        if output.exists():
-            raise FileExistsError(f"Output exists: {output}")
         bundle = joblib.load(self.config.path("output_dir") / "models/bundle.joblib")
         data, _ = read_source(self.config.path("prediction_input"))
         cfg = bundle["config"]
@@ -332,6 +332,7 @@ class PredictionPipeline:
         result["both_models"] = (
             result["random_forest"] & result["hist_gradient_boosting"]
         )
+        output = available_output_path(output)
         output.mkdir(parents=True)
         for name in METHODS:
             save_records(output, name, data, result[name], "full_fit_application")

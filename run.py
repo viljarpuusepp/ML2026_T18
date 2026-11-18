@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from trajectory_cleanup.config import ProjectConfig
+from trajectory_cleanup.output_paths import available_output_path
 from trajectory_cleanup.pipelines import PredictionPipeline, TrainingPipeline
 from trajectory_cleanup.knn_pipeline import KNNPredictionPipeline, KNNTrainingPipeline
 
@@ -32,7 +33,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        help="New output directory; relative paths use project_root.",
+        help="Output directory; relative paths use project_root.",
     )
     args = parser.parse_args()
     config = ProjectConfig.load(args.config, args.set)
@@ -47,13 +48,15 @@ def main():
         script = legacy_dir / "predict_models.py"
         if not script.is_file():
             raise FileNotFoundError(f"Saved v5 prediction script not found: {script}")
+        prediction_output = available_output_path(config.path("prediction_output"))
+        print(f"Prediction output: {prediction_output}", flush=True)
         subprocess.run(
             [
                 sys.executable,
                 str(script),
                 str(config.path("prediction_input")),
                 "--output",
-                str(config.path("prediction_output")),
+                str(prediction_output),
             ],
             check=True,
         )

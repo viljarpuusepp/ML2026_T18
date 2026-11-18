@@ -13,6 +13,6 @@ python run.py predict-v5 `
   --output "C:\Run\ut\Machine Learning\ReachU\new_trajectory_predictions"
 ```
 
-Replace the example input and output paths. The output folder must not already exist. The script creates labeled, retained, and suspicious CSV files for each method; `suspicious=True` means that method flagged the record for removal. It processes one trajectory at a time and does not apply the application-name filter.
+Replace the example input and output paths. If the output folder exists, a timestamped sibling is created. The script creates labeled, retained, and suspicious CSV files for each method; `suspicious=True` means that method flagged the record for removal. It processes one trajectory at a time and does not apply the application-name filter.
 
 The comparison table reports trajectory-held-out evaluation. The saved models used for prediction were subsequently refitted on all v5 training trajectories, so those scores are estimates rather than guarantees for new data. `predict-v5` uses `paths.v5_model_dir` in the config and requires the original prediction script and its model files to be present there. The `run.py predict` command described in the pipeline guide uses a separate `bundle.joblib` produced by the refactored training pipeline; it does not directly load these historical model files.

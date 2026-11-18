@@ -48,6 +48,24 @@ class KNNFlowTest(unittest.TestCase):
             config = ProjectConfig(cfg)
             KNNTrainingPipeline(config).run()
             KNNPredictionPipeline(config).run()
+            original = (root / "predict/knn_labeled.csv").read_bytes()
+            KNNPredictionPipeline(config).run()
+            self.assertEqual((root / "predict/knn_labeled.csv").read_bytes(), original)
+            prediction_copies = list(root.glob("predict_*"))
+            self.assertEqual(len(prediction_copies), 1)
+            self.assertTrue((prediction_copies[0] / "knn_labeled.csv").is_file())
+            KNNTrainingPipeline(config).run()
+            runs = list(root.glob("train_*"))
+            self.assertEqual(len(runs), 1)
+            self.assertEqual(Path(config.values["paths"]["output_dir"]), runs[0])
+            self.assertEqual(
+                Path(
+                    json.loads((runs[0] / "config_used.json").read_text())["paths"][
+                        "output_dir"
+                    ]
+                ),
+                runs[0],
+            )
             train = pd.read_csv(
                 root / "train/results/full_fit/sample_0/knn_labeled.csv"
             )

@@ -13,12 +13,12 @@ from .io import read_source
 from .models import ModelTrainer
 from .pipelines import TrainingPipeline, metrics, save_records
 
+from .output_paths import available_output_path
+
 
 class KNNTrainingPipeline(TrainingPipeline):
     def run(self):
         output = self.config.path("output_dir")
-        if output.exists():
-            raise FileExistsError(f"Output exists: {output}")
         frames, starts, x, _iso, row_ep, groups, _eg, y = self.load()
         indices = np.arange(len(y))
         folds = np.zeros(len(y), dtype=int)
@@ -61,7 +61,9 @@ class KNNTrainingPipeline(TrainingPipeline):
             estimator = self.trainer.factory.supervised("knn").fit(x[row_ep], y)
             full_scores = self.trainer.predict_scores(estimator, x, row_ep, indices)
         full = full_scores >= threshold
+        output = available_output_path(output)
         output.mkdir(parents=True)
+        self.cfg["paths"]["output_dir"] = str(output)
         (output / "models").mkdir()
         joblib.dump(
             {
@@ -127,8 +129,6 @@ class KNNPredictionPipeline:
 
     def run(self):
         output = self.config.path("prediction_output")
-        if output.exists():
-            raise FileExistsError(f"Output exists: {output}")
         bundle = joblib.load(self.config.path("output_dir") / "models/bundle.joblib")
         if set(bundle["models"]) != {"knn"}:
             raise ValueError("Expected a KNN-only model bundle")
@@ -150,6 +150,7 @@ class KNNPredictionPipeline:
                 np.arange(len(frame)),
             )
         frame["model_score"] = score
+        output = available_output_path(output)
         output.mkdir(parents=True)
         save_records(
             output, "knn", frame, score >= model["threshold"], "full_fit_application"
