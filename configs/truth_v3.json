@@ -4,7 +4,8 @@
     "input_glob": "truth_v3_model_comparison/dataset/sources/*.csv",
     "output_dir": "pipeline_outputs/truth_v3",
     "prediction_input": "",
-    "prediction_output": "pipeline_outputs/prediction"
+    "prediction_output": "pipeline_outputs/prediction",
+    "v5_model_dir": "truth_v5_model_comparison"
   },
   "data": {
     "label_column": "truth_v3_suspicious",

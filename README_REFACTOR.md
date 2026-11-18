@@ -1,4 +1,4 @@
-﻿# Configurable trajectory cleanup
+# Configurable trajectory cleanup
 
 `run.py` is the root entry point. The `src/trajectory_cleanup` package contains one implementation of episode and cell features, grouped model training, prediction, I/O and configuration. Historical version directories remain available for reproducibility; they have not been rewritten and do not automatically use the new package.
 
@@ -29,3 +29,7 @@ The Truth v1 adapter retains the legacy rule source in the package and uses the 
 The historical `episode_features.py` files are compatibility adapters to the shared package. Earlier experiments keep their original timestamp parser; v5 uses mixed-format parsing. Other historical scripts and their historical output paths are unchanged. The new configurable runner currently covers the v5-style train and predict workflows; older standalone pipelines and reporting variants still require migration before every historical workflow is configuration-driven.
 
 For a v3-label run using the previously assembled v3 source files, use `python run.py train --config configs/truth_v3.json`. This is a new run with the shared model settings, not a guarantee of reproducing the old v3 experiment. The preset includes the first dataset if present in those source files.
+
+## Applying the saved Truth v5 comparison models
+
+Use `python run.py predict-v5 --input "C:/path/to/input.csv" --output "C:/path/to/new-output"` to run the original comparison predictor and its saved models. `paths.v5_model_dir` identifies its folder. `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. The output folder must not exist.

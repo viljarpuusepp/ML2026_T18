@@ -4,7 +4,8 @@
     "input_glob": "Labeled v5/e_*/*_labeled.csv",
     "output_dir": "pipeline_outputs/truth_v5",
     "prediction_input": "",
-    "prediction_output": "pipeline_outputs/prediction"
+    "prediction_output": "pipeline_outputs/prediction",
+    "v5_model_dir": "truth_v5_model_comparison"
   },
   "data": {
     "label_column": "suspicious",

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import argparse
+import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
@@ -11,7 +12,7 @@ from trajectory_cleanup.pipelines import PredictionPipeline, TrainingPipeline
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pipeline", choices=("train", "predict"))
+    parser.add_argument("pipeline", choices=("train", "predict", "predict-v5"))
     parser.add_argument(
         "--config",
         type=Path,
@@ -24,14 +25,44 @@ def main():
         metavar="SECTION.KEY=JSON",
         help="Override a configuration value; strings must be valid JSON strings.",
     )
+    parser.add_argument(
+        "--input", type=Path, help="Trajectory CSV; relative paths use project_root."
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="New output directory; relative paths use project_root.",
+    )
     args = parser.parse_args()
     config = ProjectConfig.load(args.config, args.set)
-    pipeline = (
-        TrainingPipeline(config)
-        if args.pipeline == "train"
-        else PredictionPipeline(config)
-    )
-    pipeline.run()
+    if args.pipeline == "train" and (args.input or args.output):
+        parser.error("--input and --output are only valid for prediction")
+    if args.input is not None:
+        config.values["paths"]["prediction_input"] = str(args.input)
+    if args.output is not None:
+        config.values["paths"]["prediction_output"] = str(args.output)
+    if args.pipeline == "predict-v5":
+        legacy_dir = config.path("v5_model_dir")
+        script = legacy_dir / "predict_models.py"
+        if not script.is_file():
+            raise FileNotFoundError(f"Saved v5 prediction script not found: {script}")
+        subprocess.run(
+            [
+                sys.executable,
+                str(script),
+                str(config.path("prediction_input")),
+                "--output",
+                str(config.path("prediction_output")),
+            ],
+            check=True,
+        )
+    else:
+        pipeline = (
+            TrainingPipeline(config)
+            if args.pipeline == "train"
+            else PredictionPipeline(config)
+        )
+        pipeline.run()
 
 
 if __name__ == "__main__":
