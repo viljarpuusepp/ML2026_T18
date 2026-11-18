@@ -37,3 +37,12 @@ Use `python run.py predict-v5 --input "C:/path/to/input.csv" --output "C:/path/t
 ## Repository layout
 
 Repository-owned datasets, historical model artifacts and experiment results are under `data/`, preserving their original relative paths. Generated output from the configurable runner remains in the external ReachU project folder by default. Historical READMEs are organized under `docs/` using their previous directory paths. Shared episode, cell, CSV, coverage and forward-validation modules live under `src/trajectory_cleanup`; historical scripts import them from the package. Historical scripts that previously used `build_training_dataset.py`, `refresh_coverage.py`, or `cross_validate_episode_features.py` as entry points can use the package modules `trajectory_cleanup.legacy_dataset`, `trajectory_cleanup.coverage`, and `trajectory_cleanup.cross_validation` instead.
+
+## KNN-only training on v4 pattern labels
+
+```powershell
+python run.py train --config configs/truth_v4_knn.json
+python run.py predict --config configs/truth_v4_knn.json --input "C:/path/new_trajectory.csv" --output "C:/path/new_predictions"
+```
+
+The preset trains only KNN on `Labeled v4/labels_pattern`, using `label=1` for suspicious and no application filter. Five grouped outer folds evaluate held-out trajectories; two grouped inner folds select the threshold using only each outer training portion. The full-fit bundle is saved under the configured external output directory. Its predictions on the same training records are in-sample. Predictions from a new trajectory require no labels; the predictor uses the saved training settings. Change `output_dir` and `prediction_output` before rerunning: the pipeline does not overwrite an existing directory. `training.methods` currently supports `["knn"]`; omit the setting for the existing all-method workflow.

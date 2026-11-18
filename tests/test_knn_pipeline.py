@@ -1,0 +1,78 @@
+"""Exercise KNN-only training and reusable prediction on small trajectories."""
+
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from trajectory_cleanup.config import ProjectConfig
+from trajectory_cleanup.knn_pipeline import KNNPredictionPipeline, KNNTrainingPipeline
+
+
+class KNNFlowTest(unittest.TestCase):
+    def test_train_and_predict(self):
+        template = Path(__file__).resolve().parents[1] / "configs/truth_v4_knn.json"
+        cfg = json.loads(template.read_text(encoding="utf-8-sig"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for group in range(4):
+                n = 20
+                frame = pd.DataFrame(
+                    {
+                        "step": range(n),
+                        "timestamp": pd.date_range(
+                            "2026-01-01", periods=n, freq="s", tz="UTC"
+                        ),
+                        "eci_nci": [i % 3 for i in range(n)],
+                        "network": ["LTE"] * n,
+                        "latitude": [50 + group / 10 + i / 1000 for i in range(n)],
+                        "longitude": [11.0] * n,
+                        "outer_radius": [100] * n,
+                        "pattern_label": [i % 2 for i in range(n)],
+                    }
+                )
+                frame.to_csv(root / f"sample_{group}.csv", index=False)
+            cfg["data"]["label_column"] = "pattern_label"
+            cfg["paths"].update(
+                project_root=str(root),
+                input_glob="sample_*.csv",
+                output_dir="train",
+                prediction_input="sample_0.csv",
+                prediction_output="predict",
+            )
+            cfg["training"].update(outer_folds=2, inner_folds=2, threads=1)
+            cfg["models"]["knn"]["n_neighbors"] = 2
+            config = ProjectConfig(cfg)
+            KNNTrainingPipeline(config).run()
+            KNNPredictionPipeline(config).run()
+            train = pd.read_csv(
+                root / "train/results/full_fit/sample_0/knn_labeled.csv"
+            )
+            pred = pd.read_csv(root / "predict/knn_labeled.csv")
+            self.assertTrue(
+                train[["step", "suspicious"]].equals(pred[["step", "suspicious"]])
+            )
+            self.assertEqual(
+                {p.name for p in (root / "predict").glob("*.csv")},
+                {"knn_labeled.csv", "knn_retained.csv", "knn_suspicious.csv"},
+            )
+            folds = json.loads((root / "train/folds.json").read_text())
+            for fold in folds:
+                self.assertFalse(
+                    set(fold["training_groups"]) & set(fold["test_groups"])
+                )
+            self.assertEqual(
+                len(
+                    pd.read_csv(
+                        root / "train/results/out_of_fold/sample_0/knn_labeled.csv"
+                    )
+                ),
+                20,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

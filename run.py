@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from trajectory_cleanup.config import ProjectConfig
 from trajectory_cleanup.pipelines import PredictionPipeline, TrainingPipeline
+from trajectory_cleanup.knn_pipeline import KNNPredictionPipeline, KNNTrainingPipeline
 
 
 def main():
@@ -57,11 +58,23 @@ def main():
             check=True,
         )
     else:
-        pipeline = (
-            TrainingPipeline(config)
-            if args.pipeline == "train"
-            else PredictionPipeline(config)
-        )
+        methods = config.values["training"].get("methods")
+        if methods is not None and methods != ["knn"]:
+            parser.error(
+                'training.methods supports ["knn"] or omission for all methods'
+            )
+        if methods == ["knn"]:
+            pipeline = (
+                KNNTrainingPipeline(config)
+                if args.pipeline == "train"
+                else KNNPredictionPipeline(config)
+            )
+        else:
+            pipeline = (
+                TrainingPipeline(config)
+                if args.pipeline == "train"
+                else PredictionPipeline(config)
+            )
         pipeline.run()
 
 
