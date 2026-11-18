@@ -1,17 +1,22 @@
 """Apply the three full-fit models and two rule baselines to a new trajectory."""
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 import argparse
 import tempfile
 from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from build_training_dataset import read_source
-from episode_features import FEATURES, episode_features
-from build_cell_features import make_context
+from trajectory_cleanup.io import read_source
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features
+from trajectory_cleanup.cell_features import make_context
 from prepare_features import CLEAN_FEATURES, compile_v1, isolation_features
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 
 
 def main():

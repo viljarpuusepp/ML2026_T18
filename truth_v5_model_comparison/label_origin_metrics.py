@@ -1,7 +1,7 @@
-﻿"""Break down reference-positive recall by v5 label source and v4 pattern."""
+"""Break down reference-positive recall by v5 label source and v4 pattern."""
 from pathlib import Path
 import json,numpy as np,pandas as pd
-HERE=Path(__file__).resolve().parent;manifest=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'));z=np.load(HERE/'prepared/features.npz');frames=[]
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name;manifest=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'));z=np.load(HERE/'prepared/features.npz');frames=[]
 for b in manifest['boundaries']:
  d=pd.read_csv(HERE/'dataset/sources'/f"{b['trajectory_id']}.csv",usecols=['step','v3_label_available','v3_suspicious','v4_pattern_suspicious','v4_pattern'],low_memory=False);a,c=b['row_start'],b['row_end'];assert np.array_equal(d.step.to_numpy(),z['row_step'][a:c]);frames.append(d)
 d=pd.concat(frames,ignore_index=True);available=d.v3_label_available.to_numpy(dtype=bool);v3=d.v3_suspicious.eq(True).to_numpy();v4=d.v4_pattern_suspicious.to_numpy(dtype=bool);pattern=d.v4_pattern.fillna('').to_numpy();assert np.array_equal(v3|v4,z['truth'].astype(bool))

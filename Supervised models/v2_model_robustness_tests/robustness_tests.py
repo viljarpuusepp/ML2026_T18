@@ -5,13 +5,18 @@ leave-one-positive-run-out with a four-episode buffer, and nested threshold
 selection inside each expanding training block. All tests are retrospective.
 """
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from cross_validate_episode_features import bayes_score, matrix, metrics, models
+from trajectory_cleanup.cross_validation import bayes_score, matrix, metrics, models
 from sklearn.model_selection import TimeSeriesSplit
 
 ROOT = Path(r"C:\Run\ut\Machine Learning\ReachU")

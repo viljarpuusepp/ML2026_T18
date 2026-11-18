@@ -1,8 +1,8 @@
-﻿"""Export v5 predictions and compare them with v5, v4 and v3 labels."""
+"""Export v5 predictions and compare them with v5, v4 and v3 labels."""
 from pathlib import Path
 import json
 import numpy as np,pandas as pd
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 z=np.load(HERE/'prepared/features.npz');manifest=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'));bounds=manifest['boundaries'];models=['rare_cluster','isolation_forest','knn','random_forest','hist_gradient_boosting','either_model','both_models','truth_v1','reachu'];output=HERE/'results'
 if output.exists():raise FileExistsError(output)
 output.mkdir()

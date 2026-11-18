@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np,pandas as pd
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 z=np.load(HERE/'prepared/features.npz');d=pd.read_csv(HERE/'results/agreement_metrics.csv');c=pd.read_csv(HERE/'results/coverage_10_seconds.csv');km=json.loads((HERE/'model_run/model_metadata.json').read_text(encoding='utf8'));em=json.loads((HERE/'ensemble_run/metadata.json').read_text(encoding='utf8'))
 methods=['rare_cluster','isolation_forest','knn','random_forest','hist_gradient_boosting','either_model','both_models','truth_v1','reachu']
 def pct(x):return f'{x:.2%}' if pd.notna(x) else 'undefined'

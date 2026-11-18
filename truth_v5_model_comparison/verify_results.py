@@ -1,8 +1,8 @@
-﻿"""Verify label provenance, record alignment, group folds and metrics."""
+"""Verify label provenance, record alignment, group folds and metrics."""
 from pathlib import Path
 import hashlib,json
 import numpy as np,pandas as pd
-HERE=Path(__file__).resolve().parent;ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU');z=np.load(HERE/'prepared/features.npz');m=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'));base=np.load(HERE/'model_run/oof_predictions.npz');ens=np.load(HERE/'ensemble_run/oof_predictions.npz');metadata=json.loads((HERE/'model_run/model_metadata.json').read_text(encoding='utf8'));emeta=json.loads((HERE/'ensemble_run/metadata.json').read_text(encoding='utf8'))
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name;ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU');z=np.load(HERE/'prepared/features.npz');m=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'));base=np.load(HERE/'model_run/oof_predictions.npz');ens=np.load(HERE/'ensemble_run/oof_predictions.npz');metadata=json.loads((HERE/'model_run/model_metadata.json').read_text(encoding='utf8'));emeta=json.loads((HERE/'ensemble_run/metadata.json').read_text(encoding='utf8'))
 assert len(z['truth'])==535572 and len(m['boundaries'])==23 and m['first_dataset_excluded'] and len(m['episode_features'])==35
 assert not any('suspicious' in x or 'label' in x or x=='pattern' for x in m['episode_features'])
 assert np.array_equal(base['fold'],ens['fold']) and np.isin(base['fold'],[1,2,3,4,5]).all()

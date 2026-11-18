@@ -1,14 +1,19 @@
 """Create trajectory-isolated episode features and fixed baseline flags."""
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 from pathlib import Path
 import argparse
 import json
 import numpy as np
 import pandas as pd
-from episode_features import FEATURES, episode_features, distance
-from build_cell_features import FEATURES as CELL_FEATURES, make_context
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features, distance
+from trajectory_cleanup.cell_features import FEATURES as CELL_FEATURES, make_context
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 CLEAN_FEATURES = [
     "prev_log_center_distance_m",
     "prev_log_gap_s",
@@ -40,7 +45,7 @@ def isolation_features(e):
 
 
 def compile_v1():
-    source = (HERE / "v1_original_rules.txt").read_text(encoding="utf8")
+    source = (Path(__file__).resolve().parents[1] / "src/trajectory_cleanup/v1_original_rules.txt").read_text(encoding="utf8")
     marker = "# Write all labeled rows."
     if marker not in source:
         raise ValueError("V1 script boundary not found")
@@ -55,7 +60,7 @@ def compile_v1():
         .replace(b, "OUT = SCRATCH", 1)
         .replace(multiplier, "np.ones(len(d), dtype=float)", 1)
     )
-    return compile(source, str(HERE / "v1_original_rules.txt"), "exec")
+    return compile(source, str(Path(__file__).resolve().parents[1] / "src/trajectory_cleanup/v1_original_rules.txt"), "exec")
 
 
 def main():

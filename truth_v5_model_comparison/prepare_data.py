@@ -1,9 +1,9 @@
-﻿"""Prepare all 23 newer V5 trajectories, with independently tracked V3 labels."""
+"""Prepare all 23 newer V5 trajectories, with independently tracked V3 labels."""
 from pathlib import Path
 import hashlib,json
 import numpy as np,pandas as pd
 from prepare_features import compile_v1
-ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU');HERE=Path(__file__).resolve().parent
+ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU');HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 LABELS=ROOT/'Labeled v5';OLD=ROOT/'teammate_v4_unsupervised'
 RAW=['step','rat_id','eci_nci','network','latitude','longitude','indoor','geometry_type','start_angle','end_angle','outer_radius','inner_radius','cell_updated_flag','device','tac','device_interface_type','server','application_name','message_name','celltype_name','apn_name']
 def h(path):

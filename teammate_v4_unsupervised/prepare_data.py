@@ -1,13 +1,18 @@
-﻿"""Prepare label-independent episode features for the 23 teammate trajectories."""
+"""Prepare label-independent episode features for the 23 teammate trajectories."""
+
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
 from pathlib import Path
 import hashlib,json
 import numpy as np
 import pandas as pd
-from episode_features import FEATURES,episode_features
-from build_cell_features import FEATURES as CELL_FEATURES,make_context
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features
+from trajectory_cleanup.cell_features import FEATURES as CELL_FEATURES, make_context
 from prepare_features import CLEAN_FEATURES,isolation_features
 ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU')
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 INPUT=ROOT/'Labeled v4'
 V3=ROOT/'Labeled v3'
 RAW=['step','timestamp','rat_id','eci_nci','network','latitude','longitude','indoor','geometry_type','start_angle','end_angle','outer_radius','inner_radius','cell_updated_flag','device','tac','device_interface_type','server','application_name','message_name','celltype_name','apn_name']

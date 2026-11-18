@@ -1,5 +1,10 @@
 """Time one full-data inference pass per method, including shared preprocessing."""
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 from pathlib import Path
 import json
 import platform
@@ -9,10 +14,10 @@ import joblib
 import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
-from episode_features import FEATURES, episode_features
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features
 from prepare_features import compile_v1, isolation_features
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 
 
 def main():

@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 
 
 def main():

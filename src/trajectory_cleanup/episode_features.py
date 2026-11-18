@@ -104,3 +104,8 @@ def episode_features(raw, timestamp_format="mixed"):
     ep["duration_invalid"] = (duration.isna() | (duration < 0)).astype(float)
     ep["log_radius_m"] = np.log1p(ep.radius)
     return raw, ep
+
+
+def legacy_episode_features(raw):
+    """Retain timestamp parsing used before mixed-format v5 inputs."""
+    return episode_features(raw, timestamp_format=None)

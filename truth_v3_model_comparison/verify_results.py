@@ -1,10 +1,10 @@
-﻿"""Verify trajectory folds, label provenance and saved comparison summaries."""
+"""Verify trajectory folds, label provenance and saved comparison summaries."""
 from pathlib import Path
 import json
 import hashlib
 import numpy as np
 import pandas as pd
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 z=np.load(ROOT/'prepared/features.npz');pred=np.load(ROOT/'model_run/oof_predictions.npz')
 manifest=json.loads((ROOT/'prepared/manifest.json').read_text(encoding='utf8'))
 metadata=json.loads((ROOT/'model_run/model_metadata.json').read_text(encoding='utf8'))

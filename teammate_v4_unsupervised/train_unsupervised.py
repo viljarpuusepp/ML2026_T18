@@ -1,4 +1,4 @@
-﻿"""Fit rare-cluster and clean Isolation Forest with trajectory-held-out folds."""
+"""Fit rare-cluster and clean Isolation Forest with trajectory-held-out folds."""
 from pathlib import Path
 import gc,json,time
 import joblib
@@ -6,7 +6,7 @@ import numpy as np
 from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
 from train_models import fit_unsupervised,predict_unsupervised
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 out=HERE/'model_run'
 if out.exists():raise FileExistsError(out)
 out.mkdir();z=np.load(HERE/'prepared/features.npz');x=z['episode_x'];iso=z['isolation_x'];row_ep=z['row_episode'];groups=z['row_group'];egroups=z['episode_group'];n=len(row_ep)

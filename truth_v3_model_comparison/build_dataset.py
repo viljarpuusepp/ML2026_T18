@@ -1,10 +1,10 @@
-﻿"""Build truth v3 population from the previously verified filtered trajectories."""
+"""Build truth v3 population from the previously verified filtered trajectories."""
 from pathlib import Path
 import hashlib,json
 import numpy as np
 import pandas as pd
 ROOT=Path(r'C:\Run\ut\Machine Learning\ReachU')
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 OLD=ROOT/'truth_v2_model_comparison_v3_with_first'
 BASE=ROOT/'cell_context_unknown_comparison'/'prepared'
 LABELS=ROOT/'Labeled v3'

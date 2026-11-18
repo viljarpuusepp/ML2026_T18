@@ -1,8 +1,8 @@
-﻿"""Check group separation, row alignment, metrics, coverage and input hashes."""
+"""Check group separation, row alignment, metrics, coverage and input hashes."""
 from pathlib import Path
 import hashlib,json
 import numpy as np,pandas as pd
-HERE=Path(__file__).resolve().parent;INPUT=Path(r'C:\Run\ut\Machine Learning\ReachU\Labeled v4');V3=Path(r'C:\Run\ut\Machine Learning\ReachU\Labeled v3')
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name;INPUT=Path(r'C:\Run\ut\Machine Learning\ReachU\Labeled v4');V3=Path(r'C:\Run\ut\Machine Learning\ReachU\Labeled v3')
 z=np.load(HERE/'prepared/features.npz');oof=np.load(HERE/'model_run/oof_predictions.npz');full=np.load(HERE/'model_run/full_fit_predictions.npz')
 meta=json.loads((HERE/'model_run/metadata.json').read_text(encoding='utf8'));manifest=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'))
 assert len(z['row_step'])==535572 and len(manifest['boundaries'])==23 and np.isin(oof['fold'],[1,2,3,4,5]).all()

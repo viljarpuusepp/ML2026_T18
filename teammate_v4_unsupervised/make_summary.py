@@ -1,9 +1,9 @@
-﻿"""Summarize held-out decisions and conditional agreement."""
+"""Summarize held-out decisions and conditional agreement."""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 z=np.load(HERE/'prepared/features.npz');data=pd.read_csv(HERE/'results/agreement_metrics.csv');coverage=pd.read_csv(HERE/'results/coverage_10_seconds.csv');audit=pd.read_csv(HERE/'dataset/input_audit.csv')
 def get(method,ref):return data.loc[(data.scope=='out_of_fold')&(data.method==method)&(data.reference==ref)].iloc[0]
 def pct(x):return f'{x:.2%}' if pd.notna(x) else 'undefined'

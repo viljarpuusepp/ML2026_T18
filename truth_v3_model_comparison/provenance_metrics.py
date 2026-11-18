@@ -1,10 +1,10 @@
-﻿"""Report agreement by current label origin and trajectory."""
+"""Report agreement by current label origin and trajectory."""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 from export_results import METHODS, metrics
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 manifest=json.loads((ROOT/'prepared/manifest.json').read_text(encoding='utf8'))
 z=np.load(ROOT/'prepared/features.npz');y=z['truth'].astype(bool);origins=[];added=[]
 for group in manifest['boundaries']:

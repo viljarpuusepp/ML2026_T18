@@ -5,11 +5,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
 METHODS = ("rare_cluster", "isolation_forest", "knn", "truth_v1", "reachu")
 
 
-def write_coverage(root=ROOT):
+def write_coverage(root):
     manifest = json.loads((root / "prepared/manifest.json").read_text())
     predictions = {
         "out_of_fold": np.load(root / "model_run/oof_predictions.npz"),
@@ -60,4 +59,8 @@ def write_coverage(root=ROOT):
 
 
 if __name__ == "__main__":
-    write_coverage()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, help="Experiment data directory")
+    write_coverage(parser.parse_args().root)

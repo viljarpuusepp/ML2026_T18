@@ -1,6 +1,6 @@
 # Configurable trajectory cleanup
 
-`run.py` is the root entry point. The `src/trajectory_cleanup` package contains one implementation of episode and cell features, grouped model training, prediction, I/O and configuration. Historical version directories remain available for reproducibility; they have not been rewritten and do not automatically use the new package.
+`run.py` is the root entry point. The `src/trajectory_cleanup` package contains one implementation of episode and cell features, grouped model training, prediction, I/O and configuration. Historical experiment scripts remain available, and their shared feature imports now use the package. Their version-specific logic remains separate.
 
 ## Setup
 
@@ -26,10 +26,14 @@ This initial shared runner does not reproduce every historical report, alternate
 
 The Truth v1 adapter retains the legacy rule source in the package and uses the supplied cell radii without a 4G multiplier. Its internal rule constants reflect the historical algorithm and are not yet configurable. Only load trusted joblib files.
 
-The historical `episode_features.py` files are compatibility adapters to the shared package. Earlier experiments keep their original timestamp parser; v5 uses mixed-format parsing. Other historical scripts and their historical output paths are unchanged. The new configurable runner currently covers the v5-style train and predict workflows; older standalone pipelines and reporting variants still require migration before every historical workflow is configuration-driven.
+Historical scripts import the shared episode feature implementation. Earlier experiments keep their original timestamp parser; v5 uses mixed-format parsing. Historical repository artifacts are now under `data/`. The new configurable runner currently covers the v5-style train and predict workflows; older standalone pipelines and reporting variants still require migration before every historical workflow is configuration-driven.
 
 For a v3-label run using the previously assembled v3 source files, use `python run.py train --config configs/truth_v3.json`. This is a new run with the shared model settings, not a guarantee of reproducing the old v3 experiment. The preset includes the first dataset if present in those source files.
 
 ## Applying the saved Truth v5 comparison models
 
 Use `python run.py predict-v5 --input "C:/path/to/input.csv" --output "C:/path/to/new-output"` to run the original comparison predictor and its saved models. `paths.v5_model_dir` identifies its folder. `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. The output folder must not exist.
+
+## Repository layout
+
+Repository-owned datasets, historical model artifacts and experiment results are under `data/`, preserving their original relative paths. Generated output from the configurable runner remains in the external ReachU project folder by default. Historical READMEs are organized under `docs/` using their previous directory paths. Shared episode, cell, CSV, coverage and forward-validation modules live under `src/trajectory_cleanup`; historical scripts import them from the package. Historical scripts that previously used `build_training_dataset.py`, `refresh_coverage.py`, or `cross_validate_episode_features.py` as entry points can use the package modules `trajectory_cleanup.legacy_dataset`, `trajectory_cleanup.coverage`, and `trajectory_cleanup.cross_validation` instead.

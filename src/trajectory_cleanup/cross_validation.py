@@ -5,6 +5,7 @@ separate train and test blocks, but never cross the split boundary. Labels are
 v2 record-level decisions, not independently verified physical locations.
 """
 
+
 import argparse
 import hashlib
 import json
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from episode_features import FEATURES, episode_features
+from .episode_features import FEATURES, legacy_episode_features as episode_features
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import confusion_matrix

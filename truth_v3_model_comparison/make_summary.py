@@ -1,10 +1,10 @@
-﻿"""Summarize held-out agreement with the updated labels."""
+"""Summarize held-out agreement with the updated labels."""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 from export_results import METHODS,metrics
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 OLDER=Path(r'C:\Run\ut\Machine Learning\ReachU\cell_context_unknown_comparison\model_run\oof_predictions.npz')
 summary=json.loads((ROOT/'dataset/dataset_summary.json').read_text(encoding='utf8'))
 z=np.load(ROOT/'prepared/features.npz');current=np.load(ROOT/'model_run/oof_predictions.npz');previous=np.load(OLDER)

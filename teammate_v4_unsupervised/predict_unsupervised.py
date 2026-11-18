@@ -1,13 +1,18 @@
-﻿"""Apply full-fit unsupervised models to one trajectory CSV without using labels."""
+"""Apply full-fit unsupervised models to one trajectory CSV without using labels."""
+
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
 from pathlib import Path
 import argparse
 import joblib
 import numpy as np
 import pandas as pd
-from episode_features import FEATURES,episode_features
-from build_cell_features import make_context
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features
+from trajectory_cleanup.cell_features import make_context
 from prepare_features import CLEAN_FEATURES,isolation_features
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('input',type=Path);parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args()

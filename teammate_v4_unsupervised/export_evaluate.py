@@ -1,9 +1,9 @@
-﻿"""Export unsupervised decisions and calculate conditional label agreement."""
+"""Export unsupervised decisions and calculate conditional label agreement."""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 manifest=json.loads((HERE/'prepared/manifest.json').read_text(encoding='utf8'))
 z=np.load(HERE/'prepared/features.npz');models=['rare_cluster','isolation_forest']
 preds={'out_of_fold':np.load(HERE/'model_run/oof_predictions.npz'),'full_fit':np.load(HERE/'model_run/full_fit_predictions.npz')}

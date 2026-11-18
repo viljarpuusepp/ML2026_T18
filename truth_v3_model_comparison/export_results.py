@@ -1,12 +1,17 @@
 """Export per-trajectory predictions, comparison inputs and agreement metrics."""
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 from pathlib import Path
 import argparse
 import json
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 METHODS = ("rare_cluster", "isolation_forest", "knn", "truth_v1", "reachu")
 
 
@@ -160,7 +165,7 @@ def main():
                 )
         print(f"Exported {trajectory}: {len(df):,} records", flush=True)
     pd.DataFrame(coverage).to_csv(out / "coverage_10_seconds.csv", index=False)
-    from refresh_coverage import write_coverage
+    from trajectory_cleanup.coverage import write_coverage
 
     write_coverage(root)
     print(f"Wrote results to {out}", flush=True)

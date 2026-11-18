@@ -1,17 +1,22 @@
 """Apply full-fit V5 models and rules to one trajectory CSV."""
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 from pathlib import Path
 import argparse
 import tempfile
 import joblib
 import numpy as np
 import pandas as pd
-from build_training_dataset import read_source
-from episode_features import FEATURES, episode_features
-from build_cell_features import make_context
+from trajectory_cleanup.io import read_source
+from trajectory_cleanup.episode_features import FEATURES, episode_features
+from trajectory_cleanup.cell_features import make_context
 from prepare_features import CLEAN_FEATURES, isolation_features, compile_v1
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path)
 parser.add_argument("--output", type=Path, required=True)

@@ -11,6 +11,11 @@ previous and future episodes. The scores are not calibrated probabilities.
 Original columns are preserved and model-specific flags are added.
 """
 
+import sys
+from pathlib import Path as _ProjectPath
+sys.path.insert(0, str(next(p for p in _ProjectPath(__file__).resolve().parents if (p / "pyproject.toml").is_file()) / "src"))
+
+
 import argparse
 import csv
 import hashlib
@@ -21,7 +26,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from episode_features import FEATURES, episode_features
+from trajectory_cleanup.episode_features import FEATURES, legacy_episode_features as episode_features
 from sklearn import __version__ as sklearn_version
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer

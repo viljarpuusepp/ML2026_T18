@@ -1,4 +1,4 @@
-﻿"""Fit balanced ensembles with nested trajectory-grouped cross-validation."""
+"""Fit balanced ensembles with nested trajectory-grouped cross-validation."""
 from pathlib import Path
 import gc,json,time
 import numpy as np,joblib
@@ -7,7 +7,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1] / "data" / Path(__file__).resolve().parent.name
 THRESHOLDS=np.arange(0.025,1.0,0.025)
 METHODS=['random_forest','hist_gradient_boosting']
 def make_model(name):
