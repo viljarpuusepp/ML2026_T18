@@ -1,0 +1,15 @@
+# Progress
+
+**Last reviewed:** 2026-11-23. **Status:** repository snapshot, not a team-approved roadmap. **Source:** Git working tree and files cited below.
+
+- The shared package exposes `train`, `predict` and `predict-v5` through [run.py](../run.py). [Config presets](../configs) include v3, v4 KNN and v5. Historical scripts and reports remain; the [pipeline guide](../docs/README_REFACTOR.md) says not all old workflows or reports have migrated.
+- Repository data and historical artifacts are under [data](../data); default run paths in configs point to an external local project location. Whether those paths and artifacts are available to another teammate must be checked, not assumed.
+- [V5 held-out comparison](../truth_v5_model_comparison/SUMMARY.md), [v3 comparison](../truth_v3_model_comparison/SUMMARY.md), and [v4 unsupervised comparison](../teammate_v4_unsupervised/SUMMARY.md) provide historical reference results, subject to their stated population and leakage limitations.
+- On 2026-11-23, `python run.py --help` and `python -m unittest discover -s tests -q` were run from the repository root; six tests passed locally. This is not evidence of hosted CI, a full retraining run, or a deployment.
+- Shared memory and agent pointers were added for review; no commit, push, publication or external service is implied. Git history after this snapshot must be inspected to know whether the team has adopted them.
+
+## Candidate next steps, not commitments
+
+1. Team reviews the memory wording, label semantics and source links; resolve any privacy and ownership concerns.
+2. Decide which independent reference and dataset should be used for the next comparison; retain provenance and prevent cross-trajectory leakage.
+3. Confirm a shared input/artifact location and review default machine-specific paths before another teammate runs a pipeline.

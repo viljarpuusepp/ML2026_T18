@@ -1,0 +1,33 @@
+# Experiment index
+
+Each result is tied to its population, reference and split; results from different rows are not directly interchangeable. **Positive** means a reference or model flags a record as suspicious. Experiment dates and authors are unknown unless stated. Recorded here: 2026-11-23.
+
+## V5 model comparison
+
+- **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../truth_v5_model_comparison/SUMMARY.md), [v5 methodology](../docs/truth_v5_model_comparison/README.md), [metrics CSV](../data/truth_v5_model_comparison/results/agreement_metrics.csv).
+
+| Method | Precision | Recall | F1 | Retention |
+| --- | ---: | ---: | ---: | ---: |
+| Rare cluster | 15.21% | 14.85% | 15.03% | 64.60% |
+| Isolation Forest | 6.85% | 7.42% | 7.13% | 60.70% |
+| KNN | 78.98% | 87.00% | 82.80% | 60.05% |
+| Random forest | 86.55% | 89.20% | 87.85% | 62.63% |
+| Histogram gradient boosting | 87.08% | 89.22% | 88.14% | 62.85% |
+| Either tree flags | 85.91% | 90.13% | 87.97% | 61.96% |
+| Both trees flag | 87.76% | 88.29% | 88.02% | 63.52% |
+| Truth v1 rule | 58.77% | 9.72% | 16.69% | 94.00% |
+| ReachU attribute rule | 39.95% | 42.53% | 41.20% | 61.39% |
+
+The same report separately evaluates the original v3 direct-manual decisions on 362,608 matched records; histogram boosting F1 is 4.16% on that different reference and subset. Labels can disagree, and these comparisons do not establish which label is physically correct. V5 has 344 mixed-label episodes; an episode-level classifier must disagree with at least 1,317 record labels, per the report. Full-fit training-record metrics are in-sample.
+
+## V3 filtered comparison
+
+- **Status:** Confirmed as a historical reported experiment. **Population:** 455,740 filtered records in 24 trajectories; the direct-manual evaluation is a subset. **Source:** [v3 summary](../truth_v3_model_comparison/SUMMARY.md). **Result:** On the direct-manual subset, KNN precision 24.43%, recall 26.22%, F1 25.29%; Truth v1 F1 34.25%. V3 and v5 references, populations and preprocessing differ; do not interpret score changes as the effect of one variable without a controlled comparison.
+
+## First-dataset rare clustering
+
+- **Status:** Confirmed as a historical reported experiment with selection caveat. **Source:** [rare-cluster results](<../Unsupervised models/RARE_CLUSTER_RESULTS_REPORT.md>) and [analysis notebook](<../Unsupervised models/rare_cluster_results/Data_track1_rare_cluster.ipynb>). **Population:** 15,875 records; later time block 4,741 records. **Reported:** 53/55 suspicious flagged in that block, recall 96.36%, precision 20.38%. The same holdout informed rule selection; this is not a final independent estimate. The 5% cutoff is per training-episode cluster, not a 5% record-removal guarantee.
+
+## V4 KNN preset
+
+- **Status:** Confirmed configuration; experiment result not yet evidenced by a checked-in report. **Source:** [v4 KNN config](../configs/truth_v4_knn.json), [pipeline guide](../docs/README_REFACTOR.md). This preset targets v4 pattern labels with KNN and five grouped outer folds. Record results here only after linking an appropriate durable, shareable run report and its provenance.
