@@ -7,6 +7,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
+from sklearn.metrics import average_precision_score, roc_auc_score
 from threadpoolctl import threadpool_limits
 from .feature_builder import FeatureBuilder
 from .features import compile_v1
@@ -93,6 +94,22 @@ def metrics(y, p):
     )
 
 
+def ranking_metrics(y, scores):
+    """Evaluate continuous scores; higher means more likely suspicious."""
+    if scores is None:
+        return {"roc_auc": float("nan"), "average_precision": float("nan")}
+    y = np.asarray(y, dtype=bool)
+    scores = np.asarray(scores, dtype=float)
+    if scores.shape != y.shape or not np.isfinite(scores).all():
+        raise ValueError("Scores must be finite and aligned with labels")
+    if len(np.unique(y)) < 2:
+        return {"roc_auc": float("nan"), "average_precision": float("nan")}
+    return {
+        "roc_auc": float(roc_auc_score(y, scores)),
+        "average_precision": float(average_precision_score(y, scores)),
+    }
+
+
 class TrainingPipeline:
     def __init__(self, config):
         self.config = config
@@ -158,6 +175,7 @@ class TrainingPipeline:
         fold = np.zeros(n, dtype=int)
         flags = {name: np.zeros(n, dtype=bool) for name in METHODS}
         scores = {name: np.full(n, np.nan) for name in self.trainer.supervised_names}
+        scores["isolation_forest"] = np.full(n, np.nan)
         for frame, (_, a, b) in zip(frames, starts):
             for name, values in baseline_flags(frame).items():
                 flags[name][a:b] = values
@@ -193,6 +211,9 @@ class TrainingPipeline:
                 flags["rare_cluster"][test], flags["isolation_forest"][test] = (
                     self.trainer.unsupervised(unsup, x, iso, row_ep, test)
                 )
+                scores["isolation_forest"][test] = self.trainer.isolation_scores(
+                    unsup, iso, row_ep, test
+                )
                 fold[test] = i
                 fold_metadata.append(details)
             if not (fold > 0).all() or not all(
@@ -206,6 +227,7 @@ class TrainingPipeline:
                 flags["random_forest"] & flags["hist_gradient_boosting"]
             )
             bundles = {}
+            full_scores = {}
             full = {"truth_v1": flags["truth_v1"], "reachu": flags["reachu"]}
             for name in self.trainer.supervised_names:
                 candidates = (
@@ -216,14 +238,18 @@ class TrainingPipeline:
                 threshold = self.trainer.best_threshold(y, scores[name], candidates)
                 model = self.trainer.factory.supervised(name).fit(x[row_ep], y)
                 bundles[name] = {"estimator": model, "threshold": threshold}
-                full[name] = (
-                    self.trainer.predict_scores(model, x, row_ep, indices) >= threshold
+                full_scores[name] = self.trainer.predict_scores(
+                    model, x, row_ep, indices
                 )
+                full[name] = full_scores[name] >= threshold
             bundles["unsupervised"] = self.trainer.fit_unsupervised(
                 x, iso, np.arange(len(x))
             )
             full["rare_cluster"], full["isolation_forest"] = self.trainer.unsupervised(
                 bundles["unsupervised"], x, iso, row_ep, indices
+            )
+            full_scores["isolation_forest"] = self.trainer.isolation_scores(
+                bundles["unsupervised"], iso, row_ep, indices
             )
             full["either_model"] = (
                 full["random_forest"] | full["hist_gradient_boosting"]
@@ -248,7 +274,10 @@ class TrainingPipeline:
             json.dumps(fold_metadata, indent=2), encoding="utf-8"
         )
         reports = []
-        for scope, decision in (("out_of_fold", flags), ("full_fit", full)):
+        for scope, decision, scope_scores in (
+            ("out_of_fold", flags, scores),
+            ("full_fit", full, full_scores),
+        ):
             for name in METHODS:
                 reports.append(
                     dict(
@@ -256,16 +285,20 @@ class TrainingPipeline:
                         method=name,
                         reference=self.cfg["data"]["label_column"],
                         **metrics(y, decision[name]),
+                        **ranking_metrics(y, scope_scores.get(name)),
                     )
                 )
             for frame, (trajectory, a, b) in zip(frames, starts):
                 dest = output / "results" / scope / trajectory
                 dest.mkdir(parents=True)
                 for name in METHODS:
+                    exported = frame.copy()
+                    if name in scope_scores:
+                        exported["model_score"] = scope_scores[name][a:b]
                     save_records(
                         dest,
                         name,
-                        frame,
+                        exported,
                         decision[name][a:b],
                         scope,
                         fold[a:b] if scope == "out_of_fold" else None,

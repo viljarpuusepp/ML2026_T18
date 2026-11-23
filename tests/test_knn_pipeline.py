@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import pandas as pd
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from trajectory_cleanup.config import ProjectConfig
@@ -77,6 +78,25 @@ class KNNFlowTest(unittest.TestCase):
                 {p.name for p in (root / "predict").glob("*.csv")},
                 {"knn_labeled.csv", "knn_retained.csv", "knn_suspicious.csv"},
             )
+            for scope in ("out_of_fold", "full_fit"):
+                rows = pd.concat(
+                    [
+                        pd.read_csv(p)
+                        for p in sorted(
+                            (root / "train/results" / scope).glob("*/knn_labeled.csv")
+                        )
+                    ],
+                    ignore_index=True,
+                )
+                metric = pd.read_csv(root / "train/results/agreement_metrics.csv")
+                metric = metric[metric.scope.eq(scope)].iloc[0]
+                self.assertAlmostEqual(
+                    metric.roc_auc, roc_auc_score(rows.pattern_label, rows.model_score)
+                )
+                self.assertAlmostEqual(
+                    metric.average_precision,
+                    average_precision_score(rows.pattern_label, rows.model_score),
+                )
             folds = json.loads((root / "train/folds.json").read_text())
             for fold in folds:
                 self.assertFalse(

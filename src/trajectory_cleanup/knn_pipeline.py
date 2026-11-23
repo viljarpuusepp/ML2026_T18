@@ -11,7 +11,7 @@ from threadpoolctl import threadpool_limits
 from .feature_builder import FeatureBuilder
 from .io import read_source
 from .models import ModelTrainer
-from .pipelines import TrainingPipeline, metrics, save_records
+from .pipelines import TrainingPipeline, metrics, ranking_metrics, save_records
 
 from .output_paths import available_output_path
 
@@ -90,6 +90,7 @@ class KNNTrainingPipeline(TrainingPipeline):
                     method="knn",
                     reference=self.cfg["data"]["label_column"],
                     **metrics(y, flags),
+                    **ranking_metrics(y, model_scores),
                 )
             )
             for frame, (trajectory, a, b) in zip(frames, starts):

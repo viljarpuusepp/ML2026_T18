@@ -6,6 +6,7 @@
 - Repository data and historical artifacts are under [data](../data); default run paths in configs point to an external local project location. Whether those paths and artifacts are available to another teammate must be checked, not assumed.
 - [V5 held-out comparison](../truth_v5_model_comparison/SUMMARY.md), [v3 comparison](../truth_v3_model_comparison/SUMMARY.md), and [v4 unsupervised comparison](../teammate_v4_unsupervised/SUMMARY.md) provide historical reference results, subject to their stated population and leakage limitations.
 - On 2026-11-23, `python run.py --help` and `python -m unittest discover -s tests -q` were run from the repository root; six tests passed locally. This is not evidence of hosted CI, a full retraining run, or a deployment.
+- ROC AUC and average precision were added for future score-bearing model reports; see [the pipeline guide](../docs/README_REFACTOR.md) and [experiment index](experiments.md). Eight tests passed in a staged local check; historical outputs were not recomputed.
 - Shared memory and agent pointers were added for review; no commit, push, publication or external service is implied. Git history after this snapshot must be inspected to know whether the team has adopted them.
 
 ## Candidate next steps, not commitments

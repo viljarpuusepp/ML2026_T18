@@ -2,6 +2,10 @@
 
 Each result is tied to its population, reference and split; results from different rows are not directly interchangeable. **Positive** means a reference or model flags a record as suspicious. Experiment dates and authors are unknown unless stated. Recorded here: 2026-11-23.
 
+## Metrics for future experiments
+
+- **Date:** 2026-11-23. **Status:** Confirmed project request, implemented in the configurable training pipelines. **Source:** [pipeline guide](../docs/README_REFACTOR.md), [code](../src/trajectory_cleanup/pipelines.py). Report ROC AUC and average precision using continuous suspiciousness scores alongside precision, recall, F1 and retention. Include the reference population, positive class, score direction and split. Average precision is not trapezoidal PR AUC and depends on label prevalence. Mark both ranking metrics undefined for hard-label-only methods and single-class evaluation populations; do not fabricate values. Pooled out-of-fold scores can be affected by different score scales across fold models. Full-fit metrics on training records are in-sample. Historical tables below remain unchanged.
+
 ## V5 model comparison
 
 - **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../truth_v5_model_comparison/SUMMARY.md), [v5 methodology](../docs/truth_v5_model_comparison/README.md), [metrics CSV](../data/truth_v5_model_comparison/results/agreement_metrics.csv).

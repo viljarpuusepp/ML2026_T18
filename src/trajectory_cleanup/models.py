@@ -155,3 +155,9 @@ class ModelTrainer:
         return np.isin(cluster, bundle["rare_ids"])[inverse], (
             score >= bundle["isolation_cutoff"]
         )[inverse]
+
+    @staticmethod
+    def isolation_scores(bundle, iso, row_ep, rows):
+        """Return larger anomaly scores for more isolated episodes."""
+        eps, inverse = np.unique(row_ep[rows], return_inverse=True)
+        return (-bundle["isolation"].score_samples(iso[eps]))[inverse]

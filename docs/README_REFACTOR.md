@@ -18,6 +18,12 @@ python run.py predict --set 'paths.prediction_input="Labeled v5/e_6601_QC_752/e_
 
 On some PowerShell versions quoting JSON strings through a native command can be awkward; editing the JSON file is always supported. `--set` values are JSON, e.g. `--set training.outer_folds=3` or `--set data.apply_application_filter=true`. If the output directory exists, a timestamped sibling is created and its path is printed. For subsequent prediction, set `paths.output_dir` to the training run you want to use.
 
+## AUC and ranking metrics
+
+New training runs add `roc_auc` and `average_precision` to `results/agreement_metrics.csv` alongside precision, recall and F1. Both use continuous scores where larger means more suspicious, with suspicious as the positive class. `average_precision` is scikit-learn average precision (a precision-recall summary), not trapezoidal PR AUC. Ranking metrics are calculated for KNN, random forest, histogram gradient boosting and Isolation Forest; the latter uses negative `score_samples` as its anomaly score. The score is included as `model_score` in those methods' labeled, retained and suspicious exports. Rare-cluster labels, either/both tree flags and the rule baselines have no defined continuous ranking score here, so their ranking metrics are blank. Both ranking metrics are blank for an evaluation population containing only one reference class.
+
+`out_of_fold` AUC/AP pool scores from models trained on different held-out trajectory folds; interpret cautiously because score scales can vary across folds. `full_fit` metrics are in-sample for the training records. Scores are rankings, not necessarily calibrated probabilities. Average precision depends on the prevalence of positive reference labels. These metrics measure agreement with the chosen labels, not verified location accuracy. Existing historical reports are unchanged.
+
 ## Outputs and validation
 
 Training performs grouped outer CV by trajectory, with training-only grouped inner CV for supervised thresholds, then refits on all input trajectories. `results/out_of_fold` contains held-out decisions; `results/full_fit` contains in-sample decisions. Each method creates labeled, retained and suspicious CSVs. `results/comparison` supports the existing five-model Trace comparison schema. `agreement_metrics.csv` compares to the configured input label, and `folds.json` and `config_used.json` record evaluation and settings. `models/bundle.joblib` is the fitted model bundle used by `predict`.
