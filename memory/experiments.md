@@ -35,3 +35,7 @@ The same report separately evaluates the original v3 direct-manual decisions on 
 ## V4 KNN preset
 
 - **Status:** Confirmed configuration; experiment result not yet evidenced by a checked-in report. **Source:** [v4 KNN config](../configs/truth_v4_knn.json), [pipeline guide](../docs/README_REFACTOR.md). This preset targets v4 pattern labels with KNN and five grouped outer folds. Record results here only after linking an appropriate durable, shareable run report and its provenance.
+
+## Supervised HMM against v5
+
+- **Date:** 2026-11-24. **Status:** Confirmed local experiment, not a production selection or verified physical accuracy. **Source:** [HMM results and validation](../docs/HMM_RESULTS.md), [method and commands](../docs/HMM_EXPERIMENT.md), [config](../configs/truth_v5_hmm.json). **Population:** 535,572 records in the same 23 newer v5 trajectories, no application filter; five trajectory-held-out folds with two grouped inner folds for thresholds. **Results:** HMM posterior precision 67.20%, recall 33.31%, F1 44.54%, ROC AUC 0.8681 and average precision 0.6865. Viterbi F1 42.21%; the same Gaussian emission model without transitions achieved F1 68.94%. Historical v5 KNN F1 was 82.80%; the 23 input hashes and outer test groups matched. Thresholds varied by fold, and all outcomes measure agreement with v5 reference decisions. Repeated records and the Gaussian independence assumption may affect transition/emission behavior; their causal role is unverified. Full-fit results on the same trajectories are in-sample.

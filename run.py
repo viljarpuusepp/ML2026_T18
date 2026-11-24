@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from trajectory_cleanup.config import ProjectConfig
+from trajectory_cleanup.hmm_pipeline import HMMTrainingPipeline, HMMPredictionPipeline
 from trajectory_cleanup.output_paths import available_output_path
 from trajectory_cleanup.pipelines import PredictionPipeline, TrainingPipeline
 from trajectory_cleanup.knn_pipeline import KNNPredictionPipeline, KNNTrainingPipeline
@@ -14,7 +15,10 @@ from trajectory_cleanup.knn_pipeline import KNNPredictionPipeline, KNNTrainingPi
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pipeline", choices=("train", "predict", "predict-v5"))
+    parser.add_argument(
+        "pipeline",
+        choices=("train", "predict", "predict-v5", "hmm-train", "hmm-predict"),
+    )
     parser.add_argument(
         "--config",
         type=Path,
@@ -37,7 +41,7 @@ def main():
     )
     args = parser.parse_args()
     config = ProjectConfig.load(args.config, args.set)
-    if args.pipeline == "train" and (args.input or args.output):
+    if args.pipeline in ("train", "hmm-train") and (args.input or args.output):
         parser.error("--input and --output are only valid for prediction")
     if args.input is not None:
         config.values["paths"]["prediction_input"] = str(args.input)
@@ -60,6 +64,13 @@ def main():
             ],
             check=True,
         )
+    elif args.pipeline in ("hmm-train", "hmm-predict"):
+        pipeline = (
+            HMMTrainingPipeline(config)
+            if args.pipeline == "hmm-train"
+            else HMMPredictionPipeline(config)
+        )
+        pipeline.run()
     else:
         methods = config.values["training"].get("methods")
         if methods is not None and methods != ["knn"]:

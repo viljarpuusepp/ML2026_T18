@@ -52,3 +52,7 @@ python run.py predict --config configs/truth_v4_knn.json --input "C:/path/new_tr
 ```
 
 The preset trains only KNN on `Labeled v4/labels_pattern`, using `label=1` for suspicious and no application filter. Five grouped outer folds evaluate held-out trajectories; two grouped inner folds select the threshold using only each outer training portion. The full-fit bundle is saved under the configured external output directory. Its predictions on the same training records are in-sample. Predictions from a new trajectory require no labels; the predictor uses the saved training settings. If an output folder already exists, the pipeline creates a timestamped sibling and prints its path. To use a newly timestamped training run, set `paths.output_dir` to that folder for prediction. `training.methods` currently supports `["knn"]`; omit the setting for the existing all-method workflow.
+
+## Hidden Markov model experiment
+
+See [HMM_EXPERIMENT.md](HMM_EXPERIMENT.md) for the labeled-state HMM, grouped validation, its emission-only baseline, and training/prediction commands.

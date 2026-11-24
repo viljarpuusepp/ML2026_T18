@@ -1,0 +1,136 @@
+{
+  "paths": {
+    "project_root": "C:/Run/ut/Machine Learning/ReachU",
+    "input_glob": "Labeled v5/e_*/*_labeled.csv",
+    "output_dir": "pipeline_outputs/truth_v5_hmm",
+    "prediction_input": "",
+    "prediction_output": "pipeline_outputs/truth_v5_hmm_prediction",
+    "v5_model_dir": "truth_v5_model_comparison"
+  },
+  "data": {
+    "label_column": "suspicious",
+    "apply_application_filter": false,
+    "applications": [
+      "EMM",
+      "ESM",
+      "S1-AP",
+      "S1-AP-VOICE",
+      "5GMM",
+      "5GSM",
+      "Nsmf",
+      "NG-AP"
+    ]
+  },
+  "training": {
+    "outer_folds": 5,
+    "inner_folds": 2,
+    "seed": 42,
+    "threads": 4,
+    "batch_size": 2048
+  },
+  "models": {
+    "rare_cluster": {
+      "clusters": 8,
+      "n_init": 10,
+      "max_cluster_fraction": 0.05
+    },
+    "isolation_forest": {
+      "n_estimators": 200,
+      "score_quantile": 0.95,
+      "n_jobs": -1
+    },
+    "knn": {
+      "n_neighbors": 15,
+      "weights": "distance",
+      "n_jobs": 1,
+      "thresholds": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ]
+    },
+    "random_forest": {
+      "n_estimators": 60,
+      "max_depth": 18,
+      "min_samples_leaf": 10,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample",
+      "n_jobs": 4
+    },
+    "hist_gradient_boosting": {
+      "max_iter": 100,
+      "learning_rate": 0.07,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1,
+      "early_stopping": false,
+      "class_weight": "balanced"
+    },
+    "tree_thresholds": [
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.125,
+      0.15,
+      0.175,
+      0.2,
+      0.225,
+      0.25,
+      0.275,
+      0.3,
+      0.325,
+      0.35,
+      0.375,
+      0.4,
+      0.425,
+      0.45,
+      0.475,
+      0.5,
+      0.525,
+      0.55,
+      0.575,
+      0.6,
+      0.625,
+      0.65,
+      0.675,
+      0.7,
+      0.725,
+      0.75,
+      0.775,
+      0.8,
+      0.825,
+      0.85,
+      0.875,
+      0.9,
+      0.925,
+      0.95,
+      0.975
+    ]
+  },
+  "hmm": {
+    "transition_pseudocount": 1.0,
+    "variance_smoothing": 0.0001,
+    "thresholds": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  }
+}
