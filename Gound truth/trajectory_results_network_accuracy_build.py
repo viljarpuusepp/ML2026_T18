@@ -72,7 +72,7 @@ def sep(a, b):
 # Provisional 4G uncertainty multiplier; source radius remains unchanged.
 # Assume 4G uncertainty radius is twice the provided radius; every other
 # network uses 1x. This factor is provisional and is not learned from data.
-d["uncertainty_radius_multiplier"] = np.where(d.network.eq("4G"), 2.0, 1.0)
+d["uncertainty_radius_multiplier"] = 1 # np.where(d.network.eq("4G"), 2.0, 1.0)
 # Keep the supplied radius and derive the effective radius in meters.
 d["effective_outer_radius_m"] = (
     d.outer_radius * d.uncertainty_radius_multiplier
