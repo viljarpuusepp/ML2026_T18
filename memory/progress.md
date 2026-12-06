@@ -10,6 +10,7 @@
 - Shared memory and agent pointers were added for review; no commit, push, publication or external service is implied. Git history after this snapshot must be inspected to know whether the team has adopted them.
 
 - On 2026-11-24, a supervised record-state HMM experiment was completed on v5 with grouped holdouts. Its posterior F1 was 44.54%, below the same emission model without transitions (68.94%); see [HMM results](../docs/HMM_RESULTS.md). This is a reference-agreement experiment, not a production decision.
+- On 2026-12-06, Ibrahim's feature test (22 Nov) was merged into main and the circle-overlap rule was scored against v3 hand, v4 pattern and v5 labels; see the [feature test README](../models/feature_engineering_v3/README.md).
 
 ## Candidate next steps, not commitments
 

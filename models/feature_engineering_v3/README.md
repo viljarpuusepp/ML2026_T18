@@ -1,6 +1,6 @@
 # Feature engineering on the 23 devices (Truth v3)
 
-Ibrahim, 22 Nov 2026. Branch `ibrahim/feature-engineering-v3`, based on `main`.
+Ibrahim, 22 Nov 2026, updated 6 Dec 2026 (section "Same rules on v4 and v5 labels").
 
 **Question:** which features separate suspicious records from normal ones on devices the
 model has never seen, and how simple can the filter be?
@@ -70,6 +70,50 @@ score included 2,385 automatically inferred duplicate labels, which are all posi
 of the rule's 640 hits fell in those rows. On direct hand labels, rule C has **precision 0.77
 and recall 0.016**. Rule B drops from 0.62 / 0.05 to 0.27 / 0.014.
 
+## Same rules on v4 and v5 labels (6 Dec)
+
+`cross_reference.py` scores the circle-overlap rules against three label sets on the 23 devices
+in `data/Gound truth/Labeled v5`: v3 hand labels, Marielin's v4 pattern labels (the test-run
+version already in the v5 files), and v5 (v3 or v4). Nothing is trained. ROC AUC and average
+precision use the separation in metres as the score.
+
+**The rule reproduces the 22 Nov result exactly** on v3 rows (TP 1,933, FP 611, FN 5,223).
+
+| Reference | Rule | Precision | Recall | F1 | ROC AUC | Avg. precision | Flagged |
+|---|---|---:|---:|---:|---:|---:|---:|
+| v3 hand | no overlap with previous | 0.76 | 0.27 | 0.40 | 0.63 | 0.22 | 0.7% |
+| v4 pattern | no overlap with previous | 0.89 | 0.05 | 0.09 | 0.52 | 0.38 | 1.8% |
+| v4 pattern | no overlap with previous or next | 0.87 | 0.07 | 0.13 | 0.53 | 0.39 | 2.9% |
+| v5 | no overlap with previous | 0.93 | 0.05 | 0.09 | 0.52 | 0.39 | 1.8% |
+| v5 | no overlap with previous or next | 0.90 | 0.07 | 0.13 | 0.53 | 0.40 | 2.9% |
+
+v3 hand uses neighbours among v3 rows (as before). v4 and v5 use neighbours among all
+535,572 records. Full table: `results/cross_reference_metrics.csv`.
+
+Main points:
+
+1. **93% of v4 pattern flags have circles that overlap both neighbours** (176,082 of 189,602).
+   This matches Viljar's review of the v4 script (most A-B-A patterns overlap the A circle).
+2. **Those overlapping v4 flags almost never match the hand labels.** Where the hand labels
+   exist, 0.9% of them are suspicious, which is lower than the 1.8% among records v4 does not
+   flag. v4 flags whose circles are separate from a neighbour: 30.4% suspicious.
+   (`results/v4_split_by_overlap.csv`)
+3. **A stricter pattern label: "v4 pattern and no overlap with previous or next".** It flags
+   2.5% of records instead of 35.4%. Against the hand labels, precision goes from 0.02 to
+   0.30, recall from 0.42 to 0.25, F1 from 0.04 to 0.28. This is almost the same as the
+   overlap rule alone (F1 0.28), so v4 adds little on top of the radius check.
+   (`results/stricter_pattern_label.csv`)
+4. **The rule's agreement with the hand labels depends on which records are neighbours.**
+   With neighbours from all records instead of v3 rows, precision falls from 0.76 to 0.52
+   (F1 0.40 to 0.35). The hand labels were made on the v3 rows, so this is another sign the
+   rule may repeat how the labels were made.
+5. **As a ranking score, separation is weak** (ROC AUC 0.52 to 0.63), because most suspicious
+   records have zero separation. The rule finds jumps, not records inside a long wrong block.
+
+Caveats: the rule was chosen on the v3 hand labels, so v3 rows are not an independent test.
+None of the three label sets is physical truth, and v4 is a test run that Marielin is
+replacing.
+
 ## Long suspicious blocks in e_6621 to review
 
 | First step | Last step | Records | Start (UTC) | End (UTC) | Cells | Locations |
@@ -87,7 +131,7 @@ and recall 0.016**. Rule B drops from 0.62 / 0.05 to 0.27 / 0.014.
   unseen devices), and raw per-day cell counts. In the first run a tree used those counts to
   memorise e_6621's blocks, which caused false alarms on other devices.
 - **Training weights:** each device counts equally, so e_6621 cannot dominate the tree.
-- **Not used:** Marielin's v4 labels, because she said they were a test run and an improved
+- **Not used in `evaluate.py`:** Marielin's v4 labels, because she said they were a test run and an improved
   version is coming. On the hand-reviewed records, v4 flags 37.0% of those marked OK and 53.8%
   of those marked suspicious, so v4 and the hand labels describe quite different things.
 
@@ -96,10 +140,13 @@ and recall 0.016**. Rule B drops from 0.62 / 0.05 to 0.27 / 0.014.
 - `build_features.py`: builds the features. Feature groups: `a_` own values, `b_` time windows
   (no sorting), `c_` previous records, `d_` new excursion features, `e_` team features.
 - `evaluate.py`: runs the held-out test and writes `results/`.
+- `cross_reference.py`: scores the overlap rules against v3 hand, v4 pattern and v5 labels.
 - `results/`: `metrics.csv`, `per_device.csv`, `thresholds.json`, `final_rules.txt`,
-  `tree_importance.csv`.
+  `tree_importance.csv`, and from `cross_reference.py`: `cross_reference_metrics.csv`,
+  `v4_split_by_overlap.csv`, `stricter_pattern_label.csv`.
 
 ```powershell
 python build_features.py <checkout_of_main> features.pkl
 python evaluate.py features.pkl results
+python cross_reference.py <checkout_of_main> results
 ```
