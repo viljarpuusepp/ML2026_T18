@@ -3,6 +3,11 @@ T18.P9 - Improving trajectory data in mobile networks
 
 For the configurable Python package, training and prediction commands, see [the pipeline guide](README_REFACTOR.md). The root entry point is `run.py`; defaults are in `configs/truth_v5.json`.
 
+## Project completion assessments
+
+- [Project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md) ? Outcomes against the original project plan, including the Truth v5 results.
+- [Truth v3 manual-label assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md) ? The same objectives assessed against direct manual labels, with coverage and filtering trade-offs.
+
 ## Predict with the saved Truth v5 models
 
 The models behind the Truth v5 comparison table are saved in the original ReachU project folder. From the repository folder, apply those fitted models and the Truth v1 and ReachU rules to a new trajectory CSV in PowerShell:
