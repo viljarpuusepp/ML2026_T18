@@ -51,6 +51,10 @@ Rare clustering detected 28.47% of manually flagged records, with 1.61% precisio
 
 This comparison uses all 449,045 v3-labeled records, including inferred and rule-derived labels. The report's precision, recall and F1 table uses only the 362,608 direct manual decisions. The chart pools held-out predictions from two experiments with different fold assignments.
 
+## Computation time and processing cost
+
+Runtime was also considered when comparing filters. In the [earlier processing benchmark](PROJECT_COMPLETION_ASSESSMENT.md#computation-time-and-processing-cost), ReachU processed the full batch in **3.05 seconds**, rare clustering in **5.42 seconds**, Isolation Forest in **7.10 seconds**, Truth v1 in **73.41 seconds**, and KNN in **142.45 seconds**, with model loading timed separately. That benchmark used an earlier run and feature set. It gives context for the filtering trade-offs, while prediction cost for the v3 tree ensembles and ReachU's database workload remains unmeasured by that benchmark.
+
 ## Coverage on the full v3 input
 
 Coverage uses all 449,045 input records because it measures how many observed time windows would be left without a record after filtering. Fixed UTC windows are counted separately for each trajectory. Input-empty windows are excluded. Results depend on the recorded timestamps, and a retained observation can still have an uncertain location.

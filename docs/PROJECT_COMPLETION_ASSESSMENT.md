@@ -62,6 +62,20 @@ There were 132,852 occupied 10-second windows and 12,319 occupied 15-minute wind
 
 The project delivered evidence about which signals help detect suspicious records, how much the result changes with the labeling policy, and how much time coverage is lost. A production decision still requires an independently checked filter that meets ReachU's coverage and input ordering needs.
 
+## Computation time and processing cost
+
+The team also compared how long filters took to apply. An earlier benchmark ran the fitted methods sequentially on **455,740 application-filtered records** on one Windows machine. The times include reading the input CSVs and building the features needed by each method. Model loading is shown separately. [Benchmark and methodology](../truth_v2_model_comparison_v3_with_first/SUMMARY.md#runtime-and-retained-data)
+
+| Method | Time to process all inputs | Model loading |
+|---|---:|---:|
+| ReachU baseline | 3.05 s | N/A |
+| Rare cluster | 5.42 s | 1.68 s |
+| Isolation Forest | 7.10 s | 0.08 s |
+| Truth v1 | 73.41 s | N/A |
+| KNN | 142.45 s | 0.04 s |
+
+KNN took the longest to apply in this run. The Truth v1 time includes a temporary CSV write and reread. These measurements reflect the implementations tested, including their data preparation. They do not measure training time, recurring database-query cost, or prediction time for the later v3 and v5 tree models. The practical trade-off is whether the additional processing produces enough improvement in detection and coverage to justify it. A simple SQL rule remains attractive if it meets those needs on ReachU's inputs.
+
 ## Additional experiments and deliverables
 
 - **Later partner clarification.** The original plan examined whether one observation per 10 seconds was sufficient. The later feedback discussed by the team emphasized conservative cleanup and at least one observation per 15-minute window where possible. The database-query objective was already in the original plan.
