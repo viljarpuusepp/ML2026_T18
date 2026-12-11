@@ -76,6 +76,19 @@ The team also compared how long filters took to apply. An earlier benchmark ran 
 
 KNN took the longest to apply in this run. The Truth v1 time includes a temporary CSV write and reread. These measurements reflect the implementations tested, including their data preparation. They do not measure training time, recurring database-query cost, or prediction time for the later v3 and v5 tree models. The practical trade-off is whether the additional processing produces enough improvement in detection and coverage to justify it. A simple SQL rule remains attractive if it meets those needs on ReachU's inputs.
 
+### Truth v5 inference benchmark
+
+A separate sequential benchmark timed the saved full-fit v5 models on **535,572 records across 23 trajectories**. It ran on one Windows machine with four threads allowed. CSV reading and the shared 35-feature construction were measured once and charged to each method that uses them. Totals sum the applicable stages. Model loading is separate, and the benchmark excludes training and CSV export. Each decision matched its saved full-fit prediction.
+
+| Method | CSV reading | Feature construction | Scoring and decision | Total batch time | Model loading |
+|---|---:|---:|---:|---:|---:|
+| ReachU baseline | 6.06 s | N/A | 0.07 s | 6.13 s | N/A |
+| Histogram Gradient Boosting | 6.06 s | 9.54 s | 1.31 s | 16.91 s | 0.05 s |
+| Random Forest | 6.06 s | 9.54 s | 1.38 s | 16.98 s | 0.66 s |
+| KNN | 6.06 s | 9.54 s | 335.75 s | 351.35 s | 3.13 s |
+
+Histogram Gradient Boosting and Random Forest took about 17 seconds each for the full batch. Most of the time for both trees went to reading inputs and building features. KNN took about 351 seconds, with nearly all of that time in prediction. The ReachU baseline applied its rule without constructing episode features. Production database-query cost remains unmeasured.
+
 ## Additional experiments and deliverables
 
 - **Later partner clarification.** The original plan examined whether one observation per 10 seconds was sufficient. The later feedback discussed by the team emphasized conservative cleanup and at least one observation per 15-minute window where possible. The database-query objective was already in the original plan.
