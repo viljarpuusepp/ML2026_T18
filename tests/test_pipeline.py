@@ -1,10 +1,11 @@
 """Focused tests for configuration, grouping and retained record semantics."""
 
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
@@ -25,8 +26,8 @@ class PipelineTests(unittest.TestCase):
                     {
                         "paths": {"project_root": tmp, "output_dir": "out"},
                         "training": {"outer_folds": 5},
-                    }
-                )
+                    },
+                ),
             )
             config = ProjectConfig.load(path, ["training.outer_folds=3"])
             self.assertEqual(config.values["training"]["outer_folds"], 3)
@@ -53,7 +54,7 @@ class PipelineTests(unittest.TestCase):
                 "latitude": [48.0, 48.1, 48.0],
                 "longitude": [11.0] * 3,
                 "outer_radius": [np.nan, 100, 100],
-            }
+            },
         )
         f = FeatureBuilder().transform(frame)
         self.assertEqual(f.episode.shape, (3, 35))
@@ -65,7 +66,7 @@ class PipelineTests(unittest.TestCase):
     def test_grouped_thresholds_and_record_partitions(self):
         self.assertEqual(
             ModelTrainer.best_threshold(
-                np.array([True, False]), np.array([0.8, 0.2]), [0.5]
+                np.array([True, False]), np.array([0.8, 0.2]), [0.5],
             ),
             0.5,
         )
@@ -76,10 +77,10 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
             frame = pd.DataFrame(
-                {"step": [1, 2, 3], "suspicious": [False, True, False]}
+                {"step": [1, 2, 3], "suspicious": [False, True, False]},
             )
             save_records(
-                p, "test", frame, np.array([False, True, False]), "out_of_fold"
+                p, "test", frame, np.array([False, True, False]), "out_of_fold",
             )
             self.assertEqual(pd.read_csv(p / "test_retained.csv").step.tolist(), [1, 3])
             self.assertEqual(pd.read_csv(p / "test_suspicious.csv").step.tolist(), [2])

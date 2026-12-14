@@ -3,7 +3,7 @@
 ## Start of work
 
 1. Check the working directory and Git status; preserve existing changes.
-2. Read [memory/context.md](memory/context.md), then the relevant files in [memory/README.md](memory/README.md). Check the cited source code, configuration, data documentation and reports before relying on a memory entry.
+2. Read [memory/context.md](production/agents/memory/context.md), then the relevant files in [memory/README.md](production/agents/memory/README.md). Check the cited source code, configuration, data documentation and reports before relying on a memory entry.
 3. Search prior decisions and findings before repeating investigations. Note conflicts and stale claims rather than choosing a convenient interpretation.
 
 ## Working principles

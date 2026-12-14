@@ -1,11 +1,12 @@
 """Check held-out ranking scores, undefined cases, and all-model exports."""
 
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -25,8 +26,8 @@ class AucTests(unittest.TestCase):
         self.assertTrue(np.isnan(ranking_metrics(y, None)["roc_auc"]))
         self.assertTrue(
             np.isnan(
-                ranking_metrics(np.ones(4, dtype=bool), scores)["average_precision"]
-            )
+                ranking_metrics(np.ones(4, dtype=bool), scores)["average_precision"],
+            ),
         )
         with self.assertRaises(ValueError):
             ranking_metrics(y, [0.1, np.nan, 0.2, 0.3])
@@ -42,7 +43,7 @@ class AucTests(unittest.TestCase):
                     {
                         "step": range(n),
                         "timestamp": pd.date_range(
-                            "2026-01-01", periods=n, freq="s", tz="UTC"
+                            "2026-01-01", periods=n, freq="s", tz="UTC",
                         ),
                         "eci_nci": [i % 3 for i in range(n)],
                         "network": ["LTE"] * n,
@@ -50,10 +51,10 @@ class AucTests(unittest.TestCase):
                         "longitude": [11.0] * n,
                         "outer_radius": [100] * n,
                         "pattern_label": [i % 2 for i in range(n)],
-                    }
+                    },
                 ).to_csv(root / f"sample_{group}.csv", index=False)
             cfg["paths"].update(
-                project_root=str(root), input_glob="sample_*.csv", output_dir="train"
+                project_root=str(root), input_glob="sample_*.csv", output_dir="train",
             )
             cfg["data"]["label_column"] = "pattern_label"
             cfg["training"].update(outer_folds=2, inner_folds=2, threads=1)
@@ -64,7 +65,7 @@ class AucTests(unittest.TestCase):
             cfg["models"]["hist_gradient_boosting"]["max_iter"] = 4
             with patch(
                 "trajectory_cleanup.pipelines.baseline_flags",
-                side_effect=lambda d: {
+                side_effect=lambda d, **kwargs: {
                     "truth_v1": np.zeros(len(d), bool),
                     "reachu": np.zeros(len(d), bool),
                 },
@@ -83,8 +84,8 @@ class AucTests(unittest.TestCase):
                             pd.read_csv(p)
                             for p in sorted(
                                 (root / "train/results" / scope).glob(
-                                    f"*/{method}_labeled.csv"
-                                )
+                                    f"*/{method}_labeled.csv",
+                                ),
                             )
                         ],
                         ignore_index=True,

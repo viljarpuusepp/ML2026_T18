@@ -1,10 +1,11 @@
 """Exercise KNN-only training and reusable prediction on small trajectories."""
 
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
@@ -25,7 +26,7 @@ class KNNFlowTest(unittest.TestCase):
                     {
                         "step": range(n),
                         "timestamp": pd.date_range(
-                            "2026-01-01", periods=n, freq="s", tz="UTC"
+                            "2026-01-01", periods=n, freq="s", tz="UTC",
                         ),
                         "eci_nci": [i % 3 for i in range(n)],
                         "network": ["LTE"] * n,
@@ -33,7 +34,7 @@ class KNNFlowTest(unittest.TestCase):
                         "longitude": [11.0] * n,
                         "outer_radius": [100] * n,
                         "pattern_label": [i % 2 for i in range(n)],
-                    }
+                    },
                 )
                 frame.to_csv(root / f"sample_{group}.csv", index=False)
             cfg["data"]["label_column"] = "pattern_label"
@@ -63,16 +64,16 @@ class KNNFlowTest(unittest.TestCase):
                 Path(
                     json.loads((runs[0] / "config_used.json").read_text())["paths"][
                         "output_dir"
-                    ]
+                    ],
                 ),
                 runs[0],
             )
             train = pd.read_csv(
-                root / "train/results/full_fit/sample_0/knn_labeled.csv"
+                root / "train/results/full_fit/sample_0/knn_labeled.csv",
             )
             pred = pd.read_csv(root / "predict/knn_labeled.csv")
             self.assertTrue(
-                train[["step", "suspicious"]].equals(pred[["step", "suspicious"]])
+                train[["step", "suspicious"]].equals(pred[["step", "suspicious"]]),
             )
             self.assertEqual(
                 {p.name for p in (root / "predict").glob("*.csv")},
@@ -83,7 +84,7 @@ class KNNFlowTest(unittest.TestCase):
                     [
                         pd.read_csv(p)
                         for p in sorted(
-                            (root / "train/results" / scope).glob("*/knn_labeled.csv")
+                            (root / "train/results" / scope).glob("*/knn_labeled.csv"),
                         )
                     ],
                     ignore_index=True,
@@ -91,7 +92,7 @@ class KNNFlowTest(unittest.TestCase):
                 metric = pd.read_csv(root / "train/results/agreement_metrics.csv")
                 metric = metric[metric.scope.eq(scope)].iloc[0]
                 self.assertAlmostEqual(
-                    metric.roc_auc, roc_auc_score(rows.pattern_label, rows.model_score)
+                    metric.roc_auc, roc_auc_score(rows.pattern_label, rows.model_score),
                 )
                 self.assertAlmostEqual(
                     metric.average_precision,
@@ -100,13 +101,13 @@ class KNNFlowTest(unittest.TestCase):
             folds = json.loads((root / "train/folds.json").read_text())
             for fold in folds:
                 self.assertFalse(
-                    set(fold["training_groups"]) & set(fold["test_groups"])
+                    set(fold["training_groups"]) & set(fold["test_groups"]),
                 )
             self.assertEqual(
                 len(
                     pd.read_csv(
-                        root / "train/results/out_of_fold/sample_0/knn_labeled.csv"
-                    )
+                        root / "train/results/out_of_fold/sample_0/knn_labeled.csv",
+                    ),
                 ),
                 20,
             )

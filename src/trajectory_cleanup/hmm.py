@@ -12,7 +12,8 @@ def sequence_slices(groups):
     groups = np.asarray(groups)
     if len(groups) == 0:
         return []
-    boundaries = np.r_[0, np.flatnonzero(groups[1:] != groups[:-1]) + 1, len(groups)]
+    boundaries = np.r_[0, np.flatnonzero(
+        groups[1:] != groups[:-1]) + 1, len(groups)]
     ids = groups[boundaries[:-1]]
     if len(np.unique(ids)) != len(ids):
         raise ValueError("Each trajectory must occupy one contiguous block")
@@ -38,10 +39,10 @@ def infer_sequence(log_emission, initial, transition):
     for i in range(1, n):
         f = forward[i - 1]
         forward[i, 0] = emission[i, 0] + np.logaddexp(
-            f[0] + trans[0, 0], f[1] + trans[1, 0]
+            f[0] + trans[0, 0], f[1] + trans[1, 0],
         )
         forward[i, 1] = emission[i, 1] + np.logaddexp(
-            f[0] + trans[0, 1], f[1] + trans[1, 1]
+            f[0] + trans[0, 1], f[1] + trans[1, 1],
         )
         forward[i] -= np.logaddexp(forward[i, 0], forward[i, 1])
         a = viterbi[:, None] + trans
@@ -74,11 +75,11 @@ class SupervisedTrajectoryHMM:
                 (
                     "impute",
                     SimpleImputer(
-                        strategy="median", add_indicator=True, keep_empty_features=True
+                        strategy="median", add_indicator=True, keep_empty_features=True,
                     ),
                 ),
                 ("scale", RobustScaler()),
-            ]
+            ],
         )
         self.emission = GaussianNB(var_smoothing=variance_smoothing)
 
@@ -115,6 +116,6 @@ class SupervisedTrajectoryHMM:
         viterbi = np.empty(len(row_episode), dtype=bool)
         for span in sequence_slices(groups):
             posterior[span], viterbi[span] = infer_sequence(
-                log_rows[span], self.initial_, self.transition_
+                log_rows[span], self.initial_, self.transition_,
             )
         return posterior, viterbi, baseline

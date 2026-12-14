@@ -2,12 +2,13 @@
 
 import hashlib
 import json
-from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
+
 from .feature_builder import FeatureBuilder
 from .hmm import SupervisedTrajectoryHMM
 from .io import read_source
@@ -22,7 +23,7 @@ class HMMTrainingPipeline(TrainingPipeline):
     def new_model(self):
         h = self.cfg["hmm"]
         return SupervisedTrajectoryHMM(
-            h["transition_pseudocount"], h["variance_smoothing"]
+            h["transition_pseudocount"], h["variance_smoothing"],
         )
 
     def tune(self, x, row_ep, y, groups, train):
@@ -35,7 +36,7 @@ class HMMTrainingPipeline(TrainingPipeline):
                 raise AssertionError("Inner group leakage")
             model = self.new_model().fit(x, row_ep[a], y[a], groups[a])
             scores[validation], _, baseline[validation] = model.predict(
-                x, row_ep[b], groups[b]
+                x, row_ep[b], groups[b],
             )
         if not np.isfinite(scores).all() or not np.isfinite(baseline).all():
             raise ValueError("Incomplete inner-fold scores")
@@ -65,10 +66,12 @@ class HMMTrainingPipeline(TrainingPipeline):
                 )
                 if set(groups[train]) & set(groups[test]):
                     raise AssertionError("Outer group leakage")
-                threshold, base_threshold = self.tune(x, row_ep, y, groups, train)
-                model = self.new_model().fit(x, row_ep[train], y[train], groups[train])
+                threshold, base_threshold = self.tune(
+                    x, row_ep, y, groups, train)
+                model = self.new_model().fit(
+                    x, row_ep[train], y[train], groups[train])
                 posterior, viterbi, baseline = model.predict(
-                    x, row_ep[test], groups[test]
+                    x, row_ep[test], groups[test],
                 )
                 scores["hmm_posterior"][test] = posterior
                 scores["gaussian_emission"][test] = baseline
@@ -86,7 +89,7 @@ class HMMTrainingPipeline(TrainingPipeline):
                         "initial_counts_smoothed": model.initial_counts_.tolist(),
                         "transition_counts_smoothed": model.transition_counts_.tolist(),
                         "transition_probabilities": model.transition_.tolist(),
-                    }
+                    },
                 )
                 print(
                     f"  thresholds HMM={threshold:.3f}, emissions={base_threshold:.3f}",
@@ -97,10 +100,10 @@ class HMMTrainingPipeline(TrainingPipeline):
             ):
                 raise ValueError("Incomplete out-of-fold predictions")
             hmm_threshold = ModelTrainer.best_threshold(
-                y, scores["hmm_posterior"], self.cfg["hmm"]["thresholds"]
+                y, scores["hmm_posterior"], self.cfg["hmm"]["thresholds"],
             )
             baseline_threshold = ModelTrainer.best_threshold(
-                y, scores["gaussian_emission"], self.cfg["hmm"]["thresholds"]
+                y, scores["gaussian_emission"], self.cfg["hmm"]["thresholds"],
             )
             print("Fitting full-data HMM", flush=True)
             final_model = self.new_model().fit(x, row_ep, y, groups)
@@ -126,10 +129,10 @@ class HMMTrainingPipeline(TrainingPipeline):
             output / "models/hmm.joblib",
         )
         (output / "config_used.json").write_text(
-            json.dumps(self.cfg, indent=2), encoding="utf-8"
+            json.dumps(self.cfg, indent=2), encoding="utf-8",
         )
         (output / "folds.json").write_text(
-            json.dumps(metadata, indent=2), encoding="utf-8"
+            json.dumps(metadata, indent=2), encoding="utf-8",
         )
         (output / "model_parameters.json").write_text(
             json.dumps(
@@ -163,7 +166,7 @@ class HMMTrainingPipeline(TrainingPipeline):
                         fold="all",
                         **metrics(y, decisions[name]),
                         **ranking_metrics(y, score),
-                    )
+                    ),
                 )
                 if scope == "out_of_fold":
                     for i in range(1, self.cfg["training"]["outer_folds"] + 1):
@@ -175,15 +178,15 @@ class HMMTrainingPipeline(TrainingPipeline):
                                 fold=i,
                                 **metrics(y[mask], decisions[name][mask]),
                                 **ranking_metrics(
-                                    y[mask], score[mask] if score is not None else None
+                                    y[mask], score[mask] if score is not None else None,
                                 ),
-                            )
+                            ),
                         )
             for frame, (trajectory, a, b) in zip(frames, bounds):
                 dest = output / "results" / scope / trajectory
                 dest.mkdir(parents=True)
                 time = pd.to_datetime(
-                    frame.timestamp, format="mixed", utc=True, errors="coerce"
+                    frame.timestamp, format="mixed", utc=True, errors="coerce",
                 )
                 bins = time.dt.floor("10s")
                 timing = (time.diff().dt.total_seconds() <= 0) | time.isna()
@@ -208,9 +211,9 @@ class HMMTrainingPipeline(TrainingPipeline):
                             method=name,
                             **metrics(y[a:b], v),
                             **ranking_metrics(
-                                y[a:b], score[a:b] if score is not None else None
+                                y[a:b], score[a:b] if score is not None else None,
                             ),
-                        )
+                        ),
                     )
                     allbins = set(bins.dropna())
                     kept = set(bins[~v].dropna())
@@ -224,20 +227,20 @@ class HMMTrainingPipeline(TrainingPipeline):
                             intervals_without_retained=len(allbins - kept),
                             intervals_with_nonpositive_gap=len(bad),
                             lost_intervals_with_nonpositive_gap=len(
-                                (allbins - kept) & bad
+                                (allbins - kept) & bad,
                             ),
                             invalid_timestamps=int(time.isna().sum()),
-                        )
+                        ),
                     )
                 print(f"Exported {scope}: {trajectory}", flush=True)
         pd.DataFrame(report).to_csv(
-            output / "results/agreement_metrics.csv", index=False
+            output / "results/agreement_metrics.csv", index=False,
         )
         pd.DataFrame(per_trajectory).to_csv(
-            output / "results/metrics_by_trajectory.csv", index=False
+            output / "results/metrics_by_trajectory.csv", index=False,
         )
         pd.DataFrame(coverage).to_csv(
-            output / "results/coverage_10_seconds.csv", index=False
+            output / "results/coverage_10_seconds.csv", index=False,
         )
         paths = sorted(self.config.root.glob(self.cfg["paths"]["input_glob"]))
         manifest = []
@@ -250,10 +253,10 @@ class HMMTrainingPipeline(TrainingPipeline):
                 {
                     "trajectory": p.stem.removesuffix("_labeled"),
                     "sha256": digest.hexdigest(),
-                }
+                },
             )
         (output / "source_manifest.json").write_text(
-            json.dumps(manifest, indent=2), encoding="utf-8"
+            json.dumps(manifest, indent=2), encoding="utf-8",
         )
         print(f"Finished: {output}", flush=True)
 
@@ -263,13 +266,16 @@ class HMMPredictionPipeline:
         self.config = config
 
     def run(self):
-        bundle = joblib.load(self.config.path("output_dir") / "models/hmm.joblib")
+        bundle = joblib.load(self.config.path(
+            "output_dir") / "models/hmm.joblib")
         data, _ = read_source(self.config.path("prediction_input"))
         cfg = bundle["config"]
+
         if cfg["data"]["apply_application_filter"]:
             data = data.loc[
                 data.application_name.isin(cfg["data"]["applications"])
             ].reset_index(drop=True)
+
         if data.empty:
             raise ValueError("No rows after filtering")
         features = FeatureBuilder().transform(data)
@@ -277,7 +283,8 @@ class HMMPredictionPipeline:
             raise ValueError("Feature definitions differ from model bundle")
         with threadpool_limits(limits=cfg["training"]["threads"]):
             posterior, path, baseline = bundle["model"].predict(
-                features.episode, features.row_episode, np.zeros(len(data), dtype=int)
+                features.episode, features.row_episode, np.zeros(
+                    len(data), dtype=int),
             )
         decisions = {
             "hmm_posterior": posterior >= bundle["hmm_threshold"],
@@ -291,5 +298,6 @@ class HMMPredictionPipeline:
             frame = data.copy()
             if name in scores:
                 frame["model_score"] = scores[name]
-            save_records(output, name, frame, decisions[name], "full_fit_application")
+            save_records(output, name, frame,
+                         decisions[name], "full_fit_application")
         print(f"Predictions written: {output}", flush=True)

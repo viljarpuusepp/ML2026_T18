@@ -1,20 +1,20 @@
 # Project completion assessment using Truth v3 manual labels
 
-**T18.P9 — Improving trajectory data in mobile networks**  
-**Assessment date:** 11 December 2026  
+**T18.P9 — Improving trajectory data in mobile networks**
+**Assessment date:** 11 December 2026
 **Scope:** Alternative to the [project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md). Direct manual Truth v3 decisions are the primary reference for judging which records each method removes.
 
 The team substantially completed the research task. On the manual reference, the v3-trained Histogram Gradient Boosting model removed **2,114 manually accepted records**, compared with **103,942** for the ReachU baseline. It also found fewer manually flagged records, **1,813 versus 3,022**. The project therefore demonstrated a more selective filter that preserves substantially more observations, with lower recall at the tested threshold. A filter that satisfies the partner's coverage, detection and input-order requirements together remains to be validated.
 
 ## Evidence and scope
 
-The main comparison uses the 23 newer, application-filtered v3 trajectories. The first dataset is excluded from this ensemble experiment. There are **449,045 input records**, of which **362,608 have direct manual decisions**, including **7,156 marked suspicious**. The accuracy measures below use those direct manual decisions. Model fitting also used inferred and rule-derived v3 labels, and thresholds were selected against direct manual labels within the training portion of each fold. Five outer folds held out whole trajectories. Because the project lacks verified device positions, the metrics measure agreement with human review. See the saved project report `truth_v3_ensemble_experiment/SUMMARY.md` and the [v3 label provenance](truth_v3_model_comparison/README.md).
+The main comparison uses the 23 newer, application-filtered v3 trajectories. The first dataset is excluded from this ensemble experiment. There are **449,045 input records**, of which **362,608 have direct manual decisions**, including **7,156 marked suspicious**. The accuracy measures below use those direct manual decisions. Model fitting also used inferred and rule-derived v3 labels, and thresholds were selected against direct manual labels within the training portion of each fold. Five outer folds held out whole trajectories. Because the project lacks verified device positions, the metrics measure agreement with human review. See the saved project report `truth_v3_ensemble_experiment/SUMMARY.md` and the [v3 label provenance](model_comparisons/truth_v3_model_comparison.md).
 
 ## Assessment against the original plan
 
 | Objective | Status | Findings |
 |---|---|---|
-| Prepare and label multi-device data | **Met for research** | The team assembled versioned trajectory data and tracked the origin of each label. The direct-manual subset provides a separate reference for this assessment. [v3 label provenance](truth_v3_model_comparison/README.md) |
+| Prepare and label multi-device data | **Met for research** | The team assembled versioned trajectory data and tracked the origin of each label. The direct-manual subset provides a separate reference for this assessment. [v3 label provenance](model_comparisons/truth_v3_model_comparison.md) |
 | Engineer and assess useful movement features | **Met** | The experiments tested cell-radius overlap, distance, timing, nearby episodes and cell context. A simple rule flagging non-overlap with the previous record reached about 76% precision, 27% recall and 40% F1 on direct manual labels in a separate experiment. It is an interpretable candidate for individual jumps. The rule was chosen after examining v3 data, so it still needs independent validation. [Feature experiments](../models/feature_engineering_v3/README.md) |
 | Validate on held-out trajectories and compare against ReachU | **Met within the study** | The team separated training and test trajectories and used training-only threshold selection. It reported confusion counts and investigated errors by trajectory. Earlier work on the same trajectories informed model and feature choices, so a separate final test on new trajectories remains open. See `truth_v3_ensemble_experiment/SUMMARY.md`. |
 | Improve on the partner's filter | **Partly met** | Both supervised tree models improved F1 and reduced false removals relative to ReachU, while both missed more manually flagged records. Truth v1 scored slightly higher than either tree in F1 among the methods in the same experiment. The preferred method depends on the cost of missed jumps and unnecessary removals. |
@@ -73,4 +73,3 @@ Coverage uses all 449,045 input records because it measures how many observed ti
 There were **127,274 occupied 10-second windows** and **11,619 occupied 15-minute windows**. At the 15-minute resolution, Random Forest emptied **1** occupied window, Histogram Gradient Boosting **2**, and ReachU **732**. The KNN, Isolation Forest and rare clustering results were computed from the earlier v3 run's held-out predictions on the same input rows. The other model and baseline counts were calculated using the saved v3 ensemble decisions in `truth_v3_ensemble_experiment/model_run/oof_predictions.npz` and the original timestamps under that run's `dataset/sources`.
 
 The main outstanding question is whether a conservative rule can keep the strong coverage of the v3 tree models while recovering more of the manually confirmed jumps, especially on trajectories with long suspicious runs. A separate partner-reviewed set and an agreed trade-off between missed jumps and false removals would make that decision testable.
-

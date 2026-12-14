@@ -1,9 +1,9 @@
-from pathlib import Path
+import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 from datetime import datetime
-import sys
+from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from trajectory_cleanup.output_paths import available_output_path
@@ -21,7 +21,7 @@ class OutputPathTests(unittest.TestCase):
                 self.assertEqual(available_output_path(base), expected)
                 expected.mkdir()
                 self.assertEqual(
-                    available_output_path(base), Path(str(expected) + "_1")
+                    available_output_path(base), Path(str(expected) + "_1"),
                 )
                 self.assertTrue(base.is_dir())
 

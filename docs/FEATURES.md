@@ -1,4 +1,4 @@
-﻿# Features used by the fitted models
+# Features used by the fitted models
 
 Each trajectory is processed independently in file order. An episode is a consecutive run with unchanged `eci_nci`, `network`, latitude and longitude. Episode location is its first coordinate, radius its maximum nonnegative `outer_radius`, and times are the first and last timestamps. `log` below means `log1p`: natural logarithm of one plus the value. All records in an episode share its features. The maximum radius is used as supplied; it is not multiplied for 4G.
 
@@ -19,7 +19,13 @@ Each trajectory is processed independently in file order. An episode is a consec
 | `log_prev_speed_kmh`, `log_next_speed_kmh` | Log speed implied by minimum separation and a positive time gap. |
 | `log_radius_m` | Log episode outer radius. |
 
-KNN fits median imputation with missingness indicators and robust scaling on its training records. Rare cluster uses the same preprocessing on its training episodes. Missing values at trajectory edges and in input data are imputed from training data.
+Missing values at trajectory edges and in input data are imputed from training data.
+
+#### v3 first and v3, v5
+KNN fits median imputation with missingness indicators and robust scaling on its training records. Rare cluster uses the same preprocessing on its training episodes. 
+
+#### v4 (no KNN)
+Rare cluster fits median imputation with missingness indicators and robust scaling on its training episodes. 
 
 ## Clean Isolation Forest
 
@@ -36,6 +42,21 @@ These are the eight features of the existing clean script. The model is fitted o
 Distances are haversine distances, not road distances. Radius circles are approximate; sector direction is not used. Time features are evidence, not proof that a jump is impossible. These offline features can use later observations; they are not a real-time prediction design.
 
 ## New v3 fields
+
+#### v3 first
+
+`indoor` and `celltype_name` are preserved in the source and row-level outputs, but they are not inputs to these five reproduced methods. The comparison is therefore a same-feature rerun, not a test of whether the new fields improve filtering. Their transition patterns would require a separately evaluated feature experiment.
+
+#### v3 
+
+KNN and rare cluster also use eight episode-level cell-context values: `start_indoor`, `start_nonmacro`, `indoor_change_in_episode`, `macro_change_in_episode`, `prev_indoor_change`, `next_indoor_change`, `prev_macro_change`, and `next_macro_change`. They encode indoor/outdoor and macro/non-macro categories, changes between the first and last record in an episode, and changes between adjacent episodes. Each has a separate `_unknown` indicator. Known values are 0 or 1; for an unknown value the corresponding value is 0 and its unknown indicator is 1. Thus 16 columns are added to the original 19, for 35 numeric features. `Data_track1` does not have these fields, so all eight values are unknown there. The clean Isolation Forest still uses its existing eight features. No network radius multiplier is applied.
+
+#### v4
+
+Rare cluster also uses eight episode-level cell-context values: `start_indoor`, `start_nonmacro`, `indoor_change_in_episode`, `macro_change_in_episode`, `prev_indoor_change`, `next_indoor_change`, `prev_macro_change`, and `next_macro_change`. They encode indoor/outdoor and macro/non-macro categories, changes between the first and last record in an episode, and changes between adjacent episodes. Each has a separate `_unknown` indicator. Known values are 0 or 1; for an unknown value the corresponding value is 0 and its unknown indicator is 1. Thus 16 columns are added to the original 19, for 35 numeric features. The clean Isolation Forest still uses its existing eight features. No network radius multiplier is applied.
+
+
+#### v5
 
 KNN, rare cluster and the tree ensembles also use eight episode-level cell-context values: `start_indoor`, `start_nonmacro`, `indoor_change_in_episode`, `macro_change_in_episode`, `prev_indoor_change`, `next_indoor_change`, `prev_macro_change`, and `next_macro_change`. They encode indoor/outdoor and macro/non-macro categories, changes between the first and last record in an episode, and changes between adjacent episodes. Each has a separate `_unknown` indicator. Known values are 0 or 1; for an unknown value the corresponding value is 0 and its unknown indicator is 1. Thus 16 columns are added to the original 19, for 35 numeric features. The clean Isolation Forest still uses its existing eight features. No network radius multiplier is applied.
 

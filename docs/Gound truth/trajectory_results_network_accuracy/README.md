@@ -1,7 +1,0 @@
-# Trajectory filter with larger 4G uncertainty
-
-The filter uses twice the supplied `outer_radius` for rows where `network` is `4G`, and the supplied radius unchanged for `5G`. This 2? multiplier is a provisional assumption chosen to represent the requested larger 4G error; it is not measured or calibrated. Actual 4G and 5G cell accuracy varies, and the original radius may already capture that difference. The `network` field determines the multiplier, even where it disagrees with `rat_id`. The original `outer_radius` is preserved; `uncertainty_radius_multiplier` and `effective_outer_radius_m` show the value used.
-
-The effective radius applies to circular overlap, minimum separation, derived lower-bound speed, surrounding support and pattern rules. Episodes also split when network changes. Wider areas may suppress or alter patterns, so changing a radius does not guarantee that every individual label becomes less suspicious. The algorithm remains offline and timestamps may be wrong. The A ? B ? A ? B rule and other thresholds are as in the previous pattern-aware version.
-
-Outputs include all labeled rows, retained rows, observed 10-second coverage, candidate filters and a sample for independent review. The retained file contains `prev_retained_*` coordinates for plotting. Filter performance uses provisional labels, not independent truth. The earlier results and source data are unchanged. Run the adjacent build script to regenerate the CSV outputs.
