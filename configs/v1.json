@@ -1,0 +1,6 @@
+{
+  "paths": {
+    "input": "data/data_mod.csv",
+    "output": "outputs/v1_replay/trajectory_results_network_accuracy"
+  }
+}
