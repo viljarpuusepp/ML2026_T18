@@ -1,0 +1,72 @@
+Old-script rerun vs. Refactor
+Old-script rerun: artifacts/v4_oldscript_replay/data/teammate_v4_unsupervised
+Refactor: artifacts/v4comp_replay/data/teammate_v4_unsupervised
+
+File differences
+
+Extension: .csv
+  Different bytes: dataset/input_audit.csv
+  Different bytes: dataset/sources/*
+
+Extension: .joblib
+  Different bytes: model_run/models/rare_cluster.joblib
+
+Extension: .json
+  Different bytes: model_run/metadata.json
+
+Extension: .npz
+  Different bytes: prepared/features.npz
+
+Extension: (none)
+  Only in Refactor: inputs/
+
+Content checks for files with different bytes
+
+dataset/input_audit.csv
+  Row keys: trajectory
+  All CSV values match
+
+prepared/features.npz
+  episode_group (153926,) int16: match
+  episode_x (153926, 35) float32: match
+  isolation_x (153926, 8) float32: match
+  pattern_label (535572,) int8: match
+  row_episode (535572,) int32: match
+  row_group (535572,) int16: match
+  row_step (535572,) int64: match
+  transition_label (535572,) int8: match
+  v3_available (535572,) bool: match
+  v3_manual (535572,) bool: match
+  v3_truth (535572,) bool: match
+  ZIP member order matches: True
+  episode_group.npy: create_system 3 -> 0
+  episode_x.npy: create_system 3 -> 0
+  isolation_x.npy: create_system 3 -> 0
+  pattern_label.npy: create_system 3 -> 0
+  row_episode.npy: create_system 3 -> 0
+  row_group.npy: create_system 3 -> 0
+  row_step.npy: create_system 3 -> 0
+  transition_label.npy: create_system 3 -> 0
+  v3_available.npy: create_system 3 -> 0
+  v3_manual.npy: create_system 3 -> 0
+  v3_truth.npy: create_system 3 -> 0
+
+dataset/sources/*.csv
+  Row keys: step
+  All CSV values match
+
+Summary
+  Files in the pair: 386
+  Byte-identical files: 289
+  Files with different bytes: 27
+  Files only in Old-script rerun: 0
+  Files only in Refactor: 70
+  Byte comparisons unavailable: 0
+  Different bytes, contents match: 25
+  Different bytes, contents differ: 0
+  Different bytes, contents unchecked: 2
+  Joblib files with different bytes
+    Object fingerprint matches: 0
+    Object fingerprint differs: 0
+    Unchecked: 1
+  Rare-cluster model check: not requested

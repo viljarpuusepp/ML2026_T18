@@ -1,0 +1,249 @@
+Archive vs. Old-script rerun
+Archive: artifacts/truth_v3_model_comparison
+Old-script rerun: artifacts/v3_oldscript_replay/data/truth_v3_model_comparison
+
+File differences
+
+Extension: .7z
+  Only in Archive: dataset.7z
+  Only in Archive: results/comparison.7z
+  Only in Archive: results/full_fit.7z
+  Only in Archive: results/out_of_fold.7z
+
+Extension: .csv
+  Different bytes: results/agreement_metrics.csv
+  Different bytes: results/coverage_10_seconds.csv
+  Different bytes: results/metrics_by_label_origin.csv
+  Different bytes: results/metrics_by_trajectory_and_origin.csv
+  Only in Archive: results/previous_vs_v3_labels.csv
+
+Extension: .joblib
+  Different bytes: model_run/models/isolation_forest.joblib
+  Different bytes: model_run/models/rare_cluster.joblib
+
+Extension: .json
+  Different bytes: model_run/model_metadata.json
+
+Extension: .npz
+  Different bytes: model_run/fold_1_checkpoint.npz
+  Different bytes: model_run/fold_2_checkpoint.npz
+  Different bytes: model_run/fold_3_checkpoint.npz
+  Different bytes: model_run/fold_4_checkpoint.npz
+  Different bytes: model_run/fold_5_checkpoint.npz
+  Different bytes: model_run/full_fit_predictions.npz
+  Different bytes: model_run/oof_predictions.npz
+
+Extension: (none)
+  Only in Old-script rerun: dataset/
+  Only in Old-script rerun: results/comparison/
+  Only in Old-script rerun: results/full_fit/
+  Only in Old-script rerun: results/out_of_fold/
+
+Content checks for files with different bytes
+
+model_run/fold_1_checkpoint.npz
+  cluster (91519,) int8: match
+  isolation (91519,) bool: match
+  isolation_score (91519,) float32: match
+  knn_score (91519,) float64: match
+  rare (91519,) bool: match
+  test (91519,) int64: match
+  threshold () float64: match
+  ZIP member order matches: True
+  cluster.npy: create_system 0 -> 3
+  isolation.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare.npy: create_system 0 -> 3
+  test.npy: create_system 0 -> 3
+  threshold.npy: create_system 0 -> 3
+
+model_run/fold_2_checkpoint.npz
+  cluster (92093,) int8: match
+  isolation (92093,) bool: match
+  isolation_score (92093,) float32: match
+  knn_score (92093,) float64: match
+  rare (92093,) bool: match
+  test (92093,) int64: match
+  threshold () float64: match
+  ZIP member order matches: True
+  cluster.npy: create_system 0 -> 3
+  isolation.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare.npy: create_system 0 -> 3
+  test.npy: create_system 0 -> 3
+  threshold.npy: create_system 0 -> 3
+
+model_run/fold_3_checkpoint.npz
+  cluster (92735,) int8: differs from (92735,) int8
+  isolation (92735,) bool: match
+  isolation_score (92735,) float32: match
+  knn_score (92735,) float64: match
+  rare (92735,) bool: differs from (92735,) bool
+  test (92735,) int64: match
+  threshold () float64: match
+  ZIP member order matches: True
+  cluster.npy: uncompressed member bytes differ
+  cluster.npy: create_system 0 -> 3
+  isolation.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare.npy: uncompressed member bytes differ
+  rare.npy: create_system 0 -> 3
+  test.npy: create_system 0 -> 3
+  threshold.npy: create_system 0 -> 3
+
+model_run/fold_4_checkpoint.npz
+  cluster (90215,) int8: match
+  isolation (90215,) bool: match
+  isolation_score (90215,) float32: match
+  knn_score (90215,) float64: match
+  rare (90215,) bool: match
+  test (90215,) int64: match
+  threshold () float64: match
+  ZIP member order matches: True
+  cluster.npy: create_system 0 -> 3
+  isolation.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare.npy: create_system 0 -> 3
+  test.npy: create_system 0 -> 3
+  threshold.npy: create_system 0 -> 3
+
+model_run/fold_5_checkpoint.npz
+  cluster (89178,) int8: match
+  isolation (89178,) bool: match
+  isolation_score (89178,) float32: match
+  knn_score (89178,) float64: match
+  rare (89178,) bool: match
+  test (89178,) int64: match
+  threshold () float64: match
+  ZIP member order matches: True
+  cluster.npy: create_system 0 -> 3
+  isolation.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare.npy: create_system 0 -> 3
+  test.npy: create_system 0 -> 3
+  threshold.npy: create_system 0 -> 3
+
+model_run/full_fit_predictions.npz
+  cluster_id (455740,) int8: match
+  isolation_forest (455740,) bool: match
+  isolation_score (455740,) float32: match
+  knn (455740,) bool: match
+  knn_score (455740,) float32: differs from (455740,) float32
+  rare_cluster (455740,) bool: match
+  reachu (455740,) bool: match
+  truth_v1 (455740,) bool: match
+  ZIP member order matches: True
+  cluster_id.npy: create_system 0 -> 3
+  isolation_forest.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn.npy: create_system 0 -> 3
+  knn_score.npy: uncompressed member bytes differ
+  knn_score.npy: create_system 0 -> 3
+  rare_cluster.npy: create_system 0 -> 3
+  reachu.npy: create_system 0 -> 3
+  truth_v1.npy: create_system 0 -> 3
+
+model_run/oof_predictions.npz
+  cluster_id (455740,) int8: differs from (455740,) int8
+  fold (455740,) int8: match
+  isolation_forest (455740,) bool: match
+  isolation_score (455740,) float32: match
+  knn (455740,) bool: match
+  knn_score (455740,) float32: match
+  rare_cluster (455740,) bool: differs from (455740,) bool
+  reachu (455740,) bool: match
+  truth_v1 (455740,) bool: match
+  ZIP member order matches: True
+  cluster_id.npy: uncompressed member bytes differ
+  cluster_id.npy: create_system 0 -> 3
+  fold.npy: create_system 0 -> 3
+  isolation_forest.npy: create_system 0 -> 3
+  isolation_score.npy: create_system 0 -> 3
+  knn.npy: create_system 0 -> 3
+  knn_score.npy: create_system 0 -> 3
+  rare_cluster.npy: uncompressed member bytes differ
+  rare_cluster.npy: create_system 0 -> 3
+  reachu.npy: create_system 0 -> 3
+  truth_v1.npy: create_system 0 -> 3
+
+results/agreement_metrics.csv
+  Row keys: scope, method, population
+  CSV contents differ
+DataFrame.iloc[:, 1] (column name="TP") are different
+
+DataFrame.iloc[:, 1] (column name="TP") values are different (5.71429 %)
+  Numeric deltas (left minus right)
+  TP: min 1, max 1 (4 changed)
+  FP: min 749, max 872 (4 changed)
+  FN: min -1, max -1 (4 changed)
+  TN: min -872, max -749 (4 changed)
+  precision: min -0.0007024459777697639, max -9.03725325898698e-05 (4 changed)
+  recall: min 9.835743090391702e-05, max 0.0024271844660194164 (4 changed)
+  f1: min -0.0013098442900504742, max -0.00016096668382992868 (4 changed)
+  retention: min -0.009413921388903845, max -0.0019155658928337038 (4 changed)
+
+results/coverage_10_seconds.csv
+  Repeated inferred row keys: scope, trajectory_id, method
+  Comparing complete rows in sorted order, including duplicates
+  CSV contents differ
+DataFrame.iloc[:, 1] (column name="scope") are different
+
+DataFrame.iloc[:, 1] (column name="scope") values are different (1.25 %)
+  For the statistics, repeated keys are paired in sorted row order.
+  Numeric deltas (left minus right)
+  intervals_with_retained_record: min -96, max -4 (10 changed)
+  intervals_without_retained_record: min 4, max 96 (10 changed)
+  retained_records: min -339, max -29 (10 changed)
+
+results/metrics_by_label_origin.csv
+  Row keys: scope, method, label_origin
+  CSV contents differ
+DataFrame.iloc[:, 1] (column name="TP") are different
+
+DataFrame.iloc[:, 1] (column name="TP") values are different (5.0 %)
+  Numeric deltas (left minus right)
+  TP: min 1, max 1 (3 changed)
+  FP: min 123, max 872 (4 changed)
+  FN: min -1, max -1 (3 changed)
+  TN: min -872, max -123 (4 changed)
+  precision: min -0.00015562184052584846, max -3.0057669161161378e-05 (4 changed)
+  recall: min 9.835743090391702e-05, max 0.0006644518272425071 (3 changed)
+  f1: min -0.00027497375318052963, max 0.000338834992986925 (5 changed)
+  retention: min -0.0020364439175851734, max -0.0006644518272425244 (5 changed)
+
+results/metrics_by_trajectory_and_origin.csv
+  Row keys: scope, method, trajectory_id, label_origin
+  CSV contents differ
+DataFrame.iloc[:, 1] (column name="TP") are different
+
+DataFrame.iloc[:, 1] (column name="TP") values are different (0.20833 %)
+  Numeric deltas (left minus right)
+  TP: min 1, max 1 (3 changed)
+  FP: min 24, max 339 (17 changed)
+  FN: min -1, max -1 (3 changed)
+  TN: min -339, max -24 (17 changed)
+  precision: min -0.001620626503869571, max -1.1449331242840413e-05 (14 changed)
+  recall: min 0.00390625, max 0.005681818181818121 (3 changed)
+  f1: min -0.0024357086892407565, max 0.0029659588810246884 (15 changed)
+  retention: min -0.02074601844090529, max -0.004407964736282133 (18 changed)
+
+Summary
+  Files in the pair: 793
+  Byte-identical files: 3
+  Files with different bytes: 14
+  Files only in Archive: 5
+  Files only in Old-script rerun: 771
+  Byte comparisons unavailable: 0
+  Different bytes, contents match: 4
+  Different bytes, contents differ: 7
+  Different bytes, contents unchecked: 3
+  Joblib files with different bytes
+    Object fingerprint matches: 0
+    Object fingerprint differs: 0
+    Unchecked: 2
+  Rare-cluster model check: not requested

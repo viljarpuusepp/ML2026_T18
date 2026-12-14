@@ -1,0 +1,41 @@
+Old-script rerun vs. Refactor
+Old-script rerun: artifacts/v3_oldscript_replay/data/truth_v3_model_comparison
+Refactor: artifacts/v3comp_replay/data/truth_v3_model_comparison
+
+File differences
+
+Extension: .csv
+  Different bytes: results/metrics_by_label_origin.csv
+  Different bytes: results/metrics_by_trajectory_and_origin.csv
+
+Extension: .joblib
+  Different bytes: model_run/models/rare_cluster.joblib
+
+Extension: (none)
+  Only in Refactor: inputs/
+
+Content checks for files with different bytes
+
+results/metrics_by_label_origin.csv
+  Row keys: scope, method, label_origin
+  All CSV values match
+
+results/metrics_by_trajectory_and_origin.csv
+  Row keys: scope, method, trajectory_id, label_origin
+  All CSV values match
+
+Summary
+  Files in the pair: 840
+  Byte-identical files: 785
+  Files with different bytes: 3
+  Files only in Old-script rerun: 0
+  Files only in Refactor: 52
+  Byte comparisons unavailable: 0
+  Different bytes, contents match: 2
+  Different bytes, contents differ: 0
+  Different bytes, contents unchecked: 1
+  Joblib files with different bytes
+    Object fingerprint matches: 0
+    Object fingerprint differs: 0
+    Unchecked: 1
+  Rare-cluster model check: not requested
