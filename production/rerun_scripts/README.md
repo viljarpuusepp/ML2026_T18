@@ -11,6 +11,8 @@ IFS= read -r ORIGINAL_REPO
 
 ## Original scripts
 
+The legacy comparison directories were removed from current main. For an original-script replay, use a separate checkout or complete archive of commit `fb480db` (before removal), including its data. Do not point the original-script launchers at current main. The refactored commands below do not require those directories.
+
 On macOS, the built-in `tar` can read the supplied `.7z` files. On systems with GNU tar, install `bsdtar` so the launchers can use it for these archives.
 
 ```bash

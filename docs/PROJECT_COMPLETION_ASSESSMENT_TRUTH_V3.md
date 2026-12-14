@@ -39,7 +39,7 @@ The [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#additional-experiments
 
 False removals are records flagged by a method that the manual reference marked for retention. The baseline uses the missing cell-update flag and non-`ims` APN rule on the already application-filtered input. One trajectory contained about **77%** of manually flagged records. Histogram Gradient Boosting found **6.79%** of them on that trajectory and **87.84%** on the others combined. A pooled score alone conceals this difference. Source: `truth_v3_ensemble_experiment/SUMMARY.md`.
 
-KNN had the highest ROC AUC among the four scored methods in the full v3 comparison (0.723). On the direct manual subset its ROC AUC was 0.624 and its F1 was 25.12% at the saved fold-specific thresholds. KNN came from the earlier v3 run that included the first dataset in its training and validation pool. Its results here are restricted to the same 23 newer trajectories and matched by trajectory and step. Its folds differ from the tree experiment's. [Earlier v3 run](../truth_v3_model_comparison/SUMMARY.md)
+KNN had the highest ROC AUC among the four scored methods in the full v3 comparison (0.723). On the direct manual subset its ROC AUC was 0.624 and its F1 was 25.12% at the saved fold-specific thresholds. KNN came from the earlier v3 run that included the first dataset in its training and validation pool. Its results here are restricted to the same 23 newer trajectories and matched by trajectory and step. Its folds differ from the tree experiment's. [Earlier v3 run](summaries/truth_v3_COMAPRISON_SUMMARY.md)
 
 Isolation Forest found 49.78% of manually flagged records, but it also removed 144,331 manually accepted records. Its ROC AUC was 0.576 on the manual subset and 0.485 on the full v3 label set. Like KNN, its saved held-out predictions come from the earlier v3 run and are matched to the same 23 newer trajectories.
 
@@ -47,7 +47,7 @@ Rare clustering detected 28.47% of manually flagged records, with 1.61% precisio
 
 ## ROC comparison
 
-![Truth v3 ROC comparison across nine trajectory filters](../truth_v3_model_comparison/truth_v3_all_models_roc.png)
+![Truth v3 ROC comparison across nine trajectory filters](figures/truth_v3_all_models_roc.png)
 
 This comparison uses all 449,045 v3-labeled records, including inferred and rule-derived labels. The report's precision, recall and F1 table uses only the 362,608 direct manual decisions. The chart pools held-out predictions from two experiments with different fold assignments.
 

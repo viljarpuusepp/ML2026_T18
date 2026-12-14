@@ -61,4 +61,4 @@ Original input columns are kept. Original `prev_latitude` and `prev_longitude` r
 - `cluster_labeled.csv`: all input records and the calculated features and decisions.
 - `cluster_retained.csv`: rows with `cluster_suspicious = False`, plus recalculated predecessor fields.
 - `model_summary.json`: run counts, cluster counts, rare cluster IDs, settings and the model feature list.
-- [Rare-cluster results](../../reports/RARE_CLUSTER_RESULTS_REPORT.md): comparison against the Ground Truth v2 snapshot used for that report.
+- [Rare-cluster results](../reports/RARE_CLUSTER_RESULTS_REPORT.md): comparison against the Ground Truth v2 snapshot used for that report.

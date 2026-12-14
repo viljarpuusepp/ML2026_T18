@@ -4,11 +4,11 @@ Recorded 2026-11-23; underlying event dates and authors are unknown unless the s
 
 ## Label agreement is reference-dependent
 
-- **Status:** Confirmed as reported. **Evidence:** In the same v5 comparison, histogram boosting F1 is 88.14% against all v5 labels but 4.16% against the separate v3 direct-manual reference on a subset. These use different references and populations. **Source:** [v5 summary](../../../truth_v5_model_comparison/SUMMARY.md). **Implication:** Do not describe either number as physical accuracy or compare them as an ordinary before/after test.
+- **Status:** Confirmed as reported. **Evidence:** In the same v5 comparison, histogram boosting F1 is 88.14% against all v5 labels but 4.16% against the separate v3 direct-manual reference on a subset. These use different references and populations. **Source:** [v5 summary](../../../docs/summaries/truth_v5_COMPARISON_SUMMARY.md). **Implication:** Do not describe either number as physical accuracy or compare them as an ordinary before/after test.
 
 ## Episode rarity is not record rarity
 
-- **Status:** Confirmed for the documented unsupervised implementation. **Evidence:** The v4 run applies rarity to training episodes, while different episode sizes and held-out trajectories can produce a much larger removed share of records. **Sources:** [v4 methodology](../../../docs/model_comparisons/teammate_v4_unsupervised.md), [v4 summary](../../../teammate_v4_unsupervised/SUMMARY.md). **Implication:** Evaluate record retention and time coverage alongside recall.
+- **Status:** Confirmed for the documented unsupervised implementation. **Evidence:** The v4 run applies rarity to training episodes, while different episode sizes and held-out trajectories can produce a much larger removed share of records. **Sources:** [v4 methodology](../../../docs/model_comparisons/teammate_v4_unsupervised.md), [v4 summary](../../../docs/summaries/v4_SUMMARY.md). **Implication:** Evaluate record retention and time coverage alongside recall.
 
 ## Retained rows and original jumps are different objects
 
@@ -16,7 +16,7 @@ Recorded 2026-11-23; underlying event dates and authors are unknown unless the s
 
 ## Radius, timing and reference caveats
 
-- **Status:** Confirmed as documented implementation and limitations. **Evidence:** Current shared features use supplied outer radii and circular overlap bounds; timestamps can be delayed or wrong, and coverage counts on observed ten-second bins do not prove a correct position. **Sources:** [features](../../../docs/FEATURES.md), [v5 summary](../../../truth_v5_model_comparison/SUMMARY.md). **Implication:** Do not treat high implied speed alone or nominal coverage as ground truth.
+- **Status:** Confirmed as documented implementation and limitations. **Evidence:** Current shared features use supplied outer radii and circular overlap bounds; timestamps can be delayed or wrong, and coverage counts on observed ten-second bins do not prove a correct position. **Sources:** [features](../../../docs/FEATURES.md), [v5 summary](../../../docs/summaries/truth_v5_COMPARISON_SUMMARY.md). **Implication:** Do not treat high implied speed alone or nominal coverage as ground truth.
 
 ## Historical label-semantics note needs context
 

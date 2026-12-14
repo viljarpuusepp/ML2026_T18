@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import argparse
-import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
@@ -48,22 +47,16 @@ def main():
     if args.output is not None:
         config.values["paths"]["prediction_output"] = str(args.output)
     if args.pipeline == "predict-v5":
-        legacy_dir = config.path("v5_model_dir")
-        script = legacy_dir / "predict_models.py"
-        if not script.is_file():
-            raise FileNotFoundError(f"Saved v5 prediction script not found: {script}")
+        from models.predict_new import main as predict_saved_models
+
         prediction_output = available_output_path(config.path("prediction_output"))
         print(f"Prediction output: {prediction_output}", flush=True)
-        subprocess.run(
-            [
-                sys.executable,
-                str(script),
-                str(config.path("prediction_input")),
-                "--output",
-                str(prediction_output),
-            ],
-            check=True,
-        )
+        predict_saved_models([
+            "--version", "v5",
+            "--root", str(config.path("v5_model_dir")),
+            "--input", str(config.path("prediction_input")),
+            "--output", str(prediction_output),
+        ])
     elif args.pipeline in ("hmm-train", "hmm-predict"):
         pipeline = (
             HMMTrainingPipeline(config)

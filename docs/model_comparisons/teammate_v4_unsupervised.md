@@ -11,7 +11,7 @@ All 535,572 teammate-file records were used. No application allowlist was applie
 - **Rare cluster:** 8 K-means clusters on episodes, with fixed random seed 42; training episode clusters comprising at most 5% of training episodes are flagged. Uses the 19 original episode features plus eight cell-context features and their eight unknown indicators. Imputation and robust scaling are fitted only on training episodes.
 - **Clean Isolation Forest:** 200 trees on eight clean episode features, with a training-set 95th-percentile anomaly-score cutoff. Median imputation is fitted only on training episodes.
 
-Both are unsupervised, and use offline context from preceding and following episodes. Radius values are taken as supplied, without a 4G multiplier. See [feature definitions](../FEATURES.md) for definitions. Episode rather than row weighting means a nominal 5% episode threshold does not imply 5% of records will be flagged. The out-of-fold results use five GroupKFold splits, holding out whole trajectories, including preprocessing and fitting. Full-fit model outputs on these same records are in-sample. Model choice/settings were based on prior experiments, so this is not an untouched external test of the entire model-selection process.
+Both are unsupervised, and use offline context from preceding and following episodes. Radius values are taken as supplied, without a 4G multiplier. See [feature definitions](teammate_v4_unsupervised/FEATURES.md) for definitions. Episode rather than row weighting means a nominal 5% episode threshold does not imply 5% of records will be flagged. The out-of-fold results use five GroupKFold splits, holding out whole trajectories, including preprocessing and fitting. Full-fit model outputs on these same records are in-sample. Model choice/settings were based on prior experiments, so this is not an untouched external test of the entire model-selection process.
 
 ## What the labels mean
 
@@ -37,3 +37,5 @@ python -m model_comparisons.run_comparison --version v4
 ```
 
 The default replay reuses the archived V4 inputs. It evaluates model results against saved V4 labels. See the [V4 label section](../labels/labeling_logic.md#labeled-v4-pattern-and-transition-reference-labels) and the [optional regeneration steps](../replay-validation.md#teammate-v4-unsupervised-comparison) for the separate labeling workflow.
+
+Historical experiment documentation: [exact feature specification](teammate_v4_unsupervised/FEATURES.md).

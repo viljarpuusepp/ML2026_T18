@@ -14,7 +14,7 @@ This comparison uses the 24 previously filtered trajectories and `Labeled v3`, m
 - **Truth v1:** existing rules applied without a 4G radius multiplier.
 - **ReachU filter:** retain if `cell_updated_flag` is missing and `apn_name` is not `ims`; a missing APN is retained if the flag is missing. This is separate from the application allowlist.
 
-KNN and rare cluster use the most recent configuration: 19 episode features and eight cell-context values plus eight corresponding unknown indicators. An absent `indoor` or `celltype_name` is unknown, including for the first dataset. [feature definitions](../FEATURES.md) documents definitions. Feature construction may use later episodes within the same trajectory, so these are offline predictions. Label edits do not alter unsupervised model inputs.
+KNN and rare cluster use the most recent configuration: 19 episode features and eight cell-context values plus eight corresponding unknown indicators. An absent `indoor` or `celltype_name` is unknown, including for the first dataset. [feature definitions](truth_v3_model_comparison/FEATURES.md) documents definitions. Feature construction may use later episodes within the same trajectory, so these are offline predictions. Label edits do not alter unsupervised model inputs.
 
 Five outer GroupKFold splits isolate full trajectories. Scaling, imputation and model fitting are fitted on the outer training groups. KNN uses two grouped inner folds inside each outer training portion for threshold selection. The original-timestamp 10-second coverage report includes only intervals with input records; timestamps and labels may be uncertain and coverage does not guarantee a correct point.
 
@@ -31,7 +31,7 @@ Five outer GroupKFold splits isolate full trajectories. Scaling, imputation and 
 
 ## Reproduction
 
-See the [saved summary](../summaries/truth_v3_COMPARISON_SUMMARY.md) for the historical results.
+See the [saved summary](../summaries/truth_v3_COMAPRISON_SUMMARY.md) for the historical results.
 
 Run from the repository root after installing the project and restoring the reference artifacts. See [replay commands](../../production/rerun_scripts/README.md) for setup and original-script replays.
 
@@ -42,3 +42,5 @@ python -m model_comparisons.run_comparison --version v3
 The default replay reuses archived data and prepared arrays. Rebuilding the input requires the earlier cell-context run and `--rebuild-inputs --cell-context PATH`. The previous-versus-V3 CSV and generated summary also depend on earlier out-of-fold predictions. The default omits them if that earlier input is unavailable.
 
 Model configuration and feature choices were informed by previous experiments on these trajectories. Although each out-of-fold prediction was fitted without that trajectory, the overall experiment is not a fully untouched external test of the entire model-selection process.
+
+Historical experiment documentation: [exact feature specification](truth_v3_model_comparison/FEATURES.md) and [recorded Python/library versions](truth_v3_model_comparison/environment.txt).

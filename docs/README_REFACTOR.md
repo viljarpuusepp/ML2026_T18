@@ -41,7 +41,7 @@ For a v3-label run using the previously assembled v3 source files, use `python r
 
 ## Applying the saved Truth v5 comparison models
 
-Use `python run.py predict-v5 --input "/path/to/input.csv" --output "/path/to/new-output"` to run the original comparison predictor and its saved models. `paths.v5_model_dir` identifies its folder. `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. If the output folder exists, a timestamped sibling is created.
+Use `python run.py predict-v5 --input "/path/to/input.csv" --output "/path/to/new-output"` to run the consolidated comparison predictor and its saved models. `paths.v5_model_dir` identifies the directory containing the extracted model_run/models and ensemble_run/models bundles (no legacy Python scripts required). `--input` and `--output` also work with `run.py predict`, which instead loads the bundle created by this repository's `train` command. Relative input and output paths are resolved against `paths.project_root`. If the output folder exists, a timestamped sibling is created.
 
 ## Repository layout
 

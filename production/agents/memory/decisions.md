@@ -4,7 +4,7 @@ Entries describe the referenced scope, not blanket rules for all historical runs
 
 ## Shared memory protocol
 
-- **Date recorded:** 2026-11-23. **Status:** Confirmed for this requested setup. **Source:** [AGENTS.md](../../../AGENTS.md), [memory guide](README.md). **Decision and rationale:** Maintain a Git-reviewable, vendor-neutral memory index with a common agent instruction file and lightweight adapters; avoid storing personal data or raw records. **Author:** project request; initial implementation by an AI coding agent.
+- **Date recorded:** 2026-11-23. **Status:** Confirmed for this requested setup. **Source:** [shared instructions](../AGENTSo.md), [memory guide](README.md). **Decision and rationale:** Maintain a Git-reviewable, vendor-neutral memory index with a common agent instruction file and lightweight adapters; avoid storing personal data or raw records. **Author:** project request; initial implementation by an AI coding agent.
 
 ## V5 reference is a union, with explicit missingness
 

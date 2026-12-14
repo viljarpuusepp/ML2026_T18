@@ -16,7 +16,7 @@ Five outer GroupKFold splits hold out complete trajectories, including the first
 
 Reference labels include rule-generated and inferred decisions. `results/metrics_by_label_origin.csv` and `metrics_by_trajectory_and_origin.csv` distinguish direct manual transfers, inferred duplicate resolutions and Truth v1-generated labels. Evaluating Truth v1 on labels created by itself is circular; direct-manual held-out results are more informative but still assess agreement with reference labels, not verified physical accuracy. Time and location data can be uncertain, and nearly all directly labeled suspicious observations remain concentrated in one trajectory.
 
-The original 19 episode features and clean Isolation Forest features are unchanged. `indoor` and `celltype_name` are preserved but not used by these five reproduced methods. Full trajectory context includes later observations, so these are offline methods. See [feature definitions](../FEATURES.md).
+The original 19 episode features and clean Isolation Forest features are unchanged. `indoor` and `celltype_name` are preserved but not used by these five reproduced methods. Full trajectory context includes later observations, so these are offline methods. See [feature definitions](truth_v2_model_comparison_v3_with_first/FEATURES.md).
 
 `results/coverage_10_seconds.csv` shows observed original-timestamp intervals with and without a retained record. It excludes intervals with no input records; retained points are not proven correct and timestamps may be wrong. This does not guarantee one correct record per interval.
 
@@ -40,3 +40,5 @@ python -m model_comparisons.run_comparison --version v2 \
 ```
 
 Use the assembled archive dataset, including `sources/Data_track1.csv`. The [replay guide](../reproduce.md) explains how to unpack it. Rebuilding the dataset from scratch requires the original filtered trajectories and first-trajectory inputs. Runtime metrics are wall-clock measurements for the recorded setup.
+
+Historical experiment documentation: [exact feature specification](truth_v2_model_comparison_v3_with_first/FEATURES.md) and [recorded Python/library versions](truth_v2_model_comparison_v3_with_first/environment.txt).

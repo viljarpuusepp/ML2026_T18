@@ -19,4 +19,4 @@ Update only relevant memory entries for significant decisions, results, findings
 
 ## Repository commands
 
-Run from the repository root. `python run.py --help` displays the available entry points. `python -m unittest discover -s tests -q` runs the current test suite; tests use temporary data and folders. See [docs/README_REFACTOR.md](docs/README_REFACTOR.md) and the configuration before training or predicting; default paths refer to a local external project directory, and training can be expensive. A test pass does not establish model accuracy or hosted CI enforcement.
+Run from the repository root. `python run.py --help` displays the available entry points. `python -m unittest discover -s tests -q` runs the current test suite; tests use temporary data and folders. See [docs/README_REFACTOR.md](../../docs/README_REFACTOR.md) and the configuration before training or predicting; default paths refer to a local external project directory, and training can be expensive. A test pass does not establish model accuracy or hosted CI enforcement.

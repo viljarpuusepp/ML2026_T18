@@ -8,7 +8,7 @@ Each result is tied to its population, reference and split; results from differe
 
 ## V5 model comparison
 
-- **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../../../truth_v5_model_comparison/SUMMARY.md), [v5 methodology](../../../docs/model_comparisons/truth_v5_model_comparison.md), [metrics CSV](../../../data/truth_v5_model_comparison/results/agreement_metrics.csv).
+- **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../../../docs/summaries/truth_v5_COMPARISON_SUMMARY.md), [v5 methodology](../../../docs/model_comparisons/truth_v5_model_comparison.md), [metrics CSV](../../../data/truth_v5_model_comparison/results/agreement_metrics.csv).
 
 | Method | Precision | Recall | F1 | Retention |
 | --- | ---: | ---: | ---: | ---: |
@@ -26,7 +26,7 @@ The same report separately evaluates the original v3 direct-manual decisions on 
 
 ## V3 filtered comparison
 
-- **Status:** Confirmed as a historical reported experiment. **Population:** 455,740 filtered records in 24 trajectories; the direct-manual evaluation is a subset. **Source:** [v3 summary](../../../truth_v3_model_comparison/SUMMARY.md). **Result:** On the direct-manual subset, KNN precision 24.43%, recall 26.22%, F1 25.29%; Truth v1 F1 34.25%. V3 and v5 references, populations and preprocessing differ; do not interpret score changes as the effect of one variable without a controlled comparison.
+- **Status:** Confirmed as a historical reported experiment. **Population:** 455,740 filtered records in 24 trajectories; the direct-manual evaluation is a subset. **Source:** [v3 summary](../../../docs/summaries/truth_v3_COMAPRISON_SUMMARY.md). **Result:** On the direct-manual subset, KNN precision 24.43%, recall 26.22%, F1 25.29%; Truth v1 F1 34.25%. V3 and v5 references, populations and preprocessing differ; do not interpret score changes as the effect of one variable without a controlled comparison.
 
 ## First-dataset rare clustering
 

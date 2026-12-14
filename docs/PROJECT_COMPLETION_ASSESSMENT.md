@@ -12,10 +12,10 @@ The team substantially completed the research task. It built labeled datasets, t
 |---|---|---|
 | Prepare and label trajectory data | **Met for research** | The project expanded from 15,875 records in one trajectory to 535,572 records across 23 newer trajectories in the v5 experiment. Label provenance distinguishes manual decisions, inferred duplicate decisions and rule-based labels. The plan anticipated working without GPS reference data, so actual device positions remain unverified. [Label construction and experiment population](model_comparisons/truth_v5_model_comparison.md) |
 | Identify useful attributes and movement patterns | **Met** | The team tested distance, timing, cell-radius overlap, local trajectory consistency and cell context. The simple non-overlap rule reached about 76% precision and 27% recall against direct v3 manual labels. It identified a useful signal for individual jumps, with limited detection inside long suspicious runs. [Feature definitions](FEATURES.md) and [feature experiments](../models/feature_engineering_v3/README.md) |
-| Evaluate on unseen data and compare with ReachU | **Met within the study** | Five outer folds held out whole trajectories. Supervised thresholds were selected within the training portion of each fold. Results include confusion counts, ROC analysis and separate false-positive and false-negative exports. Earlier experiments on these trajectories informed model and feature choices, so a separate final evaluation on new trajectories remains open. [Evaluation methodology](model_comparisons/truth_v5_model_comparison.md) and [ROC comparison](../truth_v5_model_comparison/truth_v5_all_models_roc.png) |
-| Demonstrate an improvement over the existing filter | **Partly met** | Histogram Gradient Boosting reached 88.14% F1 against v5 compared with 41.20% for the ReachU baseline. Agreement was much lower on the direct v3 manual labels. The result demonstrates improvement for a particular reference policy and evaluation population. [Comparison results](../truth_v5_model_comparison/SUMMARY.md) |
+| Evaluate on unseen data and compare with ReachU | **Met within the study** | Five outer folds held out whole trajectories. Supervised thresholds were selected within the training portion of each fold. Results include confusion counts, ROC analysis and separate false-positive and false-negative exports. Earlier experiments on these trajectories informed model and feature choices, so a separate final evaluation on new trajectories remains open. [Evaluation methodology](model_comparisons/truth_v5_model_comparison.md) and [ROC comparison](figures/truth_v5_all_models_roc.png) |
+| Demonstrate an improvement over the existing filter | **Partly met** | Histogram Gradient Boosting reached 88.14% F1 against v5 compared with 41.20% for the ReachU baseline. Agreement was much lower on the direct v3 manual labels. The result demonstrates improvement for a particular reference policy and evaluation population. [Comparison results](summaries/truth_v5_COMPARISON_SUMMARY.md) |
 | Translate findings into a database query and support unsorted inputs | **Partly met** | A shallow-tree SQL prototype was produced for the first dataset. Its later time block yielded 37% recall and zero observed false positives against historical v1 labels. That test used one trajectory. Record-only and unsorted time-window approaches performed poorly in the multi-trajectory experiment. The stronger contextual methods rely on ordered observations, and a query validated for ReachU's unordered inputs remains open. [Multi-trajectory evidence](../models/feature_engineering_v3/README.md) |
-| Examine sampling intervals and incorporate partner feedback | **Met as an analysis, partly met as a filtering outcome** | The team measured the original 10-second target. A follow-up check measured the later 15-minute preference discussed by the team. The model with the highest v5 F1 preserved fewer occupied windows than the ReachU and Truth v1 rules. [10-second coverage and evaluation limits](../truth_v5_model_comparison/SUMMARY.md) |
+| Examine sampling intervals and incorporate partner feedback | **Met as an analysis, partly met as a filtering outcome** | The team measured the original 10-second target. A follow-up check measured the later 15-minute preference discussed by the team. The model with the highest v5 F1 preserved fewer occupied windows than the ReachU and Truth v1 rules. [10-second coverage and evaluation limits](summaries/truth_v5_COMPARISON_SUMMARY.md) |
 
 ## What the model comparisons establish
 
@@ -25,7 +25,7 @@ The team substantially completed the research task. It built labeled datasets, t
 | Same v5-trained predictions evaluated against matched direct v3 manual labels | 4.16% | 5.30% |
 | Separate v3-trained model evaluated against direct v3 manual labels | 32.72% | 5.30% |
 
-The v3-trained model found 25.34% of manually flagged records. V5 combines v3 decisions with v4 pattern-based removals, so high v5 agreement also reflects the model's ability to reproduce those pattern-based decisions. The ReachU comparator retains records when the cell update flag is missing and the APN is not `ims`. The v5 experiment did not apply the application-name allowlist. [v5 comparison](../truth_v5_model_comparison/SUMMARY.md) and [v3 label provenance](model_comparisons/truth_v3_model_comparison.md)
+The v3-trained model found 25.34% of manually flagged records. V5 combines v3 decisions with v4 pattern-based removals, so high v5 agreement also reflects the model's ability to reproduce those pattern-based decisions. The ReachU comparator retains records when the cell update flag is missing and the APN is not `ims`. The v5 experiment did not apply the application-name allowlist. [v5 comparison](summaries/truth_v5_COMPARISON_SUMMARY.md) and [v3 label provenance](model_comparisons/truth_v3_model_comparison.md)
 
 ### KNN, Isolation Forest and rare clustering
 
@@ -37,11 +37,11 @@ The table uses the same 535,572 held-out v5 records as the main comparison.
 | Isolation Forest | 6.85% | 7.42% | 7.13% | 0.151 |
 | KNN | 78.98% | 87.00% | 82.80% | 0.915 |
 
-KNN reached 87.00% recall and 82.80% F1 against v5, above the ReachU baseline's 41.20% F1. Both unsupervised methods had lower F1 than the baseline. The rare-cluster rule supplies a binary decision, which appears as a single point in the chart. [Held-out results](../truth_v5_model_comparison/SUMMARY.md)
+KNN reached 87.00% recall and 82.80% F1 against v5, above the ReachU baseline's 41.20% F1. Both unsupervised methods had lower F1 than the baseline. The rare-cluster rule supplies a binary decision, which appears as a single point in the chart. [Held-out results](summaries/truth_v5_COMPARISON_SUMMARY.md)
 
 ## ROC comparison
 
-![Truth v5 ROC comparison across nine trajectory filters](../truth_v5_model_comparison/truth_v5_all_models_roc.png)
+![Truth v5 ROC comparison across nine trajectory filters](figures/truth_v5_all_models_roc.png)
 
 This chart evaluates held-out results against the combined Truth v5 labels. Curves show methods with continuous scores. Points show the original decisions for all nine methods.
 
@@ -58,13 +58,13 @@ The team discussed later partner feedback favouring the removal of clearly impla
 | Isolation Forest | 59.02% | 55.33% |
 | KNN | 63.08% | 84.74% |
 
-There were 132,852 occupied 10-second windows and 12,319 occupied 15-minute windows across the 23 newer v5 trajectories. The 15-minute figures were calculated from original timestamps and saved held-out decisions, using the same population as the published 10-second coverage. [v5 coverage report](../truth_v5_model_comparison/SUMMARY.md)
+There were 132,852 occupied 10-second windows and 12,319 occupied 15-minute windows across the 23 newer v5 trajectories. The 15-minute figures were calculated from original timestamps and saved held-out decisions, using the same population as the published 10-second coverage. [v5 coverage report](summaries/truth_v5_COMPARISON_SUMMARY.md)
 
 The project delivered evidence about which signals help detect suspicious records, how much the result changes with the labeling policy, and how much time coverage is lost. A production decision still requires an independently checked filter that meets ReachU's coverage and input ordering needs.
 
 ## Computation time and processing cost
 
-The team also compared how long filters took to apply. An earlier benchmark ran the fitted methods sequentially on **455,740 application-filtered records** on one Windows machine. The times include reading the input CSVs and building the features needed by each method. Model loading is shown separately. [Benchmark and methodology](../truth_v2_model_comparison_v3_with_first/SUMMARY.md#runtime-and-retained-data)
+The team also compared how long filters took to apply. An earlier benchmark ran the fitted methods sequentially on **455,740 application-filtered records** on one Windows machine. The times include reading the input CSVs and building the features needed by each method. Model loading is shown separately. [Benchmark and methodology](summaries/v1_v3_COMPARISON_SUMMARY.md#runtime-and-retained-data)
 
 | Method | Time to process all inputs | Model loading |
 |---|---:|---:|

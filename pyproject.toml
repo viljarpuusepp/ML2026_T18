@@ -9,6 +9,9 @@ description = "Reusable trajectory anomaly features and model pipelines"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas>=2.0", "scipy", "scikit-learn>=1.5", "joblib", "threadpoolctl", "PyYAML", "tqdm"]
 
+[project.optional-dependencies]
+plots = ["matplotlib"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

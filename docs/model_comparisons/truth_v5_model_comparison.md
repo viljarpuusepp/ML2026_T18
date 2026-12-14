@@ -16,7 +16,7 @@ V5 is an operational reference, not independently verified physical ground truth
 - **Either model** flags when either tree ensemble flags; **both models** flags only when both do. These are fixed combinations of the separately chosen thresholds.
 - **Truth v1** and **ReachU filter** are applied rules, not trained. ReachU retains rows when `cell_updated_flag` is missing and `apn_name` is not `ims`; missing APNs are retained when the flag is missing. This rule is separate from the application allowlist, which was not applied.
 
-KNN, rare cluster and the tree ensembles use 19 episode features and eight cell-context features plus eight unknown indicators, 35 in total. Isolation Forest uses eight clean features. [feature definitions](../FEATURES.md) describes the definitions; the tree models use the same 35 inputs with training-fold median imputation. All features are offline: they can use observations after a record within the same trajectory. Each episode has one shared model decision, even if individual labels within an episode differ. Radius values are used as supplied without an additional 4G multiplier.
+KNN, rare cluster and the tree ensembles use 19 episode features and eight cell-context features plus eight unknown indicators, 35 in total. Isolation Forest uses eight clean features. [feature definitions](truth_v5_model_comparison/FEATURES.md) describes the definitions; the tree models use the same 35 inputs with training-fold median imputation. All features are offline: they can use observations after a record within the same trajectory. Each episode has one shared model decision, even if individual labels within an episode differ. Radius values are used as supplied without an additional 4G multiplier.
 
 ## Validation and references
 
@@ -51,3 +51,5 @@ python -m model_comparisons.run_comparison --version v5
 ```
 
 The default replay reuses archived V5 data and prepared features and stages the V4 provenance inputs. A rebuild requires the V5 labels plus the corresponding V4 source records and prepared arrays. The [replay guide](../reproduce.md) explains the distinction between an archived input and a rebuilt one.
+
+Historical experiment documentation: [exact feature specification](truth_v5_model_comparison/FEATURES.md) and [recorded Python/library versions](truth_v5_model_comparison/environment.txt).

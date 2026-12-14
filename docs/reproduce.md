@@ -35,3 +35,24 @@ python -m models.predict_new --version v3 \
 ```
 
 The historical V5 ensemble bundle may require restoring `model_run.7z` into the run directory before prediction. See the [configurable pipeline guide](README_REFACTOR.md) for the separate `run.py` interface.
+
+## Recreate the historical ROC plots
+
+The published plots are preserved in [Truth v3](figures/truth_v3_all_models_roc.png) and [Truth v5](figures/truth_v5_all_models_roc.png). They use saved out-of-fold predictions, not full-fit predictions. Install the optional plotting dependency with `python -m pip install -e ".[plots]"`.
+
+```sh
+python -m model_comparisons.plot_truth_v3_all_models_roc --results-root "/path/to/ReachU" --output "/path/to/truth_v3_roc.png"
+python -m model_comparisons.plot_truth_v5_all_models_roc --results-root "/path/to/truth_v5_model_comparison" --output "/path/to/truth_v5_roc.png"
+```
+
+For V3, the results root must contain both the original `truth_v3_model_comparison` and `truth_v3_ensemble_experiment` directories; the separate V3 ensemble results are not included in the repository. For V5, extract the archived run's prepared/model prediction arrays where needed. The generators validate the historical population and are not intended for arbitrary new experiments.
+
+## Application allowlist
+
+If the experiment requires the ReachU application filter on raw v3 trajectories, run:
+
+```sh
+python -m preprocessing.filter_v3 --input "/path/to/raw-v3" --output "/path/to/new-filtered-dir"
+```
+
+This retains the exact case-sensitive application names EMM, ESM, S1-AP, S1-AP-VOICE, 5GMM, 5GSM, Nsmf and NG-AP. It is not automatically applied to the historical unfiltered V5 population.
