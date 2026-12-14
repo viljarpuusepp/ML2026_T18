@@ -1,11 +1,13 @@
 """Shared feature generation and legacy v1 rule adapter."""
-
+import re
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
 from .episode_features import distance
 
-HERE = Path(__file__).resolve().parent
+DEFAULT_V1_RULES = Path(__file__).resolve().with_name("v1_original_rules.txt")
 
 CLEAN_FEATURES = [
     "prev_log_center_distance_m",
@@ -30,43 +32,36 @@ def isolation_features(e):
         out[f"{side}_log_center_distance_m"] = np.log1p(dist)
         out[f"{side}_log_gap_s"] = np.log1p(gap.clip(lower=0))
         out[f"{side}_nonpositive_gap"] = (gap <= 0).astype(int)
+
     out["log_episode_rows"] = np.log1p(e["size"])
     out["log_episode_duration_s"] = np.log1p(
-        (e.end - e.start).dt.total_seconds().clip(lower=0)
+        (e.end - e.start).dt.total_seconds().clip(lower=0),
     )
+
     return out[CLEAN_FEATURES]
 
-
-def compile_v1():
-    source = (HERE / "v1_original_rules.txt").read_text(encoding="utf8")
+def compile_v1(version="v5", rules_path=None):
+    rules_path = rules_path or DEFAULT_V1_RULES
+    source = rules_path.read_text(encoding="utf8")
     marker = "# Write all labeled rows."
+
     if marker not in source:
         raise ValueError("V1 script boundary not found")
+
     source = source.split(marker, 1)[0]
-    a = 'P = Path(r"C:\\Run\\ut\\Machine Learning\\ReachU\\data_mod.csv")'
-    b = 'OUT = Path(__file__).resolve().parent / "trajectory_results_network_accuracy"'
+    source, input_count = re.subn(r"^P[ \t]*=.*$", "P = INPUT_PATH", source, flags=re.MULTILINE)
+    source, output_count = re.subn(r"^OUT[ \t]*=.*$", "OUT = SCRATCH", source, flags=re.MULTILINE)
     multiplier = 'np.where(d.network.eq("4G"), 2.0, 1.0)'
-    if a not in source or b not in source or multiplier not in source:
+
+    if input_count != 1 or output_count != 1 or multiplier not in source:
         raise ValueError("V1 source changed")
-    source = (
-        source.replace(a, "P = INPUT_PATH", 1)
-        .replace(b, "OUT = SCRATCH", 1)
-        .replace(multiplier, "np.ones(len(d), dtype=float)", 1)
-    )
-    # V5 combines ISO and space-separated UTC timestamp strings.
-    source = source.replace(
-        'pd.to_datetime(d.timestamp, errors="coerce")',
-        'pd.to_datetime(d.timestamp, errors="coerce", utc=True, format="mixed")',
-        1,
-    )
-    source = source.replace(
-        'pd.to_datetime(e.start, errors="coerce")',
-        'pd.to_datetime(e.start, errors="coerce", utc=True, format="mixed")',
-        1,
-    )
-    source = source.replace(
-        'pd.to_datetime(e.end, errors="coerce")',
-        'pd.to_datetime(e.end, errors="coerce", utc=True, format="mixed")',
-        1,
-    )
-    return compile(source, str(HERE / "v1_original_rules.txt"), "exec")
+
+    source = source.replace(multiplier, "np.ones(len(d), dtype=float)", 1)
+
+    if version == "v5":
+        # V5 combines ISO and space-separated UTC timestamp strings.
+        source = source.replace('pd.to_datetime(d.timestamp, errors="coerce")', 'pd.to_datetime(d.timestamp, errors="coerce", utc=True, format="mixed")', 1)
+        source = source.replace('pd.to_datetime(e.start, errors="coerce")', 'pd.to_datetime(e.start, errors="coerce", utc=True, format="mixed")', 1)
+        source = source.replace('pd.to_datetime(e.end, errors="coerce")', 'pd.to_datetime(e.end, errors="coerce", utc=True, format="mixed")', 1)
+
+    return compile(source, str(rules_path), "exec")
