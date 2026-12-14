@@ -2,10 +2,11 @@
 
 import itertools
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -17,7 +18,7 @@ from trajectory_cleanup.hmm import (
     infer_sequence,
     sequence_slices,
 )
-from trajectory_cleanup.hmm_pipeline import HMMTrainingPipeline, HMMPredictionPipeline
+from trajectory_cleanup.hmm_pipeline import HMMPredictionPipeline, HMMTrainingPipeline
 
 
 class HMMTests(unittest.TestCase):
@@ -36,15 +37,15 @@ class HMMTests(unittest.TestCase):
                 * transition[s[1], s[2]]
                 * likelihood[2, s[2]]
                 for s in states
-            ]
+            ],
         )
         weights /= weights.sum()
         expected = np.array(
-            [sum(w for state, w in zip(states, weights) if state[i]) for i in range(3)]
+            [sum(w for state, w in zip(states, weights) if state[i]) for i in range(3)],
         )
         np.testing.assert_allclose(posterior, expected, rtol=1e-12)
         self.assertEqual(
-            path.astype(int).tolist(), list(states[int(np.argmax(weights))])
+            path.astype(int).tolist(), list(states[int(np.argmax(weights))]),
         )
 
     def test_transition_boundaries_and_labels(self):
@@ -63,7 +64,7 @@ class HMMTests(unittest.TestCase):
         cfg = json.loads(
             (
                 Path(__file__).resolve().parents[1] / "configs/truth_v5_hmm.json"
-            ).read_text(encoding="utf-8-sig")
+            ).read_text(encoding="utf-8-sig"),
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -73,7 +74,7 @@ class HMMTests(unittest.TestCase):
                     {
                         "step": range(n),
                         "timestamp": pd.date_range(
-                            "2026-01-01", periods=n, freq="s", tz="UTC"
+                            "2026-01-01", periods=n, freq="s", tz="UTC",
                         ),
                         "eci_nci": [i // 2 for i in range(n)],
                         "network": ["LTE"] * n,
@@ -81,7 +82,7 @@ class HMMTests(unittest.TestCase):
                         "longitude": [11.0] * n,
                         "outer_radius": [100] * n,
                         "suspicious": [i % 4 < 2 for i in range(n)],
-                    }
+                    },
                 ).to_csv(root / f"sample_{group}_labeled.csv", index=False)
             cfg["paths"].update(
                 project_root=str(root),
@@ -94,33 +95,33 @@ class HMMTests(unittest.TestCase):
             config = ProjectConfig(cfg)
             HMMTrainingPipeline(config).run()
             pd.read_csv(root / "sample_0_labeled.csv").drop(
-                columns=["suspicious"]
+                columns=["suspicious"],
             ).to_csv(root / "input.csv", index=False)
             HMMPredictionPipeline(config).run()
             folds = json.loads((root / "train/folds.json").read_text())
             for fold in folds:
                 self.assertFalse(
-                    set(fold["training_groups"]) & set(fold["test_groups"])
+                    set(fold["training_groups"]) & set(fold["test_groups"]),
                 )
             summary = pd.read_csv(root / "train/results/agreement_metrics.csv")
             self.assertEqual(len(summary[summary.fold.eq("all")]), 6)
             for method in ("hmm_posterior", "hmm_viterbi", "gaussian_emission"):
                 a = pd.read_csv(
-                    root / "train/results/full_fit/sample_0" / f"{method}_labeled.csv"
+                    root / "train/results/full_fit/sample_0" / f"{method}_labeled.csv",
                 )
                 b = pd.read_csv(root / "predict" / f"{method}_labeled.csv")
                 self.assertTrue(
-                    a[["step", "suspicious"]].equals(b[["step", "suspicious"]])
+                    a[["step", "suspicious"]].equals(b[["step", "suspicious"]]),
                 )
                 rows = pd.concat(
                     [
                         pd.read_csv(p)
                         for p in sorted(
                             (root / "train/results/out_of_fold").glob(
-                                f"*/{method}_labeled.csv"
-                            )
+                                f"*/{method}_labeled.csv",
+                            ),
                         )
-                    ]
+                    ],
                 )
                 m = summary[
                     (summary.scope == "out_of_fold")
@@ -135,7 +136,7 @@ class HMMTests(unittest.TestCase):
                     self.assertAlmostEqual(
                         m.average_precision,
                         average_precision_score(
-                            rows.input_suspicious, rows.model_score
+                            rows.input_suspicious, rows.model_score,
                         ),
                     )
                 else:
