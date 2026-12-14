@@ -2,6 +2,6 @@
   "paths": {
     "dataset": "artifacts/v2_replay/dataset",
     "raw": "data/sources/Data_track1.csv",
-    "labels": "data/Gound truth/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv"
+    "labels": "data/labels/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv"
   }
 }

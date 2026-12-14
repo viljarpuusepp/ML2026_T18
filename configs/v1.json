@@ -1,6 +1,6 @@
 {
   "paths": {
-    "input": "data/Gound truth/data_mod.csv",
+    "input": "data/labels/data_mod.csv",
     "output": "outputs/v1_replay/trajectory_results_network_accuracy"
   },
   "radius_multiplier_4g": 1.0

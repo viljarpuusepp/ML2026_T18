@@ -11,7 +11,7 @@ python -m pip install -e .
 python run.py --help
 ```
 
-Archived reference datasets and experiment inputs are under `data/`. The comparison runner restores the packaged datasets into a fresh run directory; use explicit input flags for raw data that is not distributed with the repository. The standalone configurable runner uses the external project root in its JSON config.
+Reference labels are under `data/labels/`. Archived experiment inputs and results are under `artifacts/originals/`. The comparison runner restores the packaged datasets into a fresh run directory; use explicit input flags for raw data that is not distributed with the repository. The standalone configurable runner uses the external project root in its JSON config.
 
 - [Project documentation](docs/README.md)
 - [Reproduce the comparisons](docs/reproduce.md)

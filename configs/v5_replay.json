@@ -2,12 +2,12 @@
   "paths": {
     "root": "artifacts/v5comp_replay/truth_v5_model_comparison",
     "dataset": "artifacts/v5_comparison_input/dataset",
-    "dataset_archive": "data/truth_v5_model_comparison/dataset.7z",
-    "prepared": "data/truth_v5_model_comparison/prepared",
+    "dataset_archive": "artifacts/originals/truth_v5_model_comparison/dataset.7z",
+    "prepared": "artifacts/originals/truth_v5_model_comparison/prepared",
     "provenance_root": "artifacts/v5-oldscript-replay/inputs",
     "v1_rules": "src/trajectory_cleanup/v1_original_rules.txt",
-    "labels_root": "data/Gound truth",
-    "archive_root": "data",
+    "labels_root": "data/labels",
+    "archive_root": "artifacts/originals",
     "labels": "artifacts/v5-oldscript-replay/inputs/Labeled v5",
     "v4_root": "artifacts/v5-oldscript-replay/inputs/teammate_v4_unsupervised"
   }

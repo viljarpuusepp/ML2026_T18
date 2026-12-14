@@ -11,7 +11,7 @@ from tqdm import tqdm
 
 from core.config import configured_path, load_config
 from core.file_io import read_json
-from core.paths import DATA_DIR, PROJECT_ROOT
+from core.paths import ARTIFACTS_DIR, PROJECT_ROOT
 from core.validation import validate_paths
 
 from .constants import BASE_METHODS, EXPERIMENT_DIRS, UNSUPERVISED_METHODS, V5_METHODS
@@ -311,7 +311,7 @@ def main(argv=None, *, pbar=None):
 
     config = args.config or (Path("v2_comparison.json") if args.version == "v2" else None)
     paths = load_config(config)["paths"] if config else {}
-    root = args.root or configured_path(paths, "root") or DATA_DIR / EXPERIMENT_DIRS[args.version]
+    root = args.root or configured_path(paths, "root") or ARTIFACTS_DIR / "originals" / EXPERIMENT_DIRS[args.version]
     previous_predictions = args.previous_predictions or configured_path(paths, "previous_predictions")
 
     if args.version == "v3" and previous_predictions is not None:

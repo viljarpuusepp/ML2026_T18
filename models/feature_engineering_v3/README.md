@@ -73,7 +73,7 @@ and recall 0.016**. Rule B drops from 0.62 / 0.05 to 0.27 / 0.014.
 ## Same rules on v4 and v5 labels (6 Dec)
 
 `cross_reference.py` scores the circle-overlap rules against three label sets on the 23 devices
-in `data/Gound truth/Labeled v5`: v3 hand labels, Marielin's v4 pattern labels (the test-run
+in `data/labels/Labeled v5`: v3 hand labels, Marielin's v4 pattern labels (the test-run
 version already in the v5 files), and v5 (v3 or v4). Nothing is trained. ROC AUC and average
 precision use the separation in metres as the score.
 

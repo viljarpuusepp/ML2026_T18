@@ -1,6 +1,6 @@
 {
   "paths": {
-    "truth": "data/Gound truth/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
+    "truth": "data/labels/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
     "predictions": "artifacts/v2_replay/Supervised models/supervised_v2_episode_features_cv/out_of_fold_predictions.csv",
     "output_dir": "artifacts/v2_replay/Supervised models/v2_model_robustness_tests"
   }

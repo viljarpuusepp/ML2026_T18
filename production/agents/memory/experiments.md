@@ -8,7 +8,7 @@ Each result is tied to its population, reference and split; results from differe
 
 ## V5 model comparison
 
-- **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../../../docs/summaries/truth_v5_COMPARISON_SUMMARY.md), [v5 methodology](../../../docs/model_comparisons/truth_v5_model_comparison.md), [metrics CSV](../../../data/truth_v5_model_comparison/results/agreement_metrics.csv).
+- **Status:** Confirmed as a reported experiment, not verified physical accuracy. **Population:** 535,572 records, 23 newer trajectories, no application filter, first dataset excluded. **Reference:** combined v5 decisions, including pattern- and rule-derived labels. **Evaluation:** five trajectory-held-out folds; grouped training-only inner threshold selection for supervised methods; model choices informed by prior experiments. **Sources:** [v5 summary](../../../docs/summaries/truth_v5_COMPARISON_SUMMARY.md), [v5 methodology](../../../docs/model_comparisons/truth_v5_model_comparison.md), [metrics CSV](../../../artifacts/originals/truth_v5_model_comparison/results/agreement_metrics.csv).
 
 | Method | Precision | Recall | F1 | Retention |
 | --- | ---: | ---: | ---: | ---: |

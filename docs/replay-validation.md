@@ -28,7 +28,7 @@ The supplied V2-V3 refactored replay has a concatenated runtime environment JSON
 
 ## Path setup
 
-From the refactored repo root, set these once in your terminal. Enter the absolute paths to the extracted original checkout and the run root when prompted. For reruns, press Enter to use `artifacts/reruns` under that root, or enter its absolute path. The repository's archived references are under `data/`, and replay launchers are under `production/rerun_scripts/`. Use a fresh work directory when starting another old-script replay.
+From the refactored repo root, set these once in your terminal. Enter the absolute paths to the extracted original checkout and the run root when prompted. For reruns, press Enter to use `artifacts/reruns` under that root, or enter its absolute path. The repository's archived references are under `artifacts/originals/`, and replay launchers are under `production/rerun_scripts/`. Use a fresh work directory when starting another old-script replay.
 
 ```bash
 REPO_ROOT="$PWD"
@@ -41,13 +41,13 @@ PRODUCTION_DIR="$REPO_ROOT/production"
 printf 'Run directory (absolute path): '
 IFS= read -r RUN_ROOT
 
-ARCHIVE_DIR="$REPO_ROOT/data"
+ARCHIVE_DIR="$REPO_ROOT/artifacts/originals"
 RUN_ARTIFACTS="$RUN_ROOT/artifacts"
 printf 'Reruns directory [%s/reruns]: ' "$RUN_ARTIFACTS"
 IFS= read -r RERUNS_DIR
 RERUNS_DIR="${RERUNS_DIR:-$RUN_ARTIFACTS/reruns}"
 REPORTS_DIR="$RUN_ROOT/comps"
-V2_LABELS="$REPO_ROOT/data/Gound truth/GTruth_v2_manual/Labeled"
+V2_LABELS="$REPO_ROOT/data/labels/GTruth_v2_manual/Labeled"
 PYTHON_SRC="$REPO_ROOT/src"
 V2_OLD="$RERUNS_DIR/v2_replay_oldscript"
 V2_NEW="$RERUNS_DIR/v2_replay"
@@ -74,7 +74,7 @@ The content counts break down the byte-different files. No byte comparisons were
 
 ## Truth V1 labeling
 
-`docs/labels/GROUND_TRUTH_v1.md` records the reference, checksum, inputs, and labeling rules. `docs/labels/labeling_logic.md` explains the 4G radius multiplier. The input is `data/Gound truth/data_mod.csv`, and the builder is under `src/labeling/`.
+`docs/labels/GROUND_TRUTH_v1.md` records the reference, checksum, inputs, and labeling rules. `docs/labels/labeling_logic.md` explains the 4G radius multiplier. The input is `data/labels/data_mod.csv`, and the builder is under `src/labeling/`.
 
 <details>
 <summary>Build and compare V1 labels</summary>
@@ -85,7 +85,7 @@ PYTHONPATH="$PYTHON_SRC" python3 -m labeling.trajectory_results_network_accuracy
   --output "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy"
 
 python -c 'import pandas as pd, sys; a,b=map(pd.read_csv,sys.argv[1:]); assert a.step.equals(b.step) and a.suspicious.equals(b.suspicious)' \
-  "$REPO_ROOT/data/Gound truth/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv" \
+  "$REPO_ROOT/data/labels/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv" \
   "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy/labeled_trajectory.csv"
 ```
 

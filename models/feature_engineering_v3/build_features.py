@@ -4,7 +4,7 @@ Usage:
     python build_features.py <repo_snapshot_root> <output.pkl>
 
 <repo_snapshot_root> must contain src/trajectory_cleanup and
-data/Gound truth/GTruth_v3_manual/e_*/*_labeled.csv.
+data/labels/GTruth_v3_manual/e_*/*_labeled.csv.
 
 Feature groups (by what they need in production):
     a_  the record's own values, no other record needed
@@ -203,7 +203,7 @@ def main():
     root, output = Path(sys.argv[1]), Path(sys.argv[2])
     sys.path.insert(0, str(root / "src"))
     frames = []
-    for f in sorted((root / "data" / "Gound truth" / "GTruth_v3_manual").glob("e_*/*_labeled.csv")):
+    for f in sorted((root / "data" / "labels" / "GTruth_v3_manual").glob("e_*/*_labeled.csv")):
         frames.append(build_device(pd.read_csv(f, low_memory=False).assign(traj=f.parent.name)))
         print(f.parent.name, len(frames[-1]), flush=True)
     data = pd.concat(frames, ignore_index=True)

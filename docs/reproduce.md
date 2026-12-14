@@ -15,7 +15,7 @@
 
 ## Run with the archived inputs
 
-From the repository root, the comparison configuration points at the archived input datasets under `data/` and the run writes to a new output directory. For example:
+From the repository root, the comparison configuration points at the archived input datasets under `artifacts/originals/` and the run writes to a new output directory. For example:
 
 ```sh
 python -m model_comparisons.run_comparison --version v5 --root artifacts/reruns/v5_comparison
@@ -29,7 +29,7 @@ Use `models.predict_new` with the version and the directory containing the fitte
 
 ```bash
 python -m models.predict_new --version v3 \
-  --root data/truth_v3_model_comparison \
+  --root artifacts/originals/truth_v3_model_comparison \
   --input "/path/to/filtered-trajectory.csv" \
   --output artifacts/reruns/v3_prediction
 ```

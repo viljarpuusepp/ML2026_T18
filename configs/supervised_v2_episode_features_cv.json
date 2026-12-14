@@ -1,6 +1,6 @@
 {
   "paths": {
-    "input": "data/Gound truth/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
+    "input": "data/labels/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
     "output_dir": "artifacts/v2_replay/Supervised models/supervised_v2_episode_features_cv"
   }
 }

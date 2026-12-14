@@ -17,7 +17,7 @@ The standalone V2 replay reuses the saved manual jump labels because the origina
 
 ## Labeled v4: pattern and transition reference labels
 
-The pattern rule flags rows between a departure from a coordinate and a return within a 20-row window. The transition rule flags combinations of network-field changes that occur fewer than 20 times within the trajectory. The label archives are under `data/Gound truth/Labels v4/`. Both serve as references for the [V4 model comparison](../model_comparisons/teammate_v4_unsupervised.md), and V5 uses the pattern labels in its union. The [optional V4 label-generation steps](../replay-validation.md#teammate-v4-unsupervised-comparison) require the original trajectory CSVs and the historical notebook functions.
+The pattern rule flags rows between a departure from a coordinate and a return within a 20-row window. The transition rule flags combinations of network-field changes that occur fewer than 20 times within the trajectory. The label archives are under `data/labels/Labels v4/`. Both serve as references for the [V4 model comparison](../model_comparisons/teammate_v4_unsupervised.md), and V5 uses the pattern labels in its union. The [optional V4 label-generation steps](../replay-validation.md#teammate-v4-unsupervised-comparison) require the original trajectory CSVs and the historical notebook functions.
 
 ## Labeled v5: union of Truth v3 and v4 pattern labels
 

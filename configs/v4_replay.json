@@ -2,11 +2,11 @@
   "paths": {
     "root": "artifacts/v4comp_replay/teammate_v4_unsupervised",
     "dataset": "artifacts/v4_comparison_input/dataset",
-    "dataset_archive": "data/teammate_v4_unsupervised/dataset.7z",
-    "prepared": "data/teammate_v4_unsupervised/prepared",
+    "dataset_archive": "artifacts/originals/teammate_v4_unsupervised/dataset.7z",
+    "prepared": "artifacts/originals/teammate_v4_unsupervised/prepared",
     "provenance_root": "artifacts/v4-oldscript-replay/inputs",
-    "labels_root": "data/Gound truth",
-    "archive_root": "data",
+    "labels_root": "data/labels",
+    "archive_root": "artifacts/originals",
     "labels_v4": "artifacts/v4-oldscript-replay/inputs/Labeled v4",
     "labels_v3": "artifacts/v4-oldscript-replay/inputs/Labeled v3"
   }

@@ -3,7 +3,7 @@
 Usage:
     python cross_reference.py <checkout_of_main> <results_dir>
 
-Reads data/Gound truth/Labeled v5/*/*_labeled.csv (23 devices, 535,572 records).
+Reads data/labels/Labeled v5/*/*_labeled.csv (23 devices, 535,572 records).
 
 References:
     v3 hand   Truth v3 direct hand labels only (no Truth v1 fill-in, no inferred duplicates)
@@ -49,7 +49,7 @@ def separations(d):
 
 def load(root):
     frames = []
-    for f in sorted((root / "data" / "Gound truth" / "Labeled v5").glob("e_*/*_labeled.csv")):
+    for f in sorted((root / "data" / "labels" / "Labeled v5").glob("e_*/*_labeled.csv")):
         d = pd.read_csv(f, low_memory=False).assign(traj=f.parent.name)
         ts = pd.to_datetime(d.timestamp, utc=True, format="ISO8601")
         d["_epoch"] = (ts - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()

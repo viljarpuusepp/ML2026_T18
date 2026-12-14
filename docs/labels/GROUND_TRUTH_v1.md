@@ -6,11 +6,11 @@
 
 ## Authoritative data
 
-- Label file: [archived labeled trajectory](<../../data/Gound truth/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv>)
+- Label file: [archived labeled trajectory](<../../data/labels/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv>)
 - Historical SHA-256 with CRLF line endings: `6115028A7920C62EEC74C685F0A34E4D47BA9A6FAE1791F92964500A0B8415A6`
 - SHA-256 of the repository copy with LF line endings: `BA1AB310549C6263AC3DCFC2C07DD8143425C6DFB1431379E82084A9C5BF0BDC`
 - The repository copy matches the historical checksum when its line endings are converted to CRLF.
-- Source data: [data_mod.csv](<../../data/Gound truth/data_mod.csv>).
+- Source data: [data_mod.csv](<../../data/labels/data_mod.csv>).
 - Each input record is identified by `step`, which must be unique. The reference includes all 15,875 source records in their original sequence.
 - `suspicious = true` means the ground-truth label is suspicious: 889 records. `suspicious = false` means the ground-truth label is not suspicious: 14,986 records.
 - `reason` records the rule applied when generating the label; `confidence` is a qualitative rule annotation, not a calibrated probability.

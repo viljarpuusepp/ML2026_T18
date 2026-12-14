@@ -37,7 +37,7 @@ The experiment uses 200 trees with random seed 42. It sets the cutoff at the **9
 
 The script calculates the anomaly score as the negative of scikit-learn's `score_samples` result, so **larger values mean more unusual** in the output. The value is not a calibrated probability that the episode is wrong. The cutoff is an exploratory choice and is not independently validated.
 
-The [Isolation Forest retained file](<../../data/Unsupervised models/isolation_forest/isolation_forest_retained.csv>) contains the records whose episodes were not flagged. It includes 13,548 retained records from both portions; 2,327 records were flagged. For map lines, use `prev_isolation_retained_latitude` and `prev_isolation_retained_longitude`. They point to the previous retained record, but a line can bridge removed records.
+The [Isolation Forest retained file](<../../artifacts/originals/Unsupervised models/isolation_forest/isolation_forest_retained.csv>) contains the records whose episodes were not flagged. It includes 13,548 retained records from both portions; 2,327 records were flagged. For map lines, use `prev_isolation_retained_latitude` and `prev_isolation_retained_longitude`. They point to the previous retained record, but a line can bridge removed records.
 
 ## Comparison with the reference
 

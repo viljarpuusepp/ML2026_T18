@@ -1,7 +1,7 @@
 {
   "paths": {
     "raw": "data/v3_data_filtered",
-    "labels": "data/Gound truth/GTruth_v2_manual/Labeled",
+    "labels": "data/labels/GTruth_v2_manual/Labeled",
     "output": "artifacts/v2_replay/dataset"
   }
 }
