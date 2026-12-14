@@ -1,0 +1,50 @@
+Old-script rerun vs. Refactor
+Old-script rerun: artifacts/v2v3_oldscript_replay/data/truth_v2_model_comparison_v3_with_first
+Refactor: artifacts/v2v3comp_replay/data/truth_v2_model_comparison_v3_with_first
+
+File differences
+
+Extension: .csv
+  Different bytes: results/runtime_by_trajectory.csv
+
+Extension: .joblib
+  Different bytes: model_run/models/rare_cluster.joblib
+
+Extension: .json
+  Different bytes: results/runtime_environment.json
+
+Extension: .md
+  Different bytes: SUMMARY.md
+
+Extension: (none)
+  Only in Refactor: .Rhistory
+
+Content checks for files with different bytes
+
+results/runtime_by_trajectory.csv
+  Comparing rows by position
+  CSV contents differ
+DataFrame.iloc[:, 3] (column name="input_read_s") are different
+
+DataFrame.iloc[:, 3] (column name="input_read_s") values are different (100.0 %)
+  Numeric deltas (left minus right)
+  input_read_s: min -0.08561987429857254, max 0.4329888338688761 (120 changed)
+  episode_feature_s: min -0.08565370878204703, max 0.055511209182441235 (72 changed)
+  method_additional_s: min -0.37266675010323524, max 3.147168958093971 (120 changed)
+  total_inference_s: min -0.4431187501177192, max 3.212139456998557 (120 changed)
+
+Summary
+  Files in the pair: 554
+  Byte-identical files: 549
+  Files with different bytes: 4
+  Files only in Old-script rerun: 0
+  Files only in Refactor: 1
+  Byte comparisons unavailable: 0
+  Different bytes, contents match: 0
+  Different bytes, contents differ: 1
+  Different bytes, contents unchecked: 3
+  Joblib files with different bytes
+    Object fingerprint matches: 0
+    Object fingerprint differs: 0
+    Unchecked: 1
+  Rare-cluster model check: not requested
