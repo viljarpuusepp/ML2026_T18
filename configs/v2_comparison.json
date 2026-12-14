@@ -2,9 +2,10 @@
   "paths": {
     "root": "outputs/v2v3comp_replay/truth_v2_model_comparison_v3_with_first",
     "raw": "data/v3_data_filtered",
-    "labels": "data/labels/GTruth_v2_manual/Labeled",
+    "labels": "data/Gound truth/GTruth_v2_manual/Labeled",
     "first_raw": "data/sources/Data_track1.csv",
-    "first_labels": "data/labels/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
-    "v1_rules": "src/trajectory_cleanup/v1_original_rules.txt"
+    "first_labels": "data/Gound truth/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv",
+    "v1_rules": "src/trajectory_cleanup/v1_original_rules.txt",
+    "dataset_archive": "data/truth_v2_model_comparison_v3_with_first/dataset.7z"
   }
 }

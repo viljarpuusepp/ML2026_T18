@@ -1,0 +1,96 @@
+=== 1 own values only (fitted on all devices, for reading only; scores come from held-out folds)
+|--- a_message_name=S1-AP-HO-PATH_SWITCH <= 0.50
+|   |--- a_message_name=NGAPPATH_SWITCH <= 0.50
+|   |   |--- a_flag_1 <= 0.50
+|   |   |   |--- weights: [124556.70, 56539.69] class: False
+|   |   |--- a_flag_1 >  0.50
+|   |   |   |--- weights: [41293.36, 49255.49] class: True
+|   |--- a_message_name=NGAPPATH_SWITCH >  0.50
+|   |   |--- a_log_radius <= 8.31
+|   |   |   |--- weights: [6644.48, 31696.62] class: True
+|   |   |--- a_log_radius >  8.31
+|   |   |   |--- weights: [3055.69, 3311.31] class: True
+|--- a_message_name=S1-AP-HO-PATH_SWITCH >  0.50
+|   |--- a_server=S2486 <= 0.50
+|   |   |--- a_server=S7251 <= 0.50
+|   |   |   |--- weights: [7769.12, 25859.07] class: True
+|   |   |--- a_server=S7251 >  0.50
+|   |   |   |--- weights: [1178.63, 1165.71] class: False
+|   |--- a_server=S2486 >  0.50
+|   |   |--- a_log_radius <= 9.26
+|   |   |   |--- weights: [491.71, 8984.72] class: True
+|   |   |--- a_log_radius >  9.26
+|   |   |   |--- weights: [343.29, 462.42] class: True
+
+=== 2 own + time windows (no sorting) (fitted on all devices, for reading only; scores come from held-out folds)
+|--- b_log_sep_60s <= 4.15
+|   |--- b_log_sep_3600s <= 6.08
+|   |   |--- b_log_sep_1s <= 2.89
+|   |   |   |--- weights: [137113.61, 21485.44] class: False
+|   |   |--- b_log_sep_1s >  2.89
+|   |   |   |--- weights: [657.60, 5282.56] class: True
+|   |--- b_log_sep_3600s >  6.08
+|   |   |--- b_log_sep_10s <= 2.52
+|   |   |   |--- weights: [38107.59, 38272.22] class: True
+|   |   |--- b_log_sep_10s >  2.52
+|   |   |   |--- weights: [1021.88, 12724.14] class: True
+|--- b_log_sep_60s >  4.15
+|   |--- b_log_sep_60s <= 7.50
+|   |   |--- b_cells_10s <= 2.50
+|   |   |   |--- weights: [3474.13, 7272.36] class: True
+|   |   |--- b_cells_10s >  2.50
+|   |   |   |--- weights: [2580.05, 21091.63] class: True
+|   |--- b_log_sep_60s >  7.50
+|   |   |--- b_log_dist_300s <= 11.95
+|   |   |   |--- weights: [2300.40, 71146.66] class: True
+|   |   |--- b_log_dist_300s >  11.95
+|   |   |   |--- weights: [77.72, 0.00] class: False
+
+=== 3 own + windows + previous records (sorted) (fitted on all devices, for reading only; scores come from held-out folds)
+|--- c_log_sep_speed_prev <= 0.24
+|   |--- b_cell_share_3600s <= 0.94
+|   |   |--- b_log_sep_300s <= 8.34
+|   |   |   |--- weights: [167420.10, 3846.95] class: False
+|   |   |--- b_log_sep_300s >  8.34
+|   |   |   |--- weights: [1431.07, 1287.99] class: False
+|   |--- b_cell_share_3600s >  0.94
+|   |   |--- b_log_rows_3600s <= 5.54
+|   |   |   |--- weights: [12704.44, 439.47] class: False
+|   |   |--- b_log_rows_3600s >  5.54
+|   |   |   |--- weights: [3246.97, 3936.27] class: True
+|--- c_log_sep_speed_prev >  0.24
+|   |--- c_log_speed_prev <= 8.11
+|   |   |--- a_server=S1274 <= 0.50
+|   |   |   |--- weights: [404.57, 5493.95] class: True
+|   |   |--- a_server=S1274 >  0.50
+|   |   |   |--- weights: [108.69, 0.00] class: False
+|   |--- c_log_speed_prev >  8.11
+|   |   |--- c_log_speed_prev <= 8.30
+|   |   |   |--- weights: [11.43, 3526.03] class: True
+|   |   |--- c_log_speed_prev >  8.30
+|   |   |   |--- weights: [5.70, 158744.37] class: True
+
+=== 5 team + new excursion features (offline) (fitted on all devices, for reading only; scores come from held-out folds)
+|--- e_log_prev_separation_m <= 0.20
+|   |--- e_log_episode_size <= 7.66
+|   |   |--- e_log_next_center_m <= 7.90
+|   |   |   |--- weights: [133712.97, 1331.56] class: False
+|   |   |--- e_log_next_center_m >  7.90
+|   |   |   |--- weights: [45183.24, 2711.29] class: False
+|   |--- e_log_episode_size >  7.66
+|   |   |--- e_log_next_gap_s <= 1.53
+|   |   |   |--- weights: [1059.03, 0.00] class: False
+|   |   |--- e_log_next_gap_s >  1.53
+|   |   |   |--- weights: [282.94, 2452.87] class: True
+|--- e_log_prev_separation_m >  0.20
+|   |--- e_log_prev_gap_s <= 5.53
+|   |   |--- e_log_episode_size <= 2.25
+|   |   |   |--- weights: [2142.49, 166326.83] class: True
+|   |   |--- e_log_episode_size >  2.25
+|   |   |   |--- weights: [976.90, 2441.12] class: True
+|   |--- e_log_prev_gap_s >  5.53
+|   |   |--- e_log_prev_speed_kmh <= 3.05
+|   |   |   |--- weights: [887.73, 2011.36] class: True
+|   |   |--- e_log_prev_speed_kmh >  3.05
+|   |   |   |--- weights: [1087.69, 0.00] class: False
+

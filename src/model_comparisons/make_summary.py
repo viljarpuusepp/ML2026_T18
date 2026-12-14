@@ -16,7 +16,7 @@ from core.validation import validate_paths
 
 from .constants import BASE_METHODS, EXPERIMENT_DIRS, UNSUPERVISED_METHODS, V5_METHODS
 
-TEMPLATES = PROJECT_ROOT / "templates" / "model_comparison"
+TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 AGREEMENT_HEADER = (
     "| Method | TP | FP | FN | TN | Precision | Recall | F1 | Retention |\n"
@@ -154,7 +154,8 @@ def write_v3_label_comparison(root, previous_predictions):
 
 def summarize_v3(root, previous_predictions):
     info = read_json(root / "dataset/dataset_summary.json")
-    write_v3_label_comparison(root, previous_predictions)
+    if previous_predictions is not None:
+        write_v3_label_comparison(root, previous_predictions)
     metrics = pd.read_csv(root / "results/metrics_by_label_origin.csv")
     held_out = metrics.loc[metrics["scope"] == "out_of_fold"]
     manual = held_out.loc[held_out["label_origin"] == "direct_manual"]
@@ -313,7 +314,7 @@ def main(argv=None, *, pbar=None):
     root = args.root or configured_path(paths, "root") or DATA_DIR / EXPERIMENT_DIRS[args.version]
     previous_predictions = args.previous_predictions or configured_path(paths, "previous_predictions")
 
-    if args.version == "v3":
+    if args.version == "v3" and previous_predictions is not None:
         validate_paths(files={"Previous predictions": previous_predictions})
 
     if pbar is not None:

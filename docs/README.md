@@ -7,6 +7,11 @@ Start with the [repository README](../README.md) for setup and the [reproduction
 - [Refactor overview and handoff review](refactor-overview.md)
 - [Replay validation and comparison outcomes](replay-validation.md)
 - [Labeling logic](labels/labeling_logic.md) and [Truth V1 reference](labels/GROUND_TRUTH_v1.md)
-- [Fitted model features](FEATURES.md) and [rare-cluster feature dictionary](models/unsupervised/RARE_CLUSTER_FEATURE_DICTIONARY.md)
+- [Fitted model features](FEATURES.md) and [rare-cluster feature dictionary](models/RARE_CLUSTER_FEATURE_DICTIONARY.md)
 - [Configurable training and prediction](README_REFACTOR.md)
 - [HMM experiment](HMM_EXPERIMENT.md) and [saved results](HMM_RESULTS.md)
+
+## Project completion assessments
+
+- [Overall project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md) - results against Truth v5 and the original objectives.
+- [Truth v3 manual-label assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md) - direct manual-label results, coverage and trade-offs.

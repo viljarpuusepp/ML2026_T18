@@ -1,0 +1,86 @@
+{
+ "1 own values only [small tree]": [
+  0.05,
+  0.35,
+  0.3,
+  0.05,
+  0.35
+ ],
+ "1 own values only [boosting]": [
+  0.15,
+  0.05,
+  0.05,
+  0.05,
+  0.05
+ ],
+ "2 own + time windows (no sorting) [small tree]": [
+  0.3,
+  0.2,
+  0.3,
+  0.5,
+  0.2
+ ],
+ "2 own + time windows (no sorting) [boosting]": [
+  0.05,
+  0.05,
+  0.05,
+  0.05,
+  0.05
+ ],
+ "3 own + windows + previous records (sorted) [small tree]": [
+  0.9,
+  0.8,
+  0.9,
+  0.7,
+  0.75
+ ],
+ "3 own + windows + previous records (sorted) [boosting]": [
+  0.05,
+  0.65,
+  0.65,
+  0.65,
+  0.15
+ ],
+ "4 team episode features (offline) [small tree]": [
+  0.05,
+  0.15,
+  0.9,
+  0.9,
+  0.75
+ ],
+ "4 team episode features (offline) [boosting]": [
+  0.05,
+  0.3,
+  0.2,
+  0.35,
+  0.15
+ ],
+ "5 team + new excursion features (offline) [small tree]": [
+  0.05,
+  0.2,
+  0.9,
+  0.9,
+  0.75
+ ],
+ "5 team + new excursion features (offline) [boosting]": [
+  0.05,
+  0.2,
+  0.25,
+  0.35,
+  0.15
+ ],
+ "6 all features (offline) [small tree]": [
+  0.9,
+  0.1,
+  0.95,
+  0.9,
+  0.85
+ ],
+ "6 all features (offline) [boosting]": [
+  0.05,
+  0.05,
+  0.55,
+  0.9,
+  0.35
+ ]
+}

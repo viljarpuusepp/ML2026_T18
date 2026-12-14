@@ -7,7 +7,7 @@ This directory is a short, version-controlled index of project knowledge for peo
 1. Read [context.md](context.md) for scope and source locations.
 2. Consult [decisions.md](decisions.md), [experiments.md](experiments.md) and [findings.md](findings.md) for the task at hand.
 3. Check [open-questions.md](open-questions.md) and [progress.md](progress.md); inspect current files and Git state before acting.
-4. Follow the common protocol in [AGENTS.md](../AGENTS.md).
+4. Follow the common protocol in [AGENTS.md](../../../AGENTS.md).
 
 ## Status and provenance
 
@@ -19,9 +19,9 @@ Make focused, reviewable edits alongside significant work. Add dated entries ins
 
 ## Agent entry points
 
-- Codex and Hermes: root [AGENTS.md](../AGENTS.md); Hermes may choose a higher-priority local context file if one exists.
-- Claude Code: [CLAUDE.md](../CLAUDE.md) imports the common instructions.
-- Gemini CLI: [GEMINI.md](../GEMINI.md) imports the common instructions.
-- GitHub Copilot: [.github/copilot-instructions.md](../.github/copilot-instructions.md) points to them; supported discovery varies by product and settings.
+- Codex and Hermes: root [AGENTS.md](../../../AGENTS.md); Hermes may choose a higher-priority local context file if one exists.
+- Claude Code: [CLAUDE.md](../../../CLAUDE.md) imports the common instructions.
+- Gemini CLI: [GEMINI.md](../../../GEMINI.md) imports the common instructions.
+- GitHub Copilot: [.github/copilot-instructions.md](../../../.github/copilot-instructions.md) points to them; supported discovery varies by product and settings.
 
 These files provide instructions, not a technical guarantee that an agent reads or follows them. Team members should check their agent's loaded context and keep personal settings and memory local. The team's reviewed Git changes are the shared record.

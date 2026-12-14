@@ -2,11 +2,11 @@
   "paths": {
     "root": "artifacts/v3comp_replay/truth_v3_model_comparison",
     "dataset": "artifacts/v3_comparison_input/dataset",
-    "dataset_archive": "artifacts/truth_v3_model_comparison/dataset.7z",
-    "prepared": "artifacts/truth_v3_model_comparison/prepared",
+    "dataset_archive": "data/truth_v3_model_comparison/dataset.7z",
+    "prepared": "data/truth_v3_model_comparison/prepared",
     "provenance_root": "artifacts/v3-oldscript-replay/inputs",
-    "labels_root": "data/labels",
-    "archive_root": "artifacts",
+    "labels_root": "data/Gound truth",
+    "archive_root": "data",
     "v2_sources": "artifacts/v3-oldscript-replay/inputs/truth_v2_model_comparison_v3_with_first/dataset/sources",
     "labels": "artifacts/v3-oldscript-replay/inputs/Labeled v3",
     "base_prepared": null

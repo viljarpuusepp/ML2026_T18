@@ -97,11 +97,14 @@ def add_missing_val_indicators(df):
     ]:
         df[c + "_missing"] = df[c].isna()
 
-def add_radii_features(df):
-    # Provisional 4G uncertainty multiplier; source radius remains unchanged.
-    # Assume 4G uncertainty radius is twice the provided radius; every other
-    # network uses 1x. This factor is provisional and is not learned from data.
-    df["uncertainty_radius_multiplier"] = np.where(df.network.eq("4G"), 2.0, 1.0)
+def add_radii_features(df, radius_multiplier_4g=1.0):
+    if not np.isfinite(radius_multiplier_4g) or radius_multiplier_4g <= 0:
+        raise ValueError("4G radius multiplier must be finite and positive")
+    # Use the supplied radii by default. A factor of two reproduces the
+    # historical first-dataset reference; it is not a calibrated uncertainty.
+    df["uncertainty_radius_multiplier"] = np.where(
+        df.network.eq("4G"), radius_multiplier_4g, 1.0
+    )
     # Keep the supplied radius and derive the effective radius in meters.
     df["effective_outer_radius_m"] = (df.outer_radius * df.uncertainty_radius_multiplier)
 
@@ -284,7 +287,7 @@ def get_episode_features(E, N):
 
     return features
 
-def build_v1(input_path: Path, output_dir: Path, *, pbar=None) -> None:
+def build_v1(input_path: Path, output_dir: Path, *, radius_multiplier_4g=1.0, pbar=None) -> None:
 
     d = pd.read_csv(input_path)
     assert d.step.is_unique and d.step.notna().all()
@@ -300,7 +303,7 @@ def build_v1(input_path: Path, output_dir: Path, *, pbar=None) -> None:
     )
 
     add_missing_val_indicators(d)
-    add_radii_features(d)
+    add_radii_features(d, radius_multiplier_4g)
 
     d["episode_id"] = assign_episode_id(d)
 
@@ -587,9 +590,14 @@ def main(argv=None, *, pbar=None):
     parser.add_argument("--config", type=Path, default=Path("v1.json"))
     parser.add_argument("--input", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--radius-multiplier-4g", type=float,
+                        help="Default 1; use 2 explicitly for the historical reference.")
     args = parser.parse_args(argv)
 
-    paths = load_config(args.config)["paths"]
+    config = load_config(args.config)
+    paths = config["paths"]
+    multiplier = (args.radius_multiplier_4g if args.radius_multiplier_4g is not None
+                  else config.get("radius_multiplier_4g", 1.0))
     input_path = args.input or configured_path(paths, "input")
     output_dir = args.output or configured_path(paths, "output")
 
@@ -598,7 +606,7 @@ def main(argv=None, *, pbar=None):
     if pbar is not None:
         pbar.update(1)
 
-    build_v1(input_path, output_dir, pbar=pbar)
+    build_v1(input_path, output_dir, radius_multiplier_4g=multiplier, pbar=pbar)
 
 if __name__ == "__main__":
     with tqdm(total=4, desc="v1 build", unit="stage") as pbar:

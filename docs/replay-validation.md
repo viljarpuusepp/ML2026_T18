@@ -20,9 +20,15 @@ V2–V3, V3, V4, and V5 passed the integration checks for saved predictions and 
 
 This check covers the saved outputs. Reloaded-model behavior was left unchecked where bundles differed. JSON and Markdown differences were recorded at byte level, and the archive-only V3 `previous_vs_v3_labels.csv` was outside the replay. V1 and standalone V2 are documented separately below.
 
+## Follow-up PR review (15 December 2026)
+
+Independent checks against the supplied rerun archives confirmed matching old-script and refactored prepared arrays and predictions for V2-V3, V3 and V4, and matching standalone V2 pooled CV metrics. Only the old-script V5 replay archive was supplied for this follow-up; the refactored V5 replay equivalence above is the original author's reported validation. The corrected V5 preparation was separately rerun across all 23 trajectories and reproduced every historical prepared array. The historical V1 factor of 2 reproduced the archived record flags, while current labeling defaults to 1.
+
+The supplied V2-V3 refactored replay has a concatenated runtime environment JSON file. The corrected summary renderer was tested using the valid old-script replay metadata; the current benchmark opens a new metadata file exclusively. Historical archived results are preserved.
+
 ## Path setup
 
-From the refactored repo root, set these once in your terminal. Enter the absolute paths to the extracted original checkout and the run root when prompted. For reruns, press Enter to use `artifacts/reruns` under that root, or enter its absolute path. Archived references are under `artifacts/originals/`, and replay launchers are under `production/rerun_scripts/`. Use a fresh work directory when starting another old-script replay.
+From the refactored repo root, set these once in your terminal. Enter the absolute paths to the extracted original checkout and the run root when prompted. For reruns, press Enter to use `artifacts/reruns` under that root, or enter its absolute path. The repository's archived references are under `data/`, and replay launchers are under `production/rerun_scripts/`. Use a fresh work directory when starting another old-script replay.
 
 ```bash
 REPO_ROOT="$PWD"
@@ -35,13 +41,13 @@ PRODUCTION_DIR="$REPO_ROOT/production"
 printf 'Run directory (absolute path): '
 IFS= read -r RUN_ROOT
 
-ARCHIVE_DIR="$REPO_ROOT/artifacts/originals"
+ARCHIVE_DIR="$REPO_ROOT/data"
 RUN_ARTIFACTS="$RUN_ROOT/artifacts"
 printf 'Reruns directory [%s/reruns]: ' "$RUN_ARTIFACTS"
 IFS= read -r RERUNS_DIR
 RERUNS_DIR="${RERUNS_DIR:-$RUN_ARTIFACTS/reruns}"
 REPORTS_DIR="$RUN_ROOT/comps"
-V2_LABELS="$REPO_ROOT/data/labels/GTruth_v2_manual/Labeled"
+V2_LABELS="$REPO_ROOT/data/Gound truth/GTruth_v2_manual/Labeled"
 PYTHON_SRC="$REPO_ROOT/src"
 V2_OLD="$RERUNS_DIR/v2_replay_oldscript"
 V2_NEW="$RERUNS_DIR/v2_replay"
@@ -68,17 +74,19 @@ The content counts break down the byte-different files. No byte comparisons were
 
 ## Truth V1 labeling
 
-`docs/labels/GROUND_TRUTH_v1.md` records the reference, checksum, inputs, and labeling rules. `docs/labels/labeling_logic.md` explains the 4G radius multiplier. The input is `data/data_mod.csv`, and the builder is under `src/labeling/`.
+`docs/labels/GROUND_TRUTH_v1.md` records the reference, checksum, inputs, and labeling rules. `docs/labels/labeling_logic.md` explains the 4G radius multiplier. The input is `data/Gound truth/data_mod.csv`, and the builder is under `src/labeling/`.
 
 <details>
 <summary>Build and compare V1 labels</summary>
 
 ```bash
 PYTHONPATH="$PYTHON_SRC" python3 -m labeling.trajectory_results_network_accuracy_build \
+  --radius-multiplier-4g 2 \
   --output "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy"
 
-diff -rq "$REPO_ROOT/outputs/v1_original/trajectory_results_network_accuracy" \
-  "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy"
+python -c 'import pandas as pd, sys; a,b=map(pd.read_csv,sys.argv[1:]); assert a.step.equals(b.step) and a.suspicious.equals(b.suspicious)' \
+  "$REPO_ROOT/data/Gound truth/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv" \
+  "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy/labeled_trajectory.csv"
 ```
 
 </details>

@@ -1,0 +1,4 @@
+group,records,hand_labelled,hand_suspicious,hand_suspicious_share
+"v4 suspicious, circles separate from a neighbour",13520,5890,1792,0.30424448217317485
+"v4 suspicious, circles overlap both neighbours",176082,128466,1206,0.009387697912288077
+v4 not suspicious,345970,228252,4158,0.018216707849219284

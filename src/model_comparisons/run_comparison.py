@@ -41,7 +41,7 @@ def stage_provenance(version, provenance, labels_root, archive_root):
         labels_v4 = provenance / "Labeled v4"
         labels_v4.mkdir()
         for name in ("labels_pattern.zip", "labels_transitions.zip"):
-            with ZipFile(labels_root / "Labels" / name) as archive:
+            with ZipFile(labels_root / "Labels v4" / name) as archive:
                 archive.extractall(labels_v4)
         return
 
@@ -50,9 +50,7 @@ def stage_provenance(version, provenance, labels_root, archive_root):
     prior_input = provenance / prior_name
     unpack_archive(prior_archive / "dataset.7z", prior_input)
     if version == "v5":
-        (prior_input / "prepared").symlink_to(
-            (prior_archive / "prepared").resolve(), target_is_directory=True,
-        )
+        copytree(prior_archive / "prepared", prior_input / "prepared")
 
 
 def stage_archived_inputs(root, dataset, archive, prepared):
@@ -95,7 +93,8 @@ def comparison_stages(version, root, provenance=None, previous_predictions=None,
             verify,
         ]
         if previous_predictions is not None:
-            stages.append((*summary, "--previous-predictions", previous_predictions))
+            summary = (*summary, "--previous-predictions", previous_predictions)
+        stages.append(summary)
         return stages
     if version == "v4":
         return [
@@ -157,6 +156,11 @@ def run_v2(args, parser, root: Path, config, paths) -> None:
     source_dataset = args.dataset
     if args.raw is None and args.from_stage is None:
         source_dataset = source_dataset or configured_path(paths, "dataset")
+    dataset_archive = (
+        configured_path(paths, "dataset_archive")
+        if args.raw is None and args.from_stage is None and source_dataset is None
+        else None
+    )
     raw = args.raw or configured_path(paths, "raw")
     labels = args.labels or configured_path(paths, "labels")
     first_raw = args.first_raw or configured_path(paths, "first_raw")
@@ -178,13 +182,19 @@ def run_v2(args, parser, root: Path, config, paths) -> None:
         *comparison_stages("v2", root, config=config),
     ]
     start = start_index(stages, args.from_stage, parser)
-    copy_dataset = source_dataset is not None and args.from_stage is None
+    copy_dataset = (
+        (source_dataset is not None or dataset_archive is not None)
+        and args.from_stage is None
+    )
     if start == 0:
         validate_paths(new={"Comparison directory": root})
         if copy_dataset:
-            validate_paths(files={"Assembled first trajectory": source_dataset / "sources/Data_track1.csv"})
-            if root.resolve().is_relative_to(source_dataset.resolve()):
-                parser.error("--root must be outside the input dataset directory")
+            if source_dataset is not None:
+                validate_paths(files={"Assembled first trajectory": source_dataset / "sources/Data_track1.csv"})
+                if root.resolve().is_relative_to(source_dataset.resolve()):
+                    parser.error("--root must be outside the input dataset directory")
+            else:
+                validate_paths(files={"Assembled dataset archive": dataset_archive})
         else:
             if raw is None or not any(raw.glob("e_*.csv")):
                 parser.error(f"No filtered trajectories in {raw}. Pass --raw or an assembled --dataset.")
@@ -199,8 +209,13 @@ def run_v2(args, parser, root: Path, config, paths) -> None:
     remaining = stages[2 if copy_dataset else start:]
     with tqdm(total=len(remaining) + copy_dataset, desc="v2 comparison", unit="stage") as progress:
         if copy_dataset:
-            print(f"Copying dataset from {source_dataset}", flush=True)
-            copytree(source_dataset, dataset)
+            if source_dataset is not None:
+                print(f"Copying dataset from {source_dataset}", flush=True)
+                copytree(source_dataset, dataset)
+            else:
+                print(f"Restoring dataset from {dataset_archive}", flush=True)
+                unpack_archive(dataset_archive, root)
+                validate_paths(files={"Assembled first trajectory": dataset / "sources/Data_track1.csv"})
             progress.update(1)
         for module, *arguments in remaining:
             run_stage(module, *arguments)
@@ -310,7 +325,7 @@ def main(argv=None):
         for module, *arguments in stages:
             if module == "model_comparisons.make_summary":
                 outputs = {"Summary": root / "SUMMARY.md"}
-                if version == "v3":
+                if version == "v3" and previous is not None:
                     outputs["Previous vs. V3 metrics"] = root / "results/previous_vs_v3_labels.csv"
                 validate_paths(new=outputs)
             run_stage(module, *arguments)

@@ -1,8 +1,8 @@
 {
   "paths": {
     "root": "outputs/v5_replay/truth_v5_model_comparison",
-    "labels": "data/labels/Labeled v5",
-    "v4_root": "artifacts/teammate_v4_unsupervised",
+    "labels": "data/Gound truth/Labeled v5",
+    "v4_root": "data/teammate_v4_unsupervised",
     "v1_rules": "src/trajectory_cleanup/v1_original_rules.txt"
   }
 }

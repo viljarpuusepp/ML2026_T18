@@ -65,7 +65,7 @@ class AucTests(unittest.TestCase):
             cfg["models"]["hist_gradient_boosting"]["max_iter"] = 4
             with patch(
                 "trajectory_cleanup.pipelines.baseline_flags",
-                side_effect=lambda d: {
+                side_effect=lambda d, **kwargs: {
                     "truth_v1": np.zeros(len(d), bool),
                     "reachu": np.zeros(len(d), bool),
                 },

@@ -1,0 +1,75 @@
+# Project completion assessment using Truth v3 manual labels
+
+**T18.P9 — Improving trajectory data in mobile networks**
+**Assessment date:** 11 December 2026
+**Scope:** Alternative to the [project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md). Direct manual Truth v3 decisions are the primary reference for judging which records each method removes.
+
+The team substantially completed the research task. On the manual reference, the v3-trained Histogram Gradient Boosting model removed **2,114 manually accepted records**, compared with **103,942** for the ReachU baseline. It also found fewer manually flagged records, **1,813 versus 3,022**. The project therefore demonstrated a more selective filter that preserves substantially more observations, with lower recall at the tested threshold. A filter that satisfies the partner's coverage, detection and input-order requirements together remains to be validated.
+
+## Evidence and scope
+
+The main comparison uses the 23 newer, application-filtered v3 trajectories. The first dataset is excluded from this ensemble experiment. There are **449,045 input records**, of which **362,608 have direct manual decisions**, including **7,156 marked suspicious**. The accuracy measures below use those direct manual decisions. Model fitting also used inferred and rule-derived v3 labels, and thresholds were selected against direct manual labels within the training portion of each fold. Five outer folds held out whole trajectories. Because the project lacks verified device positions, the metrics measure agreement with human review. See the saved project report `truth_v3_ensemble_experiment/SUMMARY.md` and the [v3 label provenance](model_comparisons/truth_v3_model_comparison.md).
+
+## Assessment against the original plan
+
+| Objective | Status | Findings |
+|---|---|---|
+| Prepare and label multi-device data | **Met for research** | The team assembled versioned trajectory data and tracked the origin of each label. The direct-manual subset provides a separate reference for this assessment. [v3 label provenance](model_comparisons/truth_v3_model_comparison.md) |
+| Engineer and assess useful movement features | **Met** | The experiments tested cell-radius overlap, distance, timing, nearby episodes and cell context. A simple rule flagging non-overlap with the previous record reached about 76% precision, 27% recall and 40% F1 on direct manual labels in a separate experiment. It is an interpretable candidate for individual jumps. The rule was chosen after examining v3 data, so it still needs independent validation. [Feature experiments](../models/feature_engineering_v3/README.md) |
+| Validate on held-out trajectories and compare against ReachU | **Met within the study** | The team separated training and test trajectories and used training-only threshold selection. It reported confusion counts and investigated errors by trajectory. Earlier work on the same trajectories informed model and feature choices, so a separate final test on new trajectories remains open. See `truth_v3_ensemble_experiment/SUMMARY.md`. |
+| Improve on the partner's filter | **Partly met** | Both supervised tree models improved F1 and reduced false removals relative to ReachU, while both missed more manually flagged records. Truth v1 scored slightly higher than either tree in F1 among the methods in the same experiment. The preferred method depends on the cost of missed jumps and unnecessary removals. |
+| Translate findings into a query and support unordered data | **Partly met** | The team produced an attribute-based SQL prototype on the first dataset against historical v1 labels. In the larger v3 study, the record-only and unsorted time-window approaches achieved about 0.06 and 0.07 F1, respectively. Stronger contextual approaches used ordered observations, including later observations for the offline ensemble. A query validated for ReachU's unordered inputs remains open. [Feature experiments](../models/feature_engineering_v3/README.md) |
+| Examine sampling and preserve observations | **Met as an analysis, partly met as a filtering outcome** | The team measured the original 10-second target. The analysis below also checks the later 15-minute preference discussed by the team. The tree models preserved observations in nearly all occupied 15-minute bins, alongside their lower recall of manual flags. |
+
+The [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#additional-experiments-and-deliverables) also documents the Trace tracker, reusable pipeline, and Hidden Markov Model experiment. The HMM was evaluated against Truth v5, so it is outside this direct-manual comparison. [HMM results](HMM_RESULTS.md)
+
+## Agreement with direct manual v3 decisions
+
+| Method | Precision | Recall | F1 | False removals |
+|---|---:|---:|---:|---:|
+| ReachU baseline | 2.83% | 42.23% | 5.30% | 103,942 |
+| Truth v1 rules | 28.65% | 44.19% | **34.76%** | 7,876 |
+| KNN | 24.51% | 25.77% | 25.12% | 5,679 |
+| Isolation Forest | 2.41% | 49.78% | 4.59% | 144,331 |
+| Rare cluster | 1.61% | 28.47% | 3.05% | 124,251 |
+| Random Forest | 40.44% | 24.93% | 30.85% | 2,627 |
+| Histogram Gradient Boosting | 46.17% | 25.34% | 32.72% | 2,114 |
+| Either tree model | 40.48% | 27.00% | 32.39% | 2,841 |
+| Both tree models | 46.70% | 23.27% | 31.06% | 1,900 |
+
+False removals are records flagged by a method that the manual reference marked for retention. The baseline uses the missing cell-update flag and non-`ims` APN rule on the already application-filtered input. One trajectory contained about **77%** of manually flagged records. Histogram Gradient Boosting found **6.79%** of them on that trajectory and **87.84%** on the others combined. A pooled score alone conceals this difference. Source: `truth_v3_ensemble_experiment/SUMMARY.md`.
+
+KNN had the highest ROC AUC among the four scored methods in the full v3 comparison (0.723). On the direct manual subset its ROC AUC was 0.624 and its F1 was 25.12% at the saved fold-specific thresholds. KNN came from the earlier v3 run that included the first dataset in its training and validation pool. Its results here are restricted to the same 23 newer trajectories and matched by trajectory and step. Its folds differ from the tree experiment's. [Earlier v3 run](../truth_v3_model_comparison/SUMMARY.md)
+
+Isolation Forest found 49.78% of manually flagged records, but it also removed 144,331 manually accepted records. Its ROC AUC was 0.576 on the manual subset and 0.485 on the full v3 label set. Like KNN, its saved held-out predictions come from the earlier v3 run and are matched to the same 23 newer trajectories.
+
+Rare clustering detected 28.47% of manually flagged records, with 1.61% precision. It flagged 124,251 manually accepted records. The rarity rule yields a binary decision for each cluster, so the chart shows a single operating point without an ROC AUC. The decisions come from the earlier v3 run and are matched to the same 23 newer trajectories.
+
+## ROC comparison
+
+![Truth v3 ROC comparison across nine trajectory filters](../truth_v3_model_comparison/truth_v3_all_models_roc.png)
+
+This comparison uses all 449,045 v3-labeled records, including inferred and rule-derived labels. The report's precision, recall and F1 table uses only the 362,608 direct manual decisions. The chart pools held-out predictions from two experiments with different fold assignments.
+
+## Computation time and processing cost
+
+Runtime was also considered when comparing filters. In the [earlier processing benchmark](PROJECT_COMPLETION_ASSESSMENT.md#computation-time-and-processing-cost), ReachU processed the full batch in **3.05 seconds**, rare clustering in **5.42 seconds**, Isolation Forest in **7.10 seconds**, Truth v1 in **73.41 seconds**, and KNN in **142.45 seconds**, with model loading timed separately. That benchmark used an earlier run and feature set. It gives context for the filtering trade-offs, while prediction cost for the v3 tree ensembles and ReachU's database workload remains unmeasured by that benchmark.
+
+## Coverage on the full v3 input
+
+Coverage uses all 449,045 input records because it measures how many observed time windows would be left without a record after filtering. Fixed UTC windows are counted separately for each trajectory. Input-empty windows are excluded. Results depend on the recorded timestamps, and a retained observation can still have an uncertain location.
+
+| Decision source | 10-second windows with a retained record | 15-minute windows with a retained record |
+|---|---:|---:|
+| ReachU baseline | 92.11% | 93.70% |
+| Truth v1 rules | 97.29% | 97.81% |
+| KNN | 98.34% | 98.92% |
+| Isolation Forest | 55.78% | 51.01% |
+| Rare cluster | 64.16% | 63.50% |
+| Random Forest | 99.43% | 99.99% |
+| Histogram Gradient Boosting | 99.40% | 99.98% |
+| Truth v3 reference decisions | 98.45% | 98.84% |
+
+There were **127,274 occupied 10-second windows** and **11,619 occupied 15-minute windows**. At the 15-minute resolution, Random Forest emptied **1** occupied window, Histogram Gradient Boosting **2**, and ReachU **732**. The KNN, Isolation Forest and rare clustering results were computed from the earlier v3 run's held-out predictions on the same input rows. The other model and baseline counts were calculated using the saved v3 ensemble decisions in `truth_v3_ensemble_experiment/model_run/oof_predictions.npz` and the original timestamps under that run's `dataset/sources`.
+
+The main outstanding question is whether a conservative rule can keep the strong coverage of the v3 tree models while recovering more of the manually confirmed jumps, especially on trajectories with long suspicious runs. A separate partner-reviewed set and an agreed trade-off between missed jumps and false removals would make that decision testable.
