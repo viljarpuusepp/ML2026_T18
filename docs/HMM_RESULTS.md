@@ -18,7 +18,7 @@ The HMM uses two labeled states, Gaussian naive-Bayes emissions, median imputati
 
 The HMM posterior decision has lower F1 and recall than the Gaussian-emission baseline on these held-out trajectories; Viterbi is also lower. The baseline controls for the emission model, but this is one architecture, smoothing and threshold grid, not a conclusion that every HMM will fail. Pooled ROC AUC is similar for the two score-bearing methods despite their different chosen decisions. Scores are not established to be calibrated.
 
-The previous [v5 comparison](../truth_v5_model_comparison/SUMMARY.md) reported KNN F1 82.80%, recall 87.00%, precision 78.98% and retention 60.05%. All 23 v5 input-file SHA-256 hashes and the five outer test-group sets matched this run. These are different model designs and threshold grids, and model choices were informed by earlier work; this is not an untouched external test of the research process.
+The previous [v5 comparison](summaries/truth_v5_COMPARISON_SUMMARY.md) reported KNN F1 82.80%, recall 87.00%, precision 78.98% and retention 60.05%. All 23 v5 input-file SHA-256 hashes and the five outer test-group sets matched this run. These are different model designs and threshold grids, and model choices were informed by earlier work; this is not an untouched external test of the research process.
 
 ## Fold variation
 
