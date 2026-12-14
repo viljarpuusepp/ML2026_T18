@@ -1,0 +1,122 @@
+
+=== README.md | Occurrences: 13 | Status: DIFFERENT (12 variants) | Avg Overlap: 2.1% ===
+  100.0% overlap : ./docs/EDA/README.md  <->  ./docs/Gound truth/Labels/README.md
+    9.5% overlap : ./docs/truth_v2_model_comparison_v3_with_first/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    8.3% overlap : ./docs/teammate_v4_unsupervised/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    7.7% overlap : ./docs/teammate_v4_unsupervised/README.md  <->  ./docs/truth_v2_model_comparison_v3_with_first/README.md
+    5.7% overlap : ./docs/README.md  <->  ./docs/Supervised models/supervised_episode_models_v2/README.md
+    5.6% overlap : ./docs/README.md  <->  ./docs/teammate_v4_unsupervised/README.md
+    5.0% overlap : ./docs/README.md  <->  ./docs/truth_v2_model_comparison_v3_with_first/README.md
+    4.1% overlap : ./docs/Supervised models/supervised_episode_models_v2/README.md  <->  ./docs/teammate_v4_unsupervised/README.md
+    4.1% overlap : ./docs/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    3.8% overlap : ./docs/Supervised models/supervised_episode_models_v2/README.md  <->  ./docs/truth_v2_model_comparison_v3_with_first/README.md
+    3.3% overlap : ./docs/truth_v3_model_comparison/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    3.2% overlap : ./docs/Supervised models/supervised_episode_models_v2/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    1.9% overlap : ./docs/Supervised models/supervised_v2_episode_features_cv/README.md  <->  ./docs/truth_v2_model_comparison_v3_with_first/README.md
+    1.6% overlap : ./docs/Supervised models/supervised_v2_episode_features_cv/README.md  <->  ./docs/truth_v5_model_comparison/README.md
+    1.4% overlap : ./docs/Supervised models/supervised_v2_episode_features_cv/README.md  <->  ./docs/Supervised models/v2_model_robustness_tests/README.md
+
+=== FEATURES.md | Occurrences: 5 | Status: DIFFERENT (4 variants) | Avg Overlap: 84.6% ===
+  100.0% overlap : ./docs/FEATURES.md  <->  ./truth_v5_model_comparison/FEATURES.md
+   93.1% overlap : ./truth_v2_model_comparison_v3_with_first/FEATURES.md  <->  ./truth_v3_model_comparison/FEATURES.md
+   83.9% overlap : ./truth_v3_model_comparison/FEATURES.md  <->  ./truth_v5_model_comparison/FEATURES.md
+   83.9% overlap : ./truth_v2_model_comparison_v3_with_first/FEATURES.md  <->  ./truth_v5_model_comparison/FEATURES.md
+   83.9% overlap : ./docs/FEATURES.md  <->  ./truth_v3_model_comparison/FEATURES.md
+   83.9% overlap : ./docs/FEATURES.md  <->  ./truth_v2_model_comparison_v3_with_first/FEATURES.md
+   80.6% overlap : ./teammate_v4_unsupervised/FEATURES.md  <->  ./truth_v3_model_comparison/FEATURES.md
+   80.6% overlap : ./teammate_v4_unsupervised/FEATURES.md  <->  ./truth_v2_model_comparison_v3_with_first/FEATURES.md
+   78.1% overlap : ./teammate_v4_unsupervised/FEATURES.md  <->  ./truth_v5_model_comparison/FEATURES.md
+   78.1% overlap : ./docs/FEATURES.md  <->  ./teammate_v4_unsupervised/FEATURES.md
+
+=== coverage_10_seconds.csv | Occurrences: 5 | Status: DIFFERENT (5 variants) | Avg Overlap: 3.5% ===
+   35.1% overlap : ./data/truth_v2_model_comparison_v3_with_first/results/coverage_10_seconds.csv  <->  ./data/truth_v3_model_comparison/results/coverage_10_seconds.csv
+
+=== SUMMARY.md | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 2.0% ===
+    4.2% overlap : ./truth_v3_model_comparison/SUMMARY.md  <->  ./truth_v5_model_comparison/SUMMARY.md
+    3.2% overlap : ./truth_v2_model_comparison_v3_with_first/SUMMARY.md  <->  ./truth_v3_model_comparison/SUMMARY.md
+    2.0% overlap : ./teammate_v4_unsupervised/SUMMARY.md  <->  ./truth_v3_model_comparison/SUMMARY.md
+    1.3% overlap : ./teammate_v4_unsupervised/SUMMARY.md  <->  ./truth_v5_model_comparison/SUMMARY.md
+    1.1% overlap : ./truth_v2_model_comparison_v3_with_first/SUMMARY.md  <->  ./truth_v5_model_comparison/SUMMARY.md
+
+=== agreement_metrics.csv | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 0.1% ===
+    0.7% overlap : ./data/truth_v2_model_comparison_v3_with_first/results/agreement_metrics.csv  <->  ./data/truth_v3_model_comparison/results/agreement_metrics.csv
+
+=== make_summary.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 5.0% ===
+    9.5% overlap : ./teammate_v4_unsupervised/make_summary.py  <->  ./truth_v5_model_comparison/make_summary.py
+    8.3% overlap : ./teammate_v4_unsupervised/make_summary.py  <->  ./truth_v3_model_comparison/make_summary.py
+    3.7% overlap : ./truth_v3_model_comparison/make_summary.py  <->  ./truth_v5_model_comparison/make_summary.py
+    3.3% overlap : ./teammate_v4_unsupervised/make_summary.py  <->  ./truth_v2_model_comparison_v3_with_first/make_summary.py
+    3.0% overlap : ./truth_v2_model_comparison_v3_with_first/make_summary.py  <->  ./truth_v3_model_comparison/make_summary.py
+    2.1% overlap : ./truth_v2_model_comparison_v3_with_first/make_summary.py  <->  ./truth_v5_model_comparison/make_summary.py
+
+=== manifest.json | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 45.9% ===
+   96.0% overlap : ./data/teammate_v4_unsupervised/prepared/manifest.json  <->  ./data/truth_v5_model_comparison/prepared/manifest.json
+   88.6% overlap : ./data/truth_v2_model_comparison_v3_with_first/prepared/manifest.json  <->  ./data/truth_v3_model_comparison/prepared/manifest.json
+   25.8% overlap : ./data/teammate_v4_unsupervised/prepared/manifest.json  <->  ./data/truth_v3_model_comparison/prepared/manifest.json
+   25.3% overlap : ./data/truth_v3_model_comparison/prepared/manifest.json  <->  ./data/truth_v5_model_comparison/prepared/manifest.json
+   20.1% overlap : ./data/teammate_v4_unsupervised/prepared/manifest.json  <->  ./data/truth_v2_model_comparison_v3_with_first/prepared/manifest.json
+   19.7% overlap : ./data/truth_v2_model_comparison_v3_with_first/prepared/manifest.json  <->  ./data/truth_v5_model_comparison/prepared/manifest.json
+
+=== prepare_features.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 93.7% ===
+   98.7% overlap : ./teammate_v4_unsupervised/prepare_features.py  <->  ./truth_v3_model_comparison/prepare_features.py
+   96.2% overlap : ./truth_v3_model_comparison/prepare_features.py  <->  ./truth_v5_model_comparison/prepare_features.py
+   95.0% overlap : ./teammate_v4_unsupervised/prepare_features.py  <->  ./truth_v5_model_comparison/prepare_features.py
+   92.4% overlap : ./truth_v2_model_comparison_v3_with_first/prepare_features.py  <->  ./truth_v3_model_comparison/prepare_features.py
+   91.1% overlap : ./teammate_v4_unsupervised/prepare_features.py  <->  ./truth_v2_model_comparison_v3_with_first/prepare_features.py
+   88.9% overlap : ./truth_v2_model_comparison_v3_with_first/prepare_features.py  <->  ./truth_v5_model_comparison/prepare_features.py
+
+=== summary.json | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 4.8% ===
+    6.8% overlap : ./data/Supervised models/supervised_episode_models_v2/summary.json  <->  ./data/Supervised models/supervised_v2_episode_features_cv/summary.json
+    6.8% overlap : ./data/Gound truth/trajectory_results_network_accuracy/summary.json  <->  ./data/Supervised models/supervised_episode_models_v2/summary.json
+    4.3% overlap : ./data/Gound truth/trajectory_results_network_accuracy/summary.json  <->  ./data/Supervised models/v2_model_robustness_tests/summary.json
+    4.1% overlap : ./data/Supervised models/supervised_episode_models_v2/summary.json  <->  ./data/Supervised models/v2_model_robustness_tests/summary.json
+    3.4% overlap : ./data/Gound truth/trajectory_results_network_accuracy/summary.json  <->  ./data/Supervised models/supervised_v2_episode_features_cv/summary.json
+    3.3% overlap : ./data/Supervised models/supervised_v2_episode_features_cv/summary.json  <->  ./data/Supervised models/v2_model_robustness_tests/summary.json
+
+=== train_models.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 98.9% ===
+   99.2% overlap : ./truth_v3_model_comparison/train_models.py  <->  ./truth_v5_model_comparison/train_models.py
+   99.2% overlap : ./truth_v2_model_comparison_v3_with_first/train_models.py  <->  ./truth_v5_model_comparison/train_models.py
+   99.2% overlap : ./truth_v2_model_comparison_v3_with_first/train_models.py  <->  ./truth_v3_model_comparison/train_models.py
+   99.2% overlap : ./teammate_v4_unsupervised/train_models.py  <->  ./truth_v3_model_comparison/train_models.py
+   98.3% overlap : ./teammate_v4_unsupervised/train_models.py  <->  ./truth_v5_model_comparison/train_models.py
+   98.3% overlap : ./teammate_v4_unsupervised/train_models.py  <->  ./truth_v2_model_comparison_v3_with_first/train_models.py
+
+=== environment.txt | Occurrences: 3 | Status: DIFFERENT (2 variants) | Avg Overlap: 33.3% ===
+  100.0% overlap : ./truth_v3_model_comparison/environment.txt  <->  ./truth_v5_model_comparison/environment.txt
+
+=== export_results.py | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: 32.4% ===
+   95.1% overlap : ./truth_v2_model_comparison_v3_with_first/export_results.py  <->  ./truth_v3_model_comparison/export_results.py
+    1.0% overlap : ./truth_v2_model_comparison_v3_with_first/export_results.py  <->  ./truth_v5_model_comparison/export_results.py
+    1.0% overlap : ./truth_v3_model_comparison/export_results.py  <->  ./truth_v5_model_comparison/export_results.py
+
+=== isolation_forest.joblib | Occurrences: 3 | Status: DIFFERENT (2 variants) | Avg Overlap: 100.0% ===
+  100.0% overlap : ./data/truth_v2_model_comparison_v3_with_first/model_run/models/isolation_forest.joblib  <->  ./data/truth_v3_model_comparison/model_run/models/isolation_forest.joblib
+
+=== verify_results.py | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: 3.3% ===
+    6.9% overlap : ./teammate_v4_unsupervised/verify_results.py  <->  ./truth_v5_model_comparison/verify_results.py
+    1.5% overlap : ./truth_v3_model_comparison/verify_results.py  <->  ./truth_v5_model_comparison/verify_results.py
+    1.5% overlap : ./teammate_v4_unsupervised/verify_results.py  <->  ./truth_v3_model_comparison/verify_results.py
+
+=== metadata.json | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 33.0% ===
+   33.0% overlap : ./data/teammate_v4_unsupervised/model_run/metadata.json  <->  ./data/truth_v5_model_comparison/ensemble_run/metadata.json
+
+=== metrics_by_label_origin.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 7.4% ===
+    7.4% overlap : ./data/truth_v2_model_comparison_v3_with_first/results/metrics_by_label_origin.csv  <->  ./data/truth_v3_model_comparison/results/metrics_by_label_origin.csv
+
+=== metrics_by_trajectory.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 6.1% ===
+    6.1% overlap : ./data/teammate_v4_unsupervised/results/metrics_by_trajectory.csv  <->  ./data/truth_v5_model_comparison/results/metrics_by_trajectory.csv
+
+=== metrics_by_trajectory_and_origin.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 17.9% ===
+   17.9% overlap : ./data/truth_v2_model_comparison_v3_with_first/results/metrics_by_trajectory_and_origin.csv  <->  ./data/truth_v3_model_comparison/results/metrics_by_trajectory_and_origin.csv
+
+=== model_metadata.json | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 44.1% ===
+   44.1% overlap : ./data/truth_v2_model_comparison_v3_with_first/model_run/model_metadata.json  <->  ./data/truth_v3_model_comparison/model_run/model_metadata.json
+
+=== predict_new.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 85.4% ===
+   85.4% overlap : ./truth_v2_model_comparison_v3_with_first/predict_new.py  <->  ./truth_v3_model_comparison/predict_new.py
+
+=== prepare_data.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 2.6% ===
+    2.6% overlap : ./teammate_v4_unsupervised/prepare_data.py  <->  ./truth_v5_model_comparison/prepare_data.py
+
+=== provenance_metrics.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 5.7% ===
+    5.7% overlap : ./truth_v2_model_comparison_v3_with_first/provenance_metrics.py  <->  ./truth_v3_model_comparison/provenance_metrics.py

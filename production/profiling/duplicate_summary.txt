@@ -1,0 +1,540 @@
+
+=== README.md | Occurrences: 13 | Status: DIFFERENT (12 variants) | Avg Overlap: 2.1% ===
+  [01ba4719c80b] ./docs/EDA/README.md (0 non-empty lines)
+  [4b0409689e0b] ./docs/Gound truth/Labeled v5/README.md (5 non-empty lines)
+  [01ba4719c80b] ./docs/Gound truth/Labels/README.md (0 non-empty lines)
+  [7fd781861372] ./docs/Gound truth/trajectory_results_network_accuracy/README.md (4 non-empty lines)
+  [ead041e4998f] ./docs/README.md (12 non-empty lines)
+  [312e5b84dc01] ./docs/Supervised models/supervised_episode_models_v2/README.md (25 non-empty lines)
+  [7cad01c1fb69] ./docs/Supervised models/supervised_v2_episode_features_cv/README.md (24 non-empty lines)
+  [666a4818615a] ./docs/Supervised models/v2_model_robustness_tests/README.md (52 non-empty lines)
+  [b892041e1e8e] ./docs/teammate_v4_unsupervised/README.md (26 non-empty lines)
+  [6610b9ff1f53] ./docs/truth_v2_model_comparison_v3_with_first/README.md (30 non-empty lines)
+  [cbafe90e6dbe] ./docs/truth_v3_model_comparison/README.md (24 non-empty lines)
+  [3046cfada405] ./docs/truth_v5_model_comparison/README.md (39 non-empty lines)
+  [ec75c6d85040] ./memory/README.md (17 non-empty lines)
+
+=== FEATURES.md | Occurrences: 5 | Status: DIFFERENT (4 variants) | Avg Overlap: 84.6% ===
+  [cefd162187f9] ./docs/FEATURES.md (31 non-empty lines)
+  [7777fcf5e4bf] ./teammate_v4_unsupervised/FEATURES.md (30 non-empty lines)
+  [a1eb9a9b3d9b] ./truth_v2_model_comparison_v3_with_first/FEATURES.md (30 non-empty lines)
+  [47d1db5b40fe] ./truth_v3_model_comparison/FEATURES.md (30 non-empty lines)
+  [cefd162187f9] ./truth_v5_model_comparison/FEATURES.md (31 non-empty lines)
+
+=== coverage_10_seconds.csv | Occurrences: 5 | Status: DIFFERENT (5 variants) | Avg Overlap: 3.5% ===
+  [b93cdb474c29] ./data/Gound truth/trajectory_results_network_accuracy/coverage_10_seconds.csv (3527 non-empty lines)
+  [2ba685ee99ad] ./data/teammate_v4_unsupervised/results/coverage_10_seconds.csv (93 non-empty lines)
+  [1fea3da672f9] ./data/truth_v2_model_comparison_v3_with_first/results/coverage_10_seconds.csv (481 non-empty lines)
+  [c02aad7efad4] ./data/truth_v3_model_comparison/results/coverage_10_seconds.csv (481 non-empty lines)
+  [24dff4083dd4] ./data/truth_v5_model_comparison/results/coverage_10_seconds.csv (415 non-empty lines)
+
+=== SUMMARY.md | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 2.0% ===
+  [bd099a95eeb3] ./teammate_v4_unsupervised/SUMMARY.md (27 non-empty lines)
+  [5ff3f1d8c3e3] ./truth_v2_model_comparison_v3_with_first/SUMMARY.md (42 non-empty lines)
+  [6b362aa79e88] ./truth_v3_model_comparison/SUMMARY.md (24 non-empty lines)
+  [f0078be4479f] ./truth_v5_model_comparison/SUMMARY.md (52 non-empty lines)
+
+=== agreement_metrics.csv | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 0.1% ===
+  [d0234a07e114] ./data/teammate_v4_unsupervised/results/agreement_metrics.csv (17 non-empty lines)
+  [75476973b027] ./data/truth_v2_model_comparison_v3_with_first/results/agreement_metrics.csv (71 non-empty lines)
+  [ecc84614b287] ./data/truth_v3_model_comparison/results/agreement_metrics.csv (71 non-empty lines)
+  [b5b4234fbff0] ./data/truth_v5_model_comparison/results/agreement_metrics.csv (190 non-empty lines)
+
+=== dataset.7z | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [89699f9b2fe9] ./data/teammate_v4_unsupervised/dataset.7z (binary/large file)
+  [5f95552e0c74] ./data/truth_v2_model_comparison_v3_with_first/dataset.7z (binary/large file)
+  [809a3f7eec0e] ./data/truth_v3_model_comparison/dataset.7z (binary/large file)
+  [ff6f0c87fe14] ./data/truth_v5_model_comparison/dataset.7z (binary/large file)
+
+=== features.npz | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [c9d84b3c4c87] ./data/teammate_v4_unsupervised/prepared/features.npz (binary/large file)
+  [c086194dd0de] ./data/truth_v2_model_comparison_v3_with_first/prepared/features.npz (binary/large file)
+  [a7b7f834df64] ./data/truth_v3_model_comparison/prepared/features.npz (binary/large file)
+  [a772935e4a00] ./data/truth_v5_model_comparison/prepared/features.npz (binary/large file)
+
+=== full_fit.7z | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [bec848352816] ./data/teammate_v4_unsupervised/results/full_fit.7z (binary/large file)
+  [f9d246d86956] ./data/truth_v2_model_comparison_v3_with_first/results/full_fit.7z (binary/large file)
+  [21b369e98c68] ./data/truth_v3_model_comparison/results/full_fit.7z (binary/large file)
+  [d5e3467a83df] ./data/truth_v5_model_comparison/results/full_fit.7z (binary/large file)
+
+=== full_fit_predictions.npz | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [93be4b29e8fd] ./data/teammate_v4_unsupervised/model_run/full_fit_predictions.npz (binary/large file)
+  [17d16d60afb3] ./data/truth_v2_model_comparison_v3_with_first/model_run/full_fit_predictions.npz (binary/large file)
+  [c0608e99c22f] ./data/truth_v3_model_comparison/model_run/full_fit_predictions.npz (binary/large file)
+  [b87557c16762] ./data/truth_v5_model_comparison/ensemble_run/full_fit_predictions.npz (binary/large file)
+
+=== make_summary.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 5.0% ===
+  [6e9c97ea0058] ./teammate_v4_unsupervised/make_summary.py (24 non-empty lines)
+  [7a1131736e12] ./truth_v2_model_comparison_v3_with_first/make_summary.py (105 non-empty lines)
+  [de8ca851d874] ./truth_v3_model_comparison/make_summary.py (31 non-empty lines)
+  [abe00eb82a89] ./truth_v5_model_comparison/make_summary.py (25 non-empty lines)
+
+=== manifest.json | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 45.9% ===
+  [09e93b971eca] ./data/teammate_v4_unsupervised/prepared/manifest.json (214 non-empty lines)
+  [84aefc768115] ./data/truth_v2_model_comparison_v3_with_first/prepared/manifest.json (230 non-empty lines)
+  [fcd57047e5c7] ./data/truth_v3_model_comparison/prepared/manifest.json (249 non-empty lines)
+  [e4aedb54ca64] ./data/truth_v5_model_comparison/prepared/manifest.json (219 non-empty lines)
+
+=== oof_predictions.npz | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [11f2b86a73fa] ./data/teammate_v4_unsupervised/model_run/oof_predictions.npz (binary/large file)
+  [ed8d8c93b20c] ./data/truth_v2_model_comparison_v3_with_first/model_run/oof_predictions.npz (binary/large file)
+  [69cb2f646a7b] ./data/truth_v3_model_comparison/model_run/oof_predictions.npz (binary/large file)
+  [9d5dfe9f4ab1] ./data/truth_v5_model_comparison/ensemble_run/oof_predictions.npz (binary/large file)
+
+=== out_of_fold.7z | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: N/A (binary/large) ===
+  [9dc8d2291a1c] ./data/teammate_v4_unsupervised/results/out_of_fold.7z (binary/large file)
+  [8936d331c026] ./data/truth_v2_model_comparison_v3_with_first/results/out_of_fold.7z (binary/large file)
+  [5828a46ef632] ./data/truth_v3_model_comparison/results/out_of_fold.7z (binary/large file)
+  [d182a9d41691] ./data/truth_v5_model_comparison/results/out_of_fold.7z (binary/large file)
+
+=== prepare_features.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 93.7% ===
+  [b02fab6ec719] ./teammate_v4_unsupervised/prepare_features.py (160 non-empty lines)
+  [c8678050f451] ./truth_v2_model_comparison_v3_with_first/prepare_features.py (154 non-empty lines)
+  [11324b9058c5] ./truth_v3_model_comparison/prepare_features.py (160 non-empty lines)
+  [7d9b03335fd8] ./truth_v5_model_comparison/prepare_features.py (164 non-empty lines)
+
+=== summary.json | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 4.8% ===
+  [fd5aea57a274] ./data/Gound truth/trajectory_results_network_accuracy/summary.json (22 non-empty lines)
+  [b7228121d827] ./data/Supervised models/supervised_episode_models_v2/summary.json (29 non-empty lines)
+  [b173c8804efd] ./data/Supervised models/supervised_v2_episode_features_cv/summary.json (83 non-empty lines)
+  [977c1f576beb] ./data/Supervised models/v2_model_robustness_tests/summary.json (27 non-empty lines)
+
+=== train_models.py | Occurrences: 4 | Status: DIFFERENT (4 variants) | Avg Overlap: 98.9% ===
+  [992ce4dca31c] ./teammate_v4_unsupervised/train_models.py (285 non-empty lines)
+  [21eba5184aaf] ./truth_v2_model_comparison_v3_with_first/train_models.py (285 non-empty lines)
+  [284bd359906d] ./truth_v3_model_comparison/train_models.py (285 non-empty lines)
+  [ccc13066c3c0] ./truth_v5_model_comparison/train_models.py (285 non-empty lines)
+
+=== comparison.7z | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [20015f87a12b] ./data/truth_v2_model_comparison_v3_with_first/results/comparison.7z (binary/large file)
+  [d7ace02668b1] ./data/truth_v3_model_comparison/results/comparison.7z (binary/large file)
+  [c2c2648c9a0f] ./data/truth_v5_model_comparison/results/comparison.7z (binary/large file)
+
+=== e_6601_QC_752_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [997064608e56] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6601_QC_752/e_6601_QC_752_labeled.csv (binary/large file)
+  [fe1de5975920] ./data/Gound truth/GTruth_v3_manual/e_6601_QC_752/e_6601_QC_752_labeled.csv (binary/large file)
+  [4221bcd889d6] ./data/Gound truth/Labeled v5/e_6601_QC_752/e_6601_QC_752_labeled.csv (binary/large file)
+
+=== e_6601_QC_752_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [84abc203979d] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6601_QC_752/e_6601_QC_752_retained.csv (binary/large file)
+  [063253a8133b] ./data/Gound truth/GTruth_v3_manual/e_6601_QC_752/e_6601_QC_752_retained.csv (binary/large file)
+  [3801c7c41ae7] ./data/Gound truth/Labeled v5/e_6601_QC_752/e_6601_QC_752_retained.csv (binary/large file)
+
+=== e_6602_QC_208_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [002de1304d4d] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6602_QC_208/e_6602_QC_208_labeled.csv (binary/large file)
+  [a7d73e54aede] ./data/Gound truth/GTruth_v3_manual/e_6602_QC_208/e_6602_QC_208_labeled.csv (binary/large file)
+  [cef9099e121b] ./data/Gound truth/Labeled v5/e_6602_QC_208/e_6602_QC_208_labeled.csv (binary/large file)
+
+=== e_6602_QC_208_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [d0b5439d9d83] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6602_QC_208/e_6602_QC_208_retained.csv (binary/large file)
+  [0c09a0e82257] ./data/Gound truth/GTruth_v3_manual/e_6602_QC_208/e_6602_QC_208_retained.csv (binary/large file)
+  [41200c3a88a9] ./data/Gound truth/Labeled v5/e_6602_QC_208/e_6602_QC_208_retained.csv (binary/large file)
+
+=== e_6603_QC_198_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [b1a42ce1cfd3] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6603_QC_198/e_6603_QC_198_labeled.csv (binary/large file)
+  [f4eeba71862c] ./data/Gound truth/GTruth_v3_manual/e_6603_QC_198/e_6603_QC_198_labeled.csv (binary/large file)
+  [cc8b6814b6db] ./data/Gound truth/Labeled v5/e_6603_QC_198/e_6603_QC_198_labeled.csv (binary/large file)
+
+=== e_6603_QC_198_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [4e80a4260e18] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6603_QC_198/e_6603_QC_198_retained.csv (binary/large file)
+  [ce18d4aa3ebb] ./data/Gound truth/GTruth_v3_manual/e_6603_QC_198/e_6603_QC_198_retained.csv (binary/large file)
+  [e22ca6f8bcc5] ./data/Gound truth/Labeled v5/e_6603_QC_198/e_6603_QC_198_retained.csv (binary/large file)
+
+=== e_6604_QC_329_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [9628dfea5478] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6604_QC_329/e_6604_QC_329_labeled.csv (binary/large file)
+  [de26da111b64] ./data/Gound truth/GTruth_v3_manual/e_6604_QC_329/e_6604_QC_329_labeled.csv (binary/large file)
+  [ba0f4dd79565] ./data/Gound truth/Labeled v5/e_6604_QC_329/e_6604_QC_329_labeled.csv (binary/large file)
+
+=== e_6604_QC_329_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [0fe6a4bcf02f] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6604_QC_329/e_6604_QC_329_retained.csv (binary/large file)
+  [459a6a5efdf3] ./data/Gound truth/GTruth_v3_manual/e_6604_QC_329/e_6604_QC_329_retained.csv (binary/large file)
+  [9f9842cbca84] ./data/Gound truth/Labeled v5/e_6604_QC_329/e_6604_QC_329_retained.csv (binary/large file)
+
+=== e_6606_PE-NS_260_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [aeb9876a8954] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6606_PE-NS_260/e_6606_PE-NS_260_labeled.csv (binary/large file)
+  [063b34cf76ec] ./data/Gound truth/GTruth_v3_manual/e_6606_PE-NS_260/e_6606_PE-NS_260_labeled.csv (binary/large file)
+  [088ef6620f17] ./data/Gound truth/Labeled v5/e_6606_PE-NS_260/e_6606_PE-NS_260_labeled.csv (binary/large file)
+
+=== e_6606_PE-NS_260_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [fceb9b9cac2e] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6606_PE-NS_260/e_6606_PE-NS_260_retained.csv (binary/large file)
+  [d8bd98350108] ./data/Gound truth/GTruth_v3_manual/e_6606_PE-NS_260/e_6606_PE-NS_260_retained.csv (binary/large file)
+  [bbbb4b822ec4] ./data/Gound truth/Labeled v5/e_6606_PE-NS_260/e_6606_PE-NS_260_retained.csv (binary/large file)
+
+=== e_6611_MB_1259_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [e19c3318b030] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6611_MB_1259/e_6611_MB_1259_labeled.csv (binary/large file)
+  [1269cce20109] ./data/Gound truth/GTruth_v3_manual/e_6611_MB_1259/e_6611_MB_1259_labeled.csv (binary/large file)
+  [52397bb4d36f] ./data/Gound truth/Labeled v5/e_6611_MB_1259/e_6611_MB_1259_labeled.csv (binary/large file)
+
+=== e_6611_MB_1259_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [35bca52ffb0e] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6611_MB_1259/e_6611_MB_1259_retained.csv (binary/large file)
+  [6823a9ee2bd1] ./data/Gound truth/GTruth_v3_manual/e_6611_MB_1259/e_6611_MB_1259_retained.csv (binary/large file)
+  [5e6b4c216e9e] ./data/Gound truth/Labeled v5/e_6611_MB_1259/e_6611_MB_1259_retained.csv (binary/large file)
+
+=== e_6612_MB-SC_1-ON_1563_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [1e04791019dc] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_labeled.csv (binary/large file)
+  [24319361b581] ./data/Gound truth/GTruth_v3_manual/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_labeled.csv (binary/large file)
+  [266da46b31b8] ./data/Gound truth/Labeled v5/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_labeled.csv (binary/large file)
+
+=== e_6612_MB-SC_1-ON_1563_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [61ed8043837d] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_retained.csv (binary/large file)
+  [2e7c7045be94] ./data/Gound truth/GTruth_v3_manual/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_retained.csv (binary/large file)
+  [0b87f0bc0478] ./data/Gound truth/Labeled v5/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_retained.csv (binary/large file)
+
+=== e_6615_NS_192_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [58e99a4c7f51] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6615_NS_192/e_6615_NS_192_labeled.csv (binary/large file)
+  [9a7b1f411b41] ./data/Gound truth/GTruth_v3_manual/e_6615_NS_192/e_6615_NS_192_labeled.csv (binary/large file)
+  [ded83105e9df] ./data/Gound truth/Labeled v5/e_6615_NS_192/e_6615_NS_192_labeled.csv (binary/large file)
+
+=== e_6615_NS_192_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [2ce839f9368e] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6615_NS_192/e_6615_NS_192_retained.csv (binary/large file)
+  [d6b93ec6c8db] ./data/Gound truth/GTruth_v3_manual/e_6615_NS_192/e_6615_NS_192_retained.csv (binary/large file)
+  [6a8597cc7eb5] ./data/Gound truth/Labeled v5/e_6615_NS_192/e_6615_NS_192_retained.csv (binary/large file)
+
+=== e_6620_BC_825_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [f276594b4212] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6620_BC_825/e_6620_BC_825_labeled.csv (binary/large file)
+  [37817cf560a0] ./data/Gound truth/GTruth_v3_manual/e_6620_BC_825/e_6620_BC_825_labeled.csv (binary/large file)
+  [6f98e6bc60e1] ./data/Gound truth/Labeled v5/e_6620_BC_825/e_6620_BC_825_labeled.csv (binary/large file)
+
+=== e_6620_BC_825_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [27ea3243ca2e] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6620_BC_825/e_6620_BC_825_retained.csv (binary/large file)
+  [33a88f205fe7] ./data/Gound truth/GTruth_v3_manual/e_6620_BC_825/e_6620_BC_825_retained.csv (binary/large file)
+  [4f5179a0a79d] ./data/Gound truth/Labeled v5/e_6620_BC_825/e_6620_BC_825_retained.csv (binary/large file)
+
+=== e_6621_SC_1_128_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [69c8f96ef5a0] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6621_SC_1_128/e_6621_SC_1_128_labeled.csv (binary/large file)
+  [5141efe2a549] ./data/Gound truth/GTruth_v3_manual/e_6621_SC_1_128/e_6621_SC_1_128_labeled.csv (binary/large file)
+  [534dac4a8d92] ./data/Gound truth/Labeled v5/e_6621_SC_1_128/e_6621_SC_1_128_labeled.csv (binary/large file)
+
+=== e_6621_SC_1_128_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [6ab6fc8b8a11] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6621_SC_1_128/e_6621_SC_1_128_retained.csv (binary/large file)
+  [8048dd3d3a12] ./data/Gound truth/GTruth_v3_manual/e_6621_SC_1_128/e_6621_SC_1_128_retained.csv (binary/large file)
+  [ad71d8d8c8d5] ./data/Gound truth/Labeled v5/e_6621_SC_1_128/e_6621_SC_1_128_retained.csv (binary/large file)
+
+=== e_6622_SC_1-ON_53_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [9e2116112804] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_labeled.csv (binary/large file)
+  [07dcecdef714] ./data/Gound truth/GTruth_v3_manual/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_labeled.csv (binary/large file)
+  [be42a9e1b619] ./data/Gound truth/Labeled v5/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_labeled.csv (binary/large file)
+
+=== e_6622_SC_1-ON_53_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [cfaafa9fd0b4] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_retained.csv (binary/large file)
+  [629141b4a682] ./data/Gound truth/GTruth_v3_manual/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_retained.csv (binary/large file)
+  [1df67d25e400] ./data/Gound truth/Labeled v5/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_retained.csv (binary/large file)
+
+=== e_6623_SC_1_197_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [2a5a76b2e25c] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6623_SC_1_197/e_6623_SC_1_197_labeled.csv (binary/large file)
+  [9399616e17c5] ./data/Gound truth/GTruth_v3_manual/e_6623_SC_1_197/e_6623_SC_1_197_labeled.csv (binary/large file)
+  [b4ed5c583327] ./data/Gound truth/Labeled v5/e_6623_SC_1_197/e_6623_SC_1_197_labeled.csv (binary/large file)
+
+=== e_6623_SC_1_197_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [6ea6d757f7e1] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6623_SC_1_197/e_6623_SC_1_197_retained.csv (binary/large file)
+  [3645b2ed6396] ./data/Gound truth/GTruth_v3_manual/e_6623_SC_1_197/e_6623_SC_1_197_retained.csv (binary/large file)
+  [14718dfd8d47] ./data/Gound truth/Labeled v5/e_6623_SC_1_197/e_6623_SC_1_197_retained.csv (binary/large file)
+
+=== e_6624_SC_1-ON-SC_2_99_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [be01dc71ab58] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_labeled.csv (binary/large file)
+  [41208e80398c] ./data/Gound truth/GTruth_v3_manual/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_labeled.csv (binary/large file)
+  [09f692dc32c0] ./data/Gound truth/Labeled v5/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_labeled.csv (binary/large file)
+
+=== e_6624_SC_1-ON-SC_2_99_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [5c544a557664] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_retained.csv (binary/large file)
+  [ffcf8d0d0e58] ./data/Gound truth/GTruth_v3_manual/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_retained.csv (binary/large file)
+  [b2340e6b7a83] ./data/Gound truth/Labeled v5/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_retained.csv (binary/large file)
+
+=== e_6626_AB-SK_714_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [7c489da9f06d] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6626_AB-SK_714/e_6626_AB-SK_714_labeled.csv (binary/large file)
+  [3e455bcd12b7] ./data/Gound truth/GTruth_v3_manual/e_6626_AB-SK_714/e_6626_AB-SK_714_labeled.csv (binary/large file)
+  [eb2fa0e71af7] ./data/Gound truth/Labeled v5/e_6626_AB-SK_714/e_6626_AB-SK_714_labeled.csv (binary/large file)
+
+=== e_6626_AB-SK_714_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [f155688d1c8a] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6626_AB-SK_714/e_6626_AB-SK_714_retained.csv (binary/large file)
+  [11458da24014] ./data/Gound truth/GTruth_v3_manual/e_6626_AB-SK_714/e_6626_AB-SK_714_retained.csv (binary/large file)
+  [96b2e70c40ab] ./data/Gound truth/Labeled v5/e_6626_AB-SK_714/e_6626_AB-SK_714_retained.csv (binary/large file)
+
+=== e_6627_SK_1298_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [85eafea4f9c1] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6627_SK_1298/e_6627_SK_1298_labeled.csv (binary/large file)
+  [c1c92bc8eaa8] ./data/Gound truth/GTruth_v3_manual/e_6627_SK_1298/e_6627_SK_1298_labeled.csv (binary/large file)
+  [caf91db2e2cb] ./data/Gound truth/Labeled v5/e_6627_SK_1298/e_6627_SK_1298_labeled.csv (binary/large file)
+
+=== e_6627_SK_1298_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [65080f12be2f] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6627_SK_1298/e_6627_SK_1298_retained.csv (binary/large file)
+  [0c36418f13cd] ./data/Gound truth/GTruth_v3_manual/e_6627_SK_1298/e_6627_SK_1298_retained.csv (binary/large file)
+  [c8aae7a68249] ./data/Gound truth/Labeled v5/e_6627_SK_1298/e_6627_SK_1298_retained.csv (binary/large file)
+
+=== e_6628_SK_2344_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [07e7f1c16662] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6628_SK_2344/e_6628_SK_2344_labeled.csv (binary/large file)
+  [1d641258ba43] ./data/Gound truth/GTruth_v3_manual/e_6628_SK_2344/e_6628_SK_2344_labeled.csv (binary/large file)
+  [f88948de739b] ./data/Gound truth/Labeled v5/e_6628_SK_2344/e_6628_SK_2344_labeled.csv (binary/large file)
+
+=== e_6628_SK_2344_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [21a71750da54] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6628_SK_2344/e_6628_SK_2344_retained.csv (binary/large file)
+  [61b7c1b6638b] ./data/Gound truth/GTruth_v3_manual/e_6628_SK_2344/e_6628_SK_2344_retained.csv (binary/large file)
+  [d0e9dcadbcca] ./data/Gound truth/Labeled v5/e_6628_SK_2344/e_6628_SK_2344_retained.csv (binary/large file)
+
+=== e_6638_ON-SC_3_413_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [ab29c7f9c7d3] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_labeled.csv (binary/large file)
+  [bc914851e32f] ./data/Gound truth/GTruth_v3_manual/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_labeled.csv (binary/large file)
+  [e8a634bf1f9b] ./data/Gound truth/Labeled v5/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_labeled.csv (binary/large file)
+
+=== e_6638_ON-SC_3_413_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [3b46d9f6a6a3] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_retained.csv (binary/large file)
+  [1a9af2e38295] ./data/Gound truth/GTruth_v3_manual/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_retained.csv (binary/large file)
+  [c485f353c068] ./data/Gound truth/Labeled v5/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_retained.csv (binary/large file)
+
+=== e_6640_ON-SC_3_163_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [f7371d594a3f] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_labeled.csv (binary/large file)
+  [a05a81150e46] ./data/Gound truth/GTruth_v3_manual/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_labeled.csv (binary/large file)
+  [c8b1b10c0c99] ./data/Gound truth/Labeled v5/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_labeled.csv (binary/large file)
+
+=== e_6640_ON-SC_3_163_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [7d77f2d9bf32] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_retained.csv (binary/large file)
+  [ec87b3287d23] ./data/Gound truth/GTruth_v3_manual/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_retained.csv (binary/large file)
+  [1b4a80c9663c] ./data/Gound truth/Labeled v5/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_retained.csv (binary/large file)
+
+=== e_6645_AB_284_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [bbec2b9526cf] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6645_AB_284/e_6645_AB_284_labeled.csv (binary/large file)
+  [a47d8a7e252d] ./data/Gound truth/GTruth_v3_manual/e_6645_AB_284/e_6645_AB_284_labeled.csv (binary/large file)
+  [6e124b646f47] ./data/Gound truth/Labeled v5/e_6645_AB_284/e_6645_AB_284_labeled.csv (binary/large file)
+
+=== e_6645_AB_284_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [d6667d843a1c] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6645_AB_284/e_6645_AB_284_retained.csv (binary/large file)
+  [1c0e89a3cbf7] ./data/Gound truth/GTruth_v3_manual/e_6645_AB_284/e_6645_AB_284_retained.csv (binary/large file)
+  [a09f9fef7995] ./data/Gound truth/Labeled v5/e_6645_AB_284/e_6645_AB_284_retained.csv (binary/large file)
+
+=== e_6649_NS-NB_330_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [e0cb29d1c17c] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6649_NS-NB_330/e_6649_NS-NB_330_labeled.csv (binary/large file)
+  [70e5f5628d91] ./data/Gound truth/GTruth_v3_manual/e_6649_NS-NB_330/e_6649_NS-NB_330_labeled.csv (binary/large file)
+  [d6a282b87c50] ./data/Gound truth/Labeled v5/e_6649_NS-NB_330/e_6649_NS-NB_330_labeled.csv (binary/large file)
+
+=== e_6649_NS-NB_330_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [e0cb29d1c17c] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6649_NS-NB_330/e_6649_NS-NB_330_retained.csv (binary/large file)
+  [a49211eb3dd5] ./data/Gound truth/GTruth_v3_manual/e_6649_NS-NB_330/e_6649_NS-NB_330_retained.csv (binary/large file)
+  [56b946d93684] ./data/Gound truth/Labeled v5/e_6649_NS-NB_330/e_6649_NS-NB_330_retained.csv (binary/large file)
+
+=== e_6652_QC-NB_801_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [5665a0c5484a] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6652_QC-NB_801/e_6652_QC-NB_801_labeled.csv (binary/large file)
+  [d714bdefc8d9] ./data/Gound truth/GTruth_v3_manual/e_6652_QC-NB_801/e_6652_QC-NB_801_labeled.csv (binary/large file)
+  [4dc1014df618] ./data/Gound truth/Labeled v5/e_6652_QC-NB_801/e_6652_QC-NB_801_labeled.csv (binary/large file)
+
+=== e_6652_QC-NB_801_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [565ec13efeed] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6652_QC-NB_801/e_6652_QC-NB_801_retained.csv (binary/large file)
+  [cfc74ff53c8c] ./data/Gound truth/GTruth_v3_manual/e_6652_QC-NB_801/e_6652_QC-NB_801_retained.csv (binary/large file)
+  [0125fb58dbde] ./data/Gound truth/Labeled v5/e_6652_QC-NB_801/e_6652_QC-NB_801_retained.csv (binary/large file)
+
+=== e_6675_SC_1-ON-SC_2_143_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [f9057af58246] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_labeled.csv (binary/large file)
+  [e81201d4f3dc] ./data/Gound truth/GTruth_v3_manual/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_labeled.csv (binary/large file)
+  [19e4864e6f6a] ./data/Gound truth/Labeled v5/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_labeled.csv (binary/large file)
+
+=== e_6675_SC_1-ON-SC_2_143_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [aad7cdeb8b11] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_retained.csv (binary/large file)
+  [ab6892bf21e5] ./data/Gound truth/GTruth_v3_manual/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_retained.csv (binary/large file)
+  [8ed99aa1afcb] ./data/Gound truth/Labeled v5/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_retained.csv (binary/large file)
+
+=== e_6678_SC_1-ON_524_labeled.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [4ae19ef617a8] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_labeled.csv (binary/large file)
+  [f656b847928e] ./data/Gound truth/GTruth_v3_manual/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_labeled.csv (binary/large file)
+  [fd87ebd4136e] ./data/Gound truth/Labeled v5/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_labeled.csv (binary/large file)
+
+=== e_6678_SC_1-ON_524_retained.csv | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [49e8bc30adfb] ./data/Gound truth/GTruth_v2_manual/Labeled/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_retained.csv (binary/large file)
+  [2f77f5afd55e] ./data/Gound truth/GTruth_v3_manual/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_retained.csv (binary/large file)
+  [db1ddd3967ee] ./data/Gound truth/Labeled v5/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_retained.csv (binary/large file)
+
+=== environment.txt | Occurrences: 3 | Status: DIFFERENT (2 variants) | Avg Overlap: 33.3% ===
+  [05873038e591] ./truth_v2_model_comparison_v3_with_first/environment.txt (7 non-empty lines)
+  [f75a771dc434] ./truth_v3_model_comparison/environment.txt (7 non-empty lines)
+  [f75a771dc434] ./truth_v5_model_comparison/environment.txt (7 non-empty lines)
+
+=== export_results.py | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: 32.4% ===
+  [33f98681b506] ./truth_v2_model_comparison_v3_with_first/export_results.py (158 non-empty lines)
+  [019caf6b3173] ./truth_v3_model_comparison/export_results.py (164 non-empty lines)
+  [e5c9f39d2d41] ./truth_v5_model_comparison/export_results.py (64 non-empty lines)
+
+=== isolation_forest.joblib | Occurrences: 3 | Status: DIFFERENT (2 variants) | Avg Overlap: 100.0% ===
+  [129c87ac1a64] ./data/teammate_v4_unsupervised/model_run/models/isolation_forest.joblib (binary/large file)
+  [5fc2060f4996] ./data/truth_v2_model_comparison_v3_with_first/model_run/models/isolation_forest.joblib (binary/large file)
+  [5fc2060f4996] ./data/truth_v3_model_comparison/model_run/models/isolation_forest.joblib (binary/large file)
+
+=== knn.joblib | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [ca138afe0a2f] ./data/Supervised models/supervised_episode_models_v2/models/knn.joblib (binary/large file)
+  [03867680b6b0] ./data/truth_v2_model_comparison_v3_with_first/model_run/models/knn.joblib (binary/large file)
+  [c3b79e2ce313] ./data/truth_v3_model_comparison/model_run/models/knn.joblib (binary/large file)
+
+=== rare_cluster.joblib | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: N/A (binary/large) ===
+  [b79debc0074a] ./data/teammate_v4_unsupervised/model_run/models/rare_cluster.joblib (binary/large file)
+  [1d6d2db210dc] ./data/truth_v2_model_comparison_v3_with_first/model_run/models/rare_cluster.joblib (binary/large file)
+  [919067a8951c] ./data/truth_v3_model_comparison/model_run/models/rare_cluster.joblib (binary/large file)
+
+=== verify_results.py | Occurrences: 3 | Status: DIFFERENT (3 variants) | Avg Overlap: 3.3% ===
+  [1a1309cb1002] ./teammate_v4_unsupervised/verify_results.py (31 non-empty lines)
+  [b75429847530] ./truth_v3_model_comparison/verify_results.py (36 non-empty lines)
+  [2c626357ed73] ./truth_v5_model_comparison/verify_results.py (31 non-empty lines)
+
+=== e_6601_QC_752_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [e3494992b1ad] ./data/Gound truth/GTruth_v3_manual/e_6601_QC_752/e_6601_QC_752_suspicious.csv (132 non-empty lines)
+  [bea57969f512] ./data/Gound truth/Labeled v5/e_6601_QC_752/e_6601_QC_752_suspicious.csv (binary/large file)
+
+=== e_6602_QC_208_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [52c8175e30db] ./data/Gound truth/GTruth_v3_manual/e_6602_QC_208/e_6602_QC_208_suspicious.csv (80 non-empty lines)
+  [c291d7a43323] ./data/Gound truth/Labeled v5/e_6602_QC_208/e_6602_QC_208_suspicious.csv (binary/large file)
+
+=== e_6603_QC_198_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [3af622033db3] ./data/Gound truth/GTruth_v3_manual/e_6603_QC_198/e_6603_QC_198_suspicious.csv (220 non-empty lines)
+  [eb21c61b5d05] ./data/Gound truth/Labeled v5/e_6603_QC_198/e_6603_QC_198_suspicious.csv (binary/large file)
+
+=== e_6604_QC_329_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [b9e034e1e754] ./data/Gound truth/GTruth_v3_manual/e_6604_QC_329/e_6604_QC_329_suspicious.csv (69 non-empty lines)
+  [300b18495caa] ./data/Gound truth/Labeled v5/e_6604_QC_329/e_6604_QC_329_suspicious.csv (binary/large file)
+
+=== e_6606_PE-NS_260_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [eb425899afbf] ./data/Gound truth/GTruth_v3_manual/e_6606_PE-NS_260/e_6606_PE-NS_260_suspicious.csv (249 non-empty lines)
+  [fb0afd6dd1f3] ./data/Gound truth/Labeled v5/e_6606_PE-NS_260/e_6606_PE-NS_260_suspicious.csv (binary/large file)
+
+=== e_6611_MB_1259_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [9c104a0108db] ./data/Gound truth/GTruth_v3_manual/e_6611_MB_1259/e_6611_MB_1259_suspicious.csv (34 non-empty lines)
+  [25a728af54b3] ./data/Gound truth/Labeled v5/e_6611_MB_1259/e_6611_MB_1259_suspicious.csv (binary/large file)
+
+=== e_6612_MB-SC_1-ON_1563_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [3b988b9cad73] ./data/Gound truth/GTruth_v3_manual/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_suspicious.csv (200 non-empty lines)
+  [913860e70c92] ./data/Gound truth/Labeled v5/e_6612_MB-SC_1-ON_1563/e_6612_MB-SC_1-ON_1563_suspicious.csv (binary/large file)
+
+=== e_6615_NS_192_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [663e3b3eb64a] ./data/Gound truth/GTruth_v3_manual/e_6615_NS_192/e_6615_NS_192_suspicious.csv (91 non-empty lines)
+  [a56baf1614c8] ./data/Gound truth/Labeled v5/e_6615_NS_192/e_6615_NS_192_suspicious.csv (binary/large file)
+
+=== e_6620_BC_825_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [1411c4424151] ./data/Gound truth/GTruth_v3_manual/e_6620_BC_825/e_6620_BC_825_suspicious.csv (18 non-empty lines)
+  [86539397ad63] ./data/Gound truth/Labeled v5/e_6620_BC_825/e_6620_BC_825_suspicious.csv (binary/large file)
+
+=== e_6621_SC_1_128_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [72213cd60f39] ./data/Gound truth/GTruth_v3_manual/e_6621_SC_1_128/e_6621_SC_1_128_suspicious.csv (binary/large file)
+  [b57c49e63bf5] ./data/Gound truth/Labeled v5/e_6621_SC_1_128/e_6621_SC_1_128_suspicious.csv (binary/large file)
+
+=== e_6622_SC_1-ON_53_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [587887a0b882] ./data/Gound truth/GTruth_v3_manual/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_suspicious.csv (146 non-empty lines)
+  [831c9c5c3c65] ./data/Gound truth/Labeled v5/e_6622_SC_1-ON_53/e_6622_SC_1-ON_53_suspicious.csv (binary/large file)
+
+=== e_6623_SC_1_197_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [be26b5647297] ./data/Gound truth/GTruth_v3_manual/e_6623_SC_1_197/e_6623_SC_1_197_suspicious.csv (370 non-empty lines)
+  [f7c20c73776b] ./data/Gound truth/Labeled v5/e_6623_SC_1_197/e_6623_SC_1_197_suspicious.csv (binary/large file)
+
+=== e_6624_SC_1-ON-SC_2_99_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [356418164537] ./data/Gound truth/GTruth_v3_manual/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_suspicious.csv (422 non-empty lines)
+  [618927997c44] ./data/Gound truth/Labeled v5/e_6624_SC_1-ON-SC_2_99/e_6624_SC_1-ON-SC_2_99_suspicious.csv (binary/large file)
+
+=== e_6626_AB-SK_714_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [1618212ed6f5] ./data/Gound truth/GTruth_v3_manual/e_6626_AB-SK_714/e_6626_AB-SK_714_suspicious.csv (98 non-empty lines)
+  [997ca7c998ed] ./data/Gound truth/Labeled v5/e_6626_AB-SK_714/e_6626_AB-SK_714_suspicious.csv (binary/large file)
+
+=== e_6627_SK_1298_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [c0a4330abbe3] ./data/Gound truth/GTruth_v3_manual/e_6627_SK_1298/e_6627_SK_1298_suspicious.csv (76 non-empty lines)
+  [531a1ad86245] ./data/Gound truth/Labeled v5/e_6627_SK_1298/e_6627_SK_1298_suspicious.csv (binary/large file)
+
+=== e_6628_SK_2344_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [131647acfc99] ./data/Gound truth/GTruth_v3_manual/e_6628_SK_2344/e_6628_SK_2344_suspicious.csv (545 non-empty lines)
+  [867ebaefd9d2] ./data/Gound truth/Labeled v5/e_6628_SK_2344/e_6628_SK_2344_suspicious.csv (binary/large file)
+
+=== e_6638_ON-SC_3_413_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [8c57561e86be] ./data/Gound truth/GTruth_v3_manual/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_suspicious.csv (111 non-empty lines)
+  [b96c748a6da1] ./data/Gound truth/Labeled v5/e_6638_ON-SC_3_413/e_6638_ON-SC_3_413_suspicious.csv (binary/large file)
+
+=== e_6640_ON-SC_3_163_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [caab7c61cce2] ./data/Gound truth/GTruth_v3_manual/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_suspicious.csv (517 non-empty lines)
+  [ef9b9118edfb] ./data/Gound truth/Labeled v5/e_6640_ON-SC_3_163/e_6640_ON-SC_3_163_suspicious.csv (binary/large file)
+
+=== e_6645_AB_284_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [c7c9e2f1ca3d] ./data/Gound truth/GTruth_v3_manual/e_6645_AB_284/e_6645_AB_284_suspicious.csv (257 non-empty lines)
+  [9a11ceda268d] ./data/Gound truth/Labeled v5/e_6645_AB_284/e_6645_AB_284_suspicious.csv (binary/large file)
+
+=== e_6649_NS-NB_330_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [56faa28b3404] ./data/Gound truth/GTruth_v3_manual/e_6649_NS-NB_330/e_6649_NS-NB_330_suspicious.csv (3 non-empty lines)
+  [baec72aa7bac] ./data/Gound truth/Labeled v5/e_6649_NS-NB_330/e_6649_NS-NB_330_suspicious.csv (binary/large file)
+
+=== e_6652_QC-NB_801_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [fd9dc99b7d3d] ./data/Gound truth/GTruth_v3_manual/e_6652_QC-NB_801/e_6652_QC-NB_801_suspicious.csv (420 non-empty lines)
+  [ab293a038bee] ./data/Gound truth/Labeled v5/e_6652_QC-NB_801/e_6652_QC-NB_801_suspicious.csv (binary/large file)
+
+=== e_6675_SC_1-ON-SC_2_143_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [a55dc31950ca] ./data/Gound truth/GTruth_v3_manual/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_suspicious.csv (177 non-empty lines)
+  [84cf072ac4bc] ./data/Gound truth/Labeled v5/e_6675_SC_1-ON-SC_2_143/e_6675_SC_1-ON-SC_2_143_suspicious.csv (binary/large file)
+
+=== e_6678_SC_1-ON_524_suspicious.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [10c94878066d] ./data/Gound truth/GTruth_v3_manual/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_suspicious.csv (254 non-empty lines)
+  [d14382d8b69a] ./data/Gound truth/Labeled v5/e_6678_SC_1-ON_524/e_6678_SC_1-ON_524_suspicious.csv (binary/large file)
+
+=== fold_1.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [3316aa54edda] ./data/teammate_v4_unsupervised/model_run/fold_1.npz (binary/large file)
+  [5960a9a9e06c] ./data/truth_v5_model_comparison/ensemble_run/fold_1.npz (binary/large file)
+
+=== fold_1_checkpoint.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [8d3e4cca4ef3] ./data/truth_v2_model_comparison_v3_with_first/model_run/fold_1_checkpoint.npz (binary/large file)
+  [ab04fdc54dd1] ./data/truth_v3_model_comparison/model_run/fold_1_checkpoint.npz (binary/large file)
+
+=== fold_2.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [ce11a6a857ff] ./data/teammate_v4_unsupervised/model_run/fold_2.npz (binary/large file)
+  [414f70225de3] ./data/truth_v5_model_comparison/ensemble_run/fold_2.npz (binary/large file)
+
+=== fold_2_checkpoint.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [e3acc89c4844] ./data/truth_v2_model_comparison_v3_with_first/model_run/fold_2_checkpoint.npz (binary/large file)
+  [b2690fd7c2f6] ./data/truth_v3_model_comparison/model_run/fold_2_checkpoint.npz (binary/large file)
+
+=== fold_3.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [59dcabde5f40] ./data/teammate_v4_unsupervised/model_run/fold_3.npz (binary/large file)
+  [250ff7ba45f4] ./data/truth_v5_model_comparison/ensemble_run/fold_3.npz (binary/large file)
+
+=== fold_3_checkpoint.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [bf0ab85705bd] ./data/truth_v2_model_comparison_v3_with_first/model_run/fold_3_checkpoint.npz (binary/large file)
+  [a0dc9f569d06] ./data/truth_v3_model_comparison/model_run/fold_3_checkpoint.npz (binary/large file)
+
+=== fold_4.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [b60f1541303d] ./data/teammate_v4_unsupervised/model_run/fold_4.npz (binary/large file)
+  [3665e72f7075] ./data/truth_v5_model_comparison/ensemble_run/fold_4.npz (binary/large file)
+
+=== fold_4_checkpoint.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [400bd72859e8] ./data/truth_v2_model_comparison_v3_with_first/model_run/fold_4_checkpoint.npz (binary/large file)
+  [a33c22f2b059] ./data/truth_v3_model_comparison/model_run/fold_4_checkpoint.npz (binary/large file)
+
+=== fold_5.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [698c2045a50e] ./data/teammate_v4_unsupervised/model_run/fold_5.npz (binary/large file)
+  [7bc8dbbfadc1] ./data/truth_v5_model_comparison/ensemble_run/fold_5.npz (binary/large file)
+
+=== fold_5_checkpoint.npz | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [77fb21e9fe18] ./data/truth_v2_model_comparison_v3_with_first/model_run/fold_5_checkpoint.npz (binary/large file)
+  [5403c04cf007] ./data/truth_v3_model_comparison/model_run/fold_5_checkpoint.npz (binary/large file)
+
+=== metadata.json | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 33.0% ===
+  [0842779caf69] ./data/teammate_v4_unsupervised/model_run/metadata.json (264 non-empty lines)
+  [2eb20f4d9217] ./data/truth_v5_model_comparison/ensemble_run/metadata.json (182 non-empty lines)
+
+=== metrics_by_label_origin.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 7.4% ===
+  [39a4f9030a77] ./data/truth_v2_model_comparison_v3_with_first/results/metrics_by_label_origin.csv (41 non-empty lines)
+  [61576fca808e] ./data/truth_v3_model_comparison/results/metrics_by_label_origin.csv (61 non-empty lines)
+
+=== metrics_by_trajectory.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 6.1% ===
+  [6eac3b32699a] ./data/teammate_v4_unsupervised/results/metrics_by_trajectory.csv (369 non-empty lines)
+  [7f1db35f3184] ./data/truth_v5_model_comparison/results/metrics_by_trajectory.csv (1243 non-empty lines)
+
+=== metrics_by_trajectory_and_origin.csv | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 17.9% ===
+  [410c53048c5b] ./data/truth_v2_model_comparison_v3_with_first/results/metrics_by_trajectory_and_origin.csv (961 non-empty lines)
+  [c906ad3ef4c9] ./data/truth_v3_model_comparison/results/metrics_by_trajectory_and_origin.csv (1441 non-empty lines)
+
+=== model_metadata.json | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 44.1% ===
+  [2025bdd6b29a] ./data/truth_v2_model_comparison_v3_with_first/model_run/model_metadata.json (274 non-empty lines)
+  [017b3f73f88e] ./data/truth_v3_model_comparison/model_run/model_metadata.json (274 non-empty lines)
+
+=== predict_new.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 85.4% ===
+  [c16006ed2a1a] ./truth_v2_model_comparison_v3_with_first/predict_new.py (80 non-empty lines)
+  [a01af7cabf15] ./truth_v3_model_comparison/predict_new.py (91 non-empty lines)
+
+=== prepare_data.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 2.6% ===
+  [9db470140398] ./teammate_v4_unsupervised/prepare_data.py (70 non-empty lines)
+  [cc90ee6e1ba7] ./truth_v5_model_comparison/prepare_data.py (49 non-empty lines)
+
+=== provenance_metrics.py | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: 5.7% ===
+  [6a20f37b52fd] ./truth_v2_model_comparison_v3_with_first/provenance_metrics.py (76 non-empty lines)
+  [5cce30a4eb95] ./truth_v3_model_comparison/provenance_metrics.py (28 non-empty lines)
+
+=== random_forest.joblib | Occurrences: 2 | Status: DIFFERENT (2 variants) | Avg Overlap: N/A (binary/large) ===
+  [40ef29338d1c] ./data/Supervised models/supervised_episode_models_v2/models/random_forest.joblib (binary/large file)
+  [10ddf313ba25] ./data/truth_v5_model_comparison/ensemble_run/models/random_forest.joblib (binary/large file)

@@ -1,0 +1,592 @@
+./
+├── .github/
+│   └── copilot-instructions.md
+├── agents/
+│   ├── memory/
+│   │   ├── README.md
+│   │   ├── context.md
+│   │   ├── decisions.md
+│   │   ├── experiments.md
+│   │   ├── findings.md
+│   │   ├── open-questions.md
+│   │   └── progress.md
+│   ├── AGENTS.md
+│   ├── CLAUDE.md
+│   └── GEMINI.md
+├── artifacts/
+│   ├── Supervised models/
+│   │   ├── supervised_episode_models_v2/
+│   │   │   ├── models/
+│   │   │   │   ├── categorical_naive_bayes.joblib
+│   │   │   │   ├── episode_tree.joblib
+│   │   │   │   ├── knn.joblib
+│   │   │   │   └── random_forest.joblib
+│   │   │   ├── out_of_fold/
+│   │   │   │   ├── categorical_naive_bayes_cv_retained.csv
+│   │   │   │   ├── episode_tree_cv_retained.csv
+│   │   │   │   ├── knn_cv_retained.csv
+│   │   │   │   ├── random_forest_cv_retained.csv
+│   │   │   │   └── unscored_initial_records.csv
+│   │   │   ├── categorical_naive_bayes_labeled.csv
+│   │   │   ├── categorical_naive_bayes_retained.csv
+│   │   │   ├── episode_tree_labeled.csv
+│   │   │   ├── episode_tree_retained.csv
+│   │   │   ├── knn_labeled.csv
+│   │   │   ├── knn_retained.csv
+│   │   │   ├── random_forest_labeled.csv
+│   │   │   ├── random_forest_retained.csv
+│   │   │   └── summary.json
+│   │   ├── supervised_v2_episode_features_cv/
+│   │   │   ├── fold_metrics.csv
+│   │   │   ├── out_of_fold_predictions.csv
+│   │   │   ├── pooled_metrics.csv
+│   │   │   └── summary.json
+│   │   └── v2_model_robustness_tests/
+│   │       ├── bootstrap_metrics.csv
+│   │       ├── bootstrap_paired_differences.csv
+│   │       ├── event_detection.csv
+│   │       ├── leave_one_run_out.csv
+│   │       ├── nested_threshold_folds.csv
+│   │       ├── nested_threshold_predictions.csv
+│   │       └── summary.json
+│   ├── Unsupervised models/
+│   │   ├── isolation_forest/
+│   │   │   └── isolation_forest_retained.csv
+│   │   └── rare_cluster_results/
+│   │       ├── cluster_labeled.csv
+│   │       ├── cluster_retained.csv
+│   │       └── model_summary.json
+│   ├── teammate_v4_unsupervised/
+│   │   ├── model_run/
+│   │   │   ├── models/
+│   │   │   │   ├── isolation_forest.joblib
+│   │   │   │   └── rare_cluster.joblib
+│   │   │   ├── fold_1.npz
+│   │   │   ├── fold_2.npz
+│   │   │   ├── fold_3.npz
+│   │   │   ├── fold_4.npz
+│   │   │   ├── fold_5.npz
+│   │   │   ├── full_fit_predictions.npz
+│   │   │   ├── metadata.json
+│   │   │   └── oof_predictions.npz
+│   │   ├── prepared/
+│   │   │   ├── features.npz
+│   │   │   └── manifest.json
+│   │   ├── results/
+│   │   │   ├── agreement_metrics.csv
+│   │   │   ├── coverage_10_seconds.csv
+│   │   │   ├── full_fit.7z
+│   │   │   ├── metrics_by_trajectory.csv
+│   │   │   └── out_of_fold.7z
+│   │   └── dataset.7z
+│   ├── truth_v2_model_comparison_v3_with_first/
+│   │   ├── model_run/
+│   │   │   ├── models/
+│   │   │   │   ├── isolation_forest.joblib
+│   │   │   │   ├── knn.joblib
+│   │   │   │   └── rare_cluster.joblib
+│   │   │   ├── fold_1_checkpoint.npz
+│   │   │   ├── fold_2_checkpoint.npz
+│   │   │   ├── fold_3_checkpoint.npz
+│   │   │   ├── fold_4_checkpoint.npz
+│   │   │   ├── fold_5_checkpoint.npz
+│   │   │   ├── full_fit_predictions.npz
+│   │   │   ├── model_metadata.json
+│   │   │   └── oof_predictions.npz
+│   │   ├── prepared/
+│   │   │   ├── features.npz
+│   │   │   └── manifest.json
+│   │   ├── results/
+│   │   │   ├── agreement_metrics.csv
+│   │   │   ├── comparison.7z
+│   │   │   ├── coverage_10_seconds.csv
+│   │   │   ├── first_dataset_metrics.csv
+│   │   │   ├── full_fit.7z
+│   │   │   ├── metrics_by_label_origin.csv
+│   │   │   ├── metrics_by_trajectory_and_origin.csv
+│   │   │   ├── out_of_fold.7z
+│   │   │   ├── runtime_by_trajectory.csv
+│   │   │   └── runtime_environment.json
+│   │   └── dataset.7z
+│   ├── truth_v3_model_comparison/
+│   │   ├── model_run/
+│   │   │   ├── models/
+│   │   │   │   ├── isolation_forest.joblib
+│   │   │   │   ├── knn.joblib
+│   │   │   │   └── rare_cluster.joblib
+│   │   │   ├── fold_1_checkpoint.npz
+│   │   │   ├── fold_2_checkpoint.npz
+│   │   │   ├── fold_3_checkpoint.npz
+│   │   │   ├── fold_4_checkpoint.npz
+│   │   │   ├── fold_5_checkpoint.npz
+│   │   │   ├── full_fit_predictions.npz
+│   │   │   ├── model_metadata.json
+│   │   │   └── oof_predictions.npz
+│   │   ├── prepared/
+│   │   │   ├── features.npz
+│   │   │   └── manifest.json
+│   │   ├── results/
+│   │   │   ├── agreement_metrics.csv
+│   │   │   ├── comparison.7z
+│   │   │   ├── coverage_10_seconds.csv
+│   │   │   ├── full_fit.7z
+│   │   │   ├── metrics_by_label_origin.csv
+│   │   │   ├── metrics_by_trajectory_and_origin.csv
+│   │   │   ├── out_of_fold.7z
+│   │   │   └── previous_vs_v3_labels.csv
+│   │   └── dataset.7z
+│   └── truth_v5_model_comparison/
+│       ├── ensemble_run/
+│       │   ├── models/
+│       │   │   ├── hist_gradient_boosting.joblib
+│       │   │   └── random_forest.joblib
+│       │   ├── fold_1.npz
+│       │   ├── fold_2.npz
+│       │   ├── fold_3.npz
+│       │   ├── fold_4.npz
+│       │   ├── fold_5.npz
+│       │   ├── full_fit_predictions.npz
+│       │   ├── metadata.json
+│       │   └── oof_predictions.npz
+│       ├── prepared/
+│       │   ├── features.npz
+│       │   └── manifest.json
+│       ├── results/
+│       │   ├── agreement_metrics.csv
+│       │   ├── comparison.7z
+│       │   ├── coverage_10_seconds.csv
+│       │   ├── full_fit.7z
+│       │   ├── metrics_by_trajectory.csv
+│       │   ├── out_of_fold.7z
+│       │   └── recall_by_label_source.csv
+│       ├── dataset.7z
+│       └── model_run.7z
+├── configs/
+│   ├── truth_v3.json
+│   ├── truth_v4_knn.json
+│   ├── truth_v5.json
+│   └── truth_v5_hmm.json
+├── data/
+│   ├── labels/
+│   │   ├── GTruth_v2_manual/
+│   │   │   └── Labeled/
+│   │   │       ├── e_6601_QC_752/
+│   │   │       │   ├── e_6601_QC_752_labeled.csv
+│   │   │       │   └── e_6601_QC_752_retained.csv
+│   │   │       ├── e_6602_QC_208/
+│   │   │       │   ├── e_6602_QC_208_labeled.csv
+│   │   │       │   └── e_6602_QC_208_retained.csv
+│   │   │       ├── e_6603_QC_198/
+│   │   │       │   ├── e_6603_QC_198_labeled.csv
+│   │   │       │   └── e_6603_QC_198_retained.csv
+│   │   │       ├── e_6604_QC_329/
+│   │   │       │   ├── e_6604_QC_329_labeled.csv
+│   │   │       │   └── e_6604_QC_329_retained.csv
+│   │   │       ├── e_6606_PE-NS_260/
+│   │   │       │   ├── e_6606_PE-NS_260_labeled.csv
+│   │   │       │   └── e_6606_PE-NS_260_retained.csv
+│   │   │       ├── e_6611_MB_1259/
+│   │   │       │   ├── e_6611_MB_1259_labeled.csv
+│   │   │       │   └── e_6611_MB_1259_retained.csv
+│   │   │       ├── e_6612_MB-SC_1-ON_1563/
+│   │   │       │   ├── e_6612_MB-SC_1-ON_1563_labeled.csv
+│   │   │       │   └── e_6612_MB-SC_1-ON_1563_retained.csv
+│   │   │       ├── e_6615_NS_192/
+│   │   │       │   ├── e_6615_NS_192_labeled.csv
+│   │   │       │   └── e_6615_NS_192_retained.csv
+│   │   │       ├── e_6620_BC_825/
+│   │   │       │   ├── e_6620_BC_825_labeled.csv
+│   │   │       │   └── e_6620_BC_825_retained.csv
+│   │   │       ├── e_6621_SC_1_128/
+│   │   │       │   ├── e_6621_SC_1_128_labeled.csv
+│   │   │       │   └── e_6621_SC_1_128_retained.csv
+│   │   │       ├── e_6622_SC_1-ON_53/
+│   │   │       │   ├── e_6622_SC_1-ON_53_labeled.csv
+│   │   │       │   └── e_6622_SC_1-ON_53_retained.csv
+│   │   │       ├── e_6623_SC_1_197/
+│   │   │       │   ├── e_6623_SC_1_197_labeled.csv
+│   │   │       │   └── e_6623_SC_1_197_retained.csv
+│   │   │       ├── e_6624_SC_1-ON-SC_2_99/
+│   │   │       │   ├── e_6624_SC_1-ON-SC_2_99_labeled.csv
+│   │   │       │   └── e_6624_SC_1-ON-SC_2_99_retained.csv
+│   │   │       ├── e_6626_AB-SK_714/
+│   │   │       │   ├── e_6626_AB-SK_714_labeled.csv
+│   │   │       │   └── e_6626_AB-SK_714_retained.csv
+│   │   │       ├── e_6627_SK_1298/
+│   │   │       │   ├── e_6627_SK_1298_labeled.csv
+│   │   │       │   └── e_6627_SK_1298_retained.csv
+│   │   │       ├── e_6628_SK_2344/
+│   │   │       │   ├── e_6628_SK_2344_labeled.csv
+│   │   │       │   └── e_6628_SK_2344_retained.csv
+│   │   │       ├── e_6638_ON-SC_3_413/
+│   │   │       │   ├── e_6638_ON-SC_3_413_labeled.csv
+│   │   │       │   └── e_6638_ON-SC_3_413_retained.csv
+│   │   │       ├── e_6640_ON-SC_3_163/
+│   │   │       │   ├── e_6640_ON-SC_3_163_labeled.csv
+│   │   │       │   └── e_6640_ON-SC_3_163_retained.csv
+│   │   │       ├── e_6645_AB_284/
+│   │   │       │   ├── e_6645_AB_284_labeled.csv
+│   │   │       │   └── e_6645_AB_284_retained.csv
+│   │   │       ├── e_6649_NS-NB_330/
+│   │   │       │   ├── e_6649_NS-NB_330_labeled.csv
+│   │   │       │   └── e_6649_NS-NB_330_retained.csv
+│   │   │       ├── e_6652_QC-NB_801/
+│   │   │       │   ├── e_6652_QC-NB_801_labeled.csv
+│   │   │       │   └── e_6652_QC-NB_801_retained.csv
+│   │   │       ├── e_6675_SC_1-ON-SC_2_143/
+│   │   │       │   ├── e_6675_SC_1-ON-SC_2_143_labeled.csv
+│   │   │       │   └── e_6675_SC_1-ON-SC_2_143_retained.csv
+│   │   │       ├── e_6678_SC_1-ON_524/
+│   │   │       │   ├── e_6678_SC_1-ON_524_labeled.csv
+│   │   │       │   └── e_6678_SC_1-ON_524_retained.csv
+│   │   │       ├── ground_truth_v2_labeled.csv
+│   │   │       ├── manual_jump_retained.csv
+│   │   │       └── manual_suspicious_jumps.csv
+│   │   ├── GTruth_v3_manual/
+│   │   │   ├── First dataset/
+│   │   │   │   ├── ground_truth_v3_labeled.csv
+│   │   │   │   ├── ground_truth_v3_retained.csv
+│   │   │   │   └── ground_truth_v3_suspicious.csv
+│   │   │   ├── e_6601_QC_752/
+│   │   │   │   ├── e_6601_QC_752_labeled.csv
+│   │   │   │   ├── e_6601_QC_752_retained.csv
+│   │   │   │   └── e_6601_QC_752_suspicious.csv
+│   │   │   ├── e_6602_QC_208/
+│   │   │   │   ├── e_6602_QC_208_labeled.csv
+│   │   │   │   ├── e_6602_QC_208_retained.csv
+│   │   │   │   └── e_6602_QC_208_suspicious.csv
+│   │   │   ├── e_6603_QC_198/
+│   │   │   │   ├── e_6603_QC_198_labeled.csv
+│   │   │   │   ├── e_6603_QC_198_retained.csv
+│   │   │   │   └── e_6603_QC_198_suspicious.csv
+│   │   │   ├── e_6604_QC_329/
+│   │   │   │   ├── e_6604_QC_329_labeled.csv
+│   │   │   │   ├── e_6604_QC_329_retained.csv
+│   │   │   │   └── e_6604_QC_329_suspicious.csv
+│   │   │   ├── e_6606_PE-NS_260/
+│   │   │   │   ├── e_6606_PE-NS_260_labeled.csv
+│   │   │   │   ├── e_6606_PE-NS_260_retained.csv
+│   │   │   │   └── e_6606_PE-NS_260_suspicious.csv
+│   │   │   ├── e_6611_MB_1259/
+│   │   │   │   ├── e_6611_MB_1259_labeled.csv
+│   │   │   │   ├── e_6611_MB_1259_retained.csv
+│   │   │   │   └── e_6611_MB_1259_suspicious.csv
+│   │   │   ├── e_6612_MB-SC_1-ON_1563/
+│   │   │   │   ├── e_6612_MB-SC_1-ON_1563_labeled.csv
+│   │   │   │   ├── e_6612_MB-SC_1-ON_1563_retained.csv
+│   │   │   │   └── e_6612_MB-SC_1-ON_1563_suspicious.csv
+│   │   │   ├── e_6615_NS_192/
+│   │   │   │   ├── e_6615_NS_192_labeled.csv
+│   │   │   │   ├── e_6615_NS_192_retained.csv
+│   │   │   │   └── e_6615_NS_192_suspicious.csv
+│   │   │   ├── e_6620_BC_825/
+│   │   │   │   ├── e_6620_BC_825_labeled.csv
+│   │   │   │   ├── e_6620_BC_825_retained.csv
+│   │   │   │   └── e_6620_BC_825_suspicious.csv
+│   │   │   ├── e_6621_SC_1_128/
+│   │   │   │   ├── e_6621_SC_1_128_labeled.csv
+│   │   │   │   ├── e_6621_SC_1_128_retained.csv
+│   │   │   │   └── e_6621_SC_1_128_suspicious.csv
+│   │   │   ├── e_6622_SC_1-ON_53/
+│   │   │   │   ├── e_6622_SC_1-ON_53_labeled.csv
+│   │   │   │   ├── e_6622_SC_1-ON_53_retained.csv
+│   │   │   │   └── e_6622_SC_1-ON_53_suspicious.csv
+│   │   │   ├── e_6623_SC_1_197/
+│   │   │   │   ├── e_6623_SC_1_197_labeled.csv
+│   │   │   │   ├── e_6623_SC_1_197_retained.csv
+│   │   │   │   └── e_6623_SC_1_197_suspicious.csv
+│   │   │   ├── e_6624_SC_1-ON-SC_2_99/
+│   │   │   │   ├── e_6624_SC_1-ON-SC_2_99_labeled.csv
+│   │   │   │   ├── e_6624_SC_1-ON-SC_2_99_retained.csv
+│   │   │   │   └── e_6624_SC_1-ON-SC_2_99_suspicious.csv
+│   │   │   ├── e_6626_AB-SK_714/
+│   │   │   │   ├── e_6626_AB-SK_714_labeled.csv
+│   │   │   │   ├── e_6626_AB-SK_714_retained.csv
+│   │   │   │   └── e_6626_AB-SK_714_suspicious.csv
+│   │   │   ├── e_6627_SK_1298/
+│   │   │   │   ├── e_6627_SK_1298_labeled.csv
+│   │   │   │   ├── e_6627_SK_1298_retained.csv
+│   │   │   │   └── e_6627_SK_1298_suspicious.csv
+│   │   │   ├── e_6628_SK_2344/
+│   │   │   │   ├── e_6628_SK_2344_labeled.csv
+│   │   │   │   ├── e_6628_SK_2344_retained.csv
+│   │   │   │   └── e_6628_SK_2344_suspicious.csv
+│   │   │   ├── e_6638_ON-SC_3_413/
+│   │   │   │   ├── e_6638_ON-SC_3_413_labeled.csv
+│   │   │   │   ├── e_6638_ON-SC_3_413_retained.csv
+│   │   │   │   └── e_6638_ON-SC_3_413_suspicious.csv
+│   │   │   ├── e_6640_ON-SC_3_163/
+│   │   │   │   ├── e_6640_ON-SC_3_163_labeled.csv
+│   │   │   │   ├── e_6640_ON-SC_3_163_retained.csv
+│   │   │   │   └── e_6640_ON-SC_3_163_suspicious.csv
+│   │   │   ├── e_6645_AB_284/
+│   │   │   │   ├── e_6645_AB_284_labeled.csv
+│   │   │   │   ├── e_6645_AB_284_retained.csv
+│   │   │   │   └── e_6645_AB_284_suspicious.csv
+│   │   │   ├── e_6649_NS-NB_330/
+│   │   │   │   ├── e_6649_NS-NB_330_labeled.csv
+│   │   │   │   ├── e_6649_NS-NB_330_retained.csv
+│   │   │   │   └── e_6649_NS-NB_330_suspicious.csv
+│   │   │   ├── e_6652_QC-NB_801/
+│   │   │   │   ├── e_6652_QC-NB_801_labeled.csv
+│   │   │   │   ├── e_6652_QC-NB_801_retained.csv
+│   │   │   │   └── e_6652_QC-NB_801_suspicious.csv
+│   │   │   ├── e_6675_SC_1-ON-SC_2_143/
+│   │   │   │   ├── e_6675_SC_1-ON-SC_2_143_labeled.csv
+│   │   │   │   ├── e_6675_SC_1-ON-SC_2_143_retained.csv
+│   │   │   │   └── e_6675_SC_1-ON-SC_2_143_suspicious.csv
+│   │   │   └── e_6678_SC_1-ON_524/
+│   │   │       ├── e_6678_SC_1-ON_524_labeled.csv
+│   │   │       ├── e_6678_SC_1-ON_524_retained.csv
+│   │   │       └── e_6678_SC_1-ON_524_suspicious.csv
+│   │   ├── Labeled v5/
+│   │   │   ├── First dataset/
+│   │   │   │   ├── ground_truth_v5_labeled.csv
+│   │   │   │   ├── ground_truth_v5_retained.csv
+│   │   │   │   └── ground_truth_v5_suspicious.csv
+│   │   │   ├── e_6601_QC_752/
+│   │   │   │   ├── e_6601_QC_752_labeled.csv
+│   │   │   │   ├── e_6601_QC_752_retained.csv
+│   │   │   │   └── e_6601_QC_752_suspicious.csv
+│   │   │   ├── e_6602_QC_208/
+│   │   │   │   ├── e_6602_QC_208_labeled.csv
+│   │   │   │   ├── e_6602_QC_208_retained.csv
+│   │   │   │   └── e_6602_QC_208_suspicious.csv
+│   │   │   ├── e_6603_QC_198/
+│   │   │   │   ├── e_6603_QC_198_labeled.csv
+│   │   │   │   ├── e_6603_QC_198_retained.csv
+│   │   │   │   └── e_6603_QC_198_suspicious.csv
+│   │   │   ├── e_6604_QC_329/
+│   │   │   │   ├── e_6604_QC_329_labeled.csv
+│   │   │   │   ├── e_6604_QC_329_retained.csv
+│   │   │   │   └── e_6604_QC_329_suspicious.csv
+│   │   │   ├── e_6606_PE-NS_260/
+│   │   │   │   ├── e_6606_PE-NS_260_labeled.csv
+│   │   │   │   ├── e_6606_PE-NS_260_retained.csv
+│   │   │   │   └── e_6606_PE-NS_260_suspicious.csv
+│   │   │   ├── e_6611_MB_1259/
+│   │   │   │   ├── e_6611_MB_1259_labeled.csv
+│   │   │   │   ├── e_6611_MB_1259_retained.csv
+│   │   │   │   └── e_6611_MB_1259_suspicious.csv
+│   │   │   ├── e_6612_MB-SC_1-ON_1563/
+│   │   │   │   ├── e_6612_MB-SC_1-ON_1563_labeled.csv
+│   │   │   │   ├── e_6612_MB-SC_1-ON_1563_retained.csv
+│   │   │   │   └── e_6612_MB-SC_1-ON_1563_suspicious.csv
+│   │   │   ├── e_6615_NS_192/
+│   │   │   │   ├── e_6615_NS_192_labeled.csv
+│   │   │   │   ├── e_6615_NS_192_retained.csv
+│   │   │   │   └── e_6615_NS_192_suspicious.csv
+│   │   │   ├── e_6620_BC_825/
+│   │   │   │   ├── e_6620_BC_825_labeled.csv
+│   │   │   │   ├── e_6620_BC_825_retained.csv
+│   │   │   │   └── e_6620_BC_825_suspicious.csv
+│   │   │   ├── e_6621_SC_1_128/
+│   │   │   │   ├── e_6621_SC_1_128_labeled.csv
+│   │   │   │   ├── e_6621_SC_1_128_retained.csv
+│   │   │   │   └── e_6621_SC_1_128_suspicious.csv
+│   │   │   ├── e_6622_SC_1-ON_53/
+│   │   │   │   ├── e_6622_SC_1-ON_53_labeled.csv
+│   │   │   │   ├── e_6622_SC_1-ON_53_retained.csv
+│   │   │   │   └── e_6622_SC_1-ON_53_suspicious.csv
+│   │   │   ├── e_6623_SC_1_197/
+│   │   │   │   ├── e_6623_SC_1_197_labeled.csv
+│   │   │   │   ├── e_6623_SC_1_197_retained.csv
+│   │   │   │   └── e_6623_SC_1_197_suspicious.csv
+│   │   │   ├── e_6624_SC_1-ON-SC_2_99/
+│   │   │   │   ├── e_6624_SC_1-ON-SC_2_99_labeled.csv
+│   │   │   │   ├── e_6624_SC_1-ON-SC_2_99_retained.csv
+│   │   │   │   └── e_6624_SC_1-ON-SC_2_99_suspicious.csv
+│   │   │   ├── e_6626_AB-SK_714/
+│   │   │   │   ├── e_6626_AB-SK_714_labeled.csv
+│   │   │   │   ├── e_6626_AB-SK_714_retained.csv
+│   │   │   │   └── e_6626_AB-SK_714_suspicious.csv
+│   │   │   ├── e_6627_SK_1298/
+│   │   │   │   ├── e_6627_SK_1298_labeled.csv
+│   │   │   │   ├── e_6627_SK_1298_retained.csv
+│   │   │   │   └── e_6627_SK_1298_suspicious.csv
+│   │   │   ├── e_6628_SK_2344/
+│   │   │   │   ├── e_6628_SK_2344_labeled.csv
+│   │   │   │   ├── e_6628_SK_2344_retained.csv
+│   │   │   │   └── e_6628_SK_2344_suspicious.csv
+│   │   │   ├── e_6638_ON-SC_3_413/
+│   │   │   │   ├── e_6638_ON-SC_3_413_labeled.csv
+│   │   │   │   ├── e_6638_ON-SC_3_413_retained.csv
+│   │   │   │   └── e_6638_ON-SC_3_413_suspicious.csv
+│   │   │   ├── e_6640_ON-SC_3_163/
+│   │   │   │   ├── e_6640_ON-SC_3_163_labeled.csv
+│   │   │   │   ├── e_6640_ON-SC_3_163_retained.csv
+│   │   │   │   └── e_6640_ON-SC_3_163_suspicious.csv
+│   │   │   ├── e_6645_AB_284/
+│   │   │   │   ├── e_6645_AB_284_labeled.csv
+│   │   │   │   ├── e_6645_AB_284_retained.csv
+│   │   │   │   └── e_6645_AB_284_suspicious.csv
+│   │   │   ├── e_6649_NS-NB_330/
+│   │   │   │   ├── e_6649_NS-NB_330_labeled.csv
+│   │   │   │   ├── e_6649_NS-NB_330_retained.csv
+│   │   │   │   └── e_6649_NS-NB_330_suspicious.csv
+│   │   │   ├── e_6652_QC-NB_801/
+│   │   │   │   ├── e_6652_QC-NB_801_labeled.csv
+│   │   │   │   ├── e_6652_QC-NB_801_retained.csv
+│   │   │   │   └── e_6652_QC-NB_801_suspicious.csv
+│   │   │   ├── e_6675_SC_1-ON-SC_2_143/
+│   │   │   │   ├── e_6675_SC_1-ON-SC_2_143_labeled.csv
+│   │   │   │   ├── e_6675_SC_1-ON-SC_2_143_retained.csv
+│   │   │   │   └── e_6675_SC_1-ON-SC_2_143_suspicious.csv
+│   │   │   ├── e_6678_SC_1-ON_524/
+│   │   │   │   ├── e_6678_SC_1-ON_524_labeled.csv
+│   │   │   │   ├── e_6678_SC_1-ON_524_retained.csv
+│   │   │   │   └── e_6678_SC_1-ON_524_suspicious.csv
+│   │   │   ├── input_manifest.json
+│   │   │   ├── summary.csv
+│   │   │   └── totals.json
+│   │   ├── Labels/
+│   │   │   ├── labels_pattern.zip
+│   │   │   └── labels_transitions.zip
+│   │   ├── trajectory_results_network_accuracy/
+│   │   │   ├── candidate_filters.csv
+│   │   │   ├── coverage_10_seconds.csv
+│   │   │   ├── labeled_trajectory.csv
+│   │   │   ├── retained_trajectory.csv
+│   │   │   ├── review_sample.csv
+│   │   │   └── summary.json
+│   │   └── data_mod.csv
+│   └── Reach-U DS Test work - trajectory anomalies_corrected.xlsx
+├── docs/
+│   ├── Supervised models/
+│   │   ├── supervised_episode_models_v2.md
+│   │   ├── supervised_v2_episode_features_cv.md
+│   │   └── v2_model_robustness_tests.md
+│   ├── features/
+│   │   └── FEATURES_commonfile.md
+│   ├── labels/
+│   │   ├── GROUND_TRUTH_v1.md
+│   │   └── labeling_logic.md
+│   ├── model_comparisons/
+│   │   ├── reproduce.md
+│   │   ├── teammate_v4_unsupervised.md
+│   │   ├── truth_v2_model_comparison_v3_with_first.md
+│   │   ├── truth_v3_model_comparison.md
+│   │   └── truth_v5_model_comparison.md
+│   ├── models/
+│   │   └── unsupervised/
+│   │       ├── isolation_forest/
+│   │       │   ├── ISOLATION_FOREST_EXPLAINED.md
+│   │       │   └── ISOLATION_FOREST_FEATURES.md
+│   │       └── RARE_CLUSTER_FEATURE_DICTIONARY.md
+│   ├── reports/
+│   │   └── RARE_CLUSTER_RESULTS_REPORT.md
+│   ├── summaries/
+│   │   ├── truth_v3_COMAPRISON_SUMMARY.md
+│   │   ├── truth_v5_COMPARISON_SUMMARY.md
+│   │   ├── v1_v3_COMPARISON_SUMMARY.md
+│   │   └── v4_SUMMARY.md
+│   ├── FEATURES.md
+│   ├── HMM_EXPERIMENT.md
+│   ├── HMM_RESULTS.md
+│   ├── README.md
+│   └── README_REFACTOR.md
+├── notebooks/
+│   ├── Data_track1_rare_cluster.ipynb
+│   └── eda.ipynb
+├── profiling/
+│   ├── jscpd_report/
+│   │   ├── jscpd-report.csv
+│   │   ├── jscpd-report.html
+│   │   └── jscpd-report.md
+│   ├── .DS_Store
+│   ├── duplicate_overlap_details.txt
+│   ├── duplicate_summary.txt
+│   ├── initial_audit.txt
+│   ├── repo_full_structure.txt
+│   ├── repo_full_structure_change1.txt
+│   ├── ruff_audit_stats.txt
+│   └── ruff_errors.txt
+├── src/
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── paths.py
+│   ├── create_datasets/
+│   │   ├── __init__.py
+│   │   ├── add_first_dataset.py
+│   │   ├── build_dataset_v3.py
+│   │   ├── build_v3_dataset_v2version.py
+│   │   ├── prepare_data_v4.py
+│   │   └── prepare_data_v5.py
+│   ├── labeling/
+│   │   ├── __init__.py
+│   │   ├── trajectory_results_network_accuracy_build.py
+│   │   └── trajectory_results_network_accuracy_build_modified.py
+│   ├── model_comparisons/
+│   │   ├── metrics/
+│   │   │   ├── __init__.py
+│   │   │   ├── label_origin_metrics_v5.py
+│   │   │   └── provenance_metrics_v2_v3.py
+│   │   ├── .DS_Store
+│   │   ├── __init__.py
+│   │   ├── benchmark_methods.py
+│   │   ├── export_results.py
+│   │   ├── make_summary.py
+│   │   └── verify_results.py
+│   ├── models/
+│   │   ├── ensembles/
+│   │   │   ├── __init__.py
+│   │   │   └── train_ensembles.py
+│   │   ├── supervised/
+│   │   │   ├── __init__.py
+│   │   │   ├── v2_robustness_tests.py
+│   │   │   └── v2_supervised_episode_models.py
+│   │   ├── unsupervised/
+│   │   │   ├── __init__.py
+│   │   │   ├── clean_isolation_forest.py
+│   │   │   ├── cluster_rare_trajectory.py
+│   │   │   ├── create_isolation_forest_retained.py
+│   │   │   └── train_unsupervised.py
+│   │   ├── __init__.py
+│   │   ├── predict_new.py
+│   │   └── train_models.py
+│   ├── preprocessing/
+│   │   ├── __init__.py
+│   │   ├── filter_v3.py
+│   │   └── prepare_features.py
+│   ├── trajectory_cleanup/
+│   │   ├── __init__.py
+│   │   ├── cell_features.py
+│   │   ├── config.py
+│   │   ├── coverage.py
+│   │   ├── cross_validation.py
+│   │   ├── episode_features.py
+│   │   ├── feature_builder.py
+│   │   ├── features.py
+│   │   ├── hmm.py
+│   │   ├── hmm_pipeline.py
+│   │   ├── io.py
+│   │   ├── knn_pipeline.py
+│   │   ├── legacy_dataset.py
+│   │   ├── models.py
+│   │   ├── output_paths.py
+│   │   ├── pipelines.py
+│   │   └── v1_original_rules.txt
+│   └── .DS_Store
+├── templates/
+│   └── model_comparison/
+│       ├── v2.md
+│       ├── v2_runtime.md
+│       ├── v3.md
+│       ├── v4.md
+│       └── v5.md
+├── tests/
+│   ├── test_auc_metrics.py
+│   ├── test_hmm.py
+│   ├── test_knn_pipeline.py
+│   ├── test_output_paths.py
+│   └── test_pipeline.py
+├── .DS_Store
+├── .gitignore
+├── README_new.md
+├── changelog_notes.md
+├── environment.txt
+├── pyproject.toml
+├── run.py
+└── tempdc.py
+
+142 directories, 448 files
