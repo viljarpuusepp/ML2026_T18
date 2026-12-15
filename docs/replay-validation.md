@@ -85,7 +85,7 @@ PYTHONPATH="$PYTHON_SRC" python3 -m labeling.trajectory_results_network_accuracy
   --output "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy"
 
 python -c 'import pandas as pd, sys; a,b=map(pd.read_csv,sys.argv[1:]); assert a.step.equals(b.step) and a.suspicious.equals(b.suspicious)' \
-  "$REPO_ROOT/data/labels/Labels v1 - trajectory_results_network_accuracy/Truth_v1_labeled_trajectory.csv" \
+  "$REPO_ROOT/outputs/v1_original/trajectory_results_network_accuracy/labeled_trajectory.csv" \
   "$RERUNS_DIR/v1_replay/trajectory_results_network_accuracy/labeled_trajectory.csv"
 ```
 
