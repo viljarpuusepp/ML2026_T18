@@ -8,6 +8,7 @@ Start with the [repository README](../README.md) for setup and the [reproduction
 - [Replay validation and comparison outcomes](replay-validation.md)
 - [Labeling logic](labels/labeling_logic.md) and [Truth V1 reference](labels/GROUND_TRUTH_v1.md)
 - [Model guide: HGB, KNN, Random Forest, clustering, Isolation Forest and rule baselines](models/MODEL_GUIDE.md)
+- [Histogram Gradient Boosting explained](models/HISTOGRAM_GRADIENT_BOOSTING_EXPLAINED.md): features, training, cutoffs and final Truth v3 fold results.
 - [Fitted model features](FEATURES.md) and [rare-cluster feature dictionary](models/RARE_CLUSTER_FEATURE_DICTIONARY.md)
 - [Feature experiments and simple filters](../models/feature_engineering_v3/README.md): which features matter, and two filters that keep every 15-minute window
 - [Configurable training and prediction](README_REFACTOR.md)
@@ -16,7 +17,7 @@ Start with the [repository README](../README.md) for setup and the [reproduction
 ## Project completion assessments
 
 - [Overall project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md) - results against Truth v5 and the original objectives.
-- [Truth v3 manual-label assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md) - direct manual-label results, coverage and trade-offs.
+- [Final Truth v3 assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md) - full-population agreement, coverage and trade-offs.
 
 - [Team contributions](../contributions/CONTRIBUTIONS.md) and [AI use disclosure](../contributions/AI_DISCLOSURE.md)
 

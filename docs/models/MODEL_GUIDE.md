@@ -10,6 +10,8 @@ The selected Truth v3 feature experiment adds **is_first_record_of_episode** (1 
 
 ## Histogram Gradient Boosting (HGB) — supervised
 
+See the [detailed HGB explanation](HISTOGRAM_GRADIENT_BOOSTING_EXPLAINED.md) for histogram binning, feature design, fold-specific thresholds and results against final Truth v3.
+
 HGB is an ensemble of decision trees trained **sequentially**. It starts with a baseline prediction, then adds small trees that reduce the current classification loss. It is not the same as Random Forest, whose individual trees are trained independently. For binary classification, the model combines tree contributions on a log-odds score; a logistic transformation gives a value in [0, 1].
 
 The **histogram** part bins continuous feature values into a finite number of intervals before evaluating tree splits. This reduces the number of candidate split points and allows fast training on many records. Trees can combine spatial, timing and cell-context features nonlinearly: e.g., a large separation with short time gap and weak neighborhood support may be stronger evidence than any one measurement. In our data a first-record indicator lets the model focus on a transition endpoint. The learned rule depends on the training labels; it is not a hard physical velocity rule.
