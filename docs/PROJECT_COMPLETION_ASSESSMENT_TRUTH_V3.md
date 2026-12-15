@@ -49,6 +49,22 @@ KNN, Random Forest and HGB use 36 record features. Rare clustering uses 35 episo
 
 The chart uses the same final Truth v3 labels as the table. Curves sweep pooled held-out scores; markers show the actual fold-specific decisions or binary rules. KNN has the highest ROC AUC, while HGB has the highest F1 at the tested thresholds. The OR and AND ensembles combine only RF and HGB flags; Isolation Forest is standalone. Methods without continuous scores have operating points, not ROC AUCs. A [transparent PNG](figures/truth_v3_optimal_features_roc_transparent.png) is available for presentations.
 
+## Retained trajectories in Trace
+
+These screenshots show records retained for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The ReachU view is the same baseline screenshot used in the [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#retained-trajectories-in-trace). The arcs connect retained observations in file order; they are not verified travel paths. Trace’s point jitter is visual only, and the screenshots illustrate one day rather than the full held-out evaluation.
+
+**ReachU baseline**
+
+![Trace view of the records retained by the ReachU baseline](figures/e_6621_SC_1_128_reachu_labeled_reachu_retained_2026-10-20_retained.png)
+
+**Histogram Gradient Boosting (HGB), v3**
+
+![Trace view of the records retained by the Truth v3 HGB model](figures/e_6621_SC_1_128_hist_gradient_boosting_labeled_hist_gradient_boosting_retained_2026-10-20_retained_v3.png)
+
+**K-nearest neighbors (KNN), v3**
+
+![Trace view of the records retained by the Truth v3 KNN model](figures/e_6621_SC_1_128_knn_labeled_knn_retained_2026-10-20_retained%20v3.png)
+
 ## Simple-filter experiments
 
 On the same 449,045 inputs, the away-and-back rule removed 1.54% of records and left 102 extreme transitions (>1,000 km/h using minimum circle separation), versus 808 for ReachU. The order-free majority-overlap SQL filter removed 0.66% and left 1,106 extreme transitions. Both preserved every occupied 15-minute window. These are geometry and coverage results, not estimates of agreement with final v3. The rules were chosen on these trajectories; independent partner testing remains necessary. See [Ibrahim’s experiment](../models/feature_engineering_v3/README.md).

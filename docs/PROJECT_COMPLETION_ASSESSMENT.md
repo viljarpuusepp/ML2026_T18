@@ -46,6 +46,18 @@ KNN reached 87.00% recall and 82.80% F1 against v5, above the ReachU baseline's 
 
 This chart evaluates held-out results against the combined Truth v5 labels. Curves show methods with continuous scores. Points show the original decisions for all nine methods. The OR and AND ensembles combine only the Random Forest (RF) and Histogram Gradient Boosting (HGB) flags; Isolation Forest is a standalone baseline. A [transparent PNG](figures/truth_v5_all_models_roc_transparent.png) is available for presentations.
 
+## Retained trajectories in Trace
+
+These screenshots show records retained by ReachU and Truth v5 HGB for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The ReachU screenshot is also used in the [Truth v3 assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md#retained-trajectories-in-trace); this does not imply identical evaluation populations. The arcs connect retained observations in file order, not verified travel paths. Trace’s point jitter is visual only, and these examples do not replace the held-out metrics.
+
+### ReachU baseline — shared by v3 and v5
+
+![Trace view of the records retained by the ReachU baseline](figures/e_6621_SC_1_128_reachu_labeled_reachu_retained_2026-10-20_retained.png)
+
+### Truth v5 — HGB
+
+![Trace view of the records retained by the Truth v5 HGB model](figures/e_6621_SC_1_128_hist_gradient_boosting_labeled_hist_gradient_boosting_retained_2026-10-20_retained_v5.png)
+
 ## Coverage and filtering trade-off
 
 The team discussed later partner feedback favouring the removal of clearly implausible jumps while preserving at least one observation per 15-minute window where possible. The table uses fixed UTC windows per trajectory and counts windows containing at least one input record. A retained observation does not establish that its location or timestamp is correct.
