@@ -44,7 +44,7 @@ KNN reached 87.00% recall and 82.80% F1 against v5, above the ReachU baseline's 
 
 ![Truth v5 ROC comparison across nine trajectory filters](figures/truth_v5_all_models_roc.png)
 
-This chart evaluates held-out results against the combined Truth v5 labels. Curves show methods with continuous scores. Points show the original decisions for all nine methods. A [transparent PNG](figures/truth_v5_all_models_roc_transparent.png) is available for presentations.
+This chart evaluates held-out results against the combined Truth v5 labels. Curves show methods with continuous scores. Points show the original decisions for all nine methods. The OR and AND ensembles combine only the Random Forest (RF) and Histogram Gradient Boosting (HGB) flags; Isolation Forest is a standalone baseline. A [transparent PNG](figures/truth_v5_all_models_roc_transparent.png) is available for presentations.
 
 ## Coverage and filtering trade-off
 

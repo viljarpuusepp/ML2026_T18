@@ -55,7 +55,7 @@ The full-fit predictor was tested on e_6620_BC_825 (3,082 records) and reproduce
 
 ![Held-out Truth v3 selected-feature ROC](../figures/truth_v3_optimal_features_roc.png)
 
-The chart uses all 449,045 Truth v3 reference labels; the table above uses the direct-manual subset for accuracy metrics.
+The chart uses all 449,045 Truth v3 reference labels; the table above uses the direct-manual subset for accuracy metrics. The OR and AND markers combine only Random Forest and Histogram Gradient Boosting flags. Isolation Forest is a standalone baseline.
 
 [Transparent-background ROC PNG](../figures/truth_v3_optimal_features_roc_transparent.png)
 

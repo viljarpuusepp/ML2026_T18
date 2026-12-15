@@ -92,6 +92,9 @@ class TestOptimalV3(unittest.TestCase):
             self.assertEqual(labels.count("False positive rate"), 1)
             self.assertIn("All v3 reference labels (4 records)", labels)
             self.assertIn("KNN (AUC 0.750)", labels)
+            self.assertIn("RF or HGB (OR)", labels)
+            self.assertIn("RF and HGB (AND)", labels)
+            self.assertIn("Isolation Forest is a standalone baseline, not part of either ensemble.", labels)
 
 
 if __name__ == "__main__":

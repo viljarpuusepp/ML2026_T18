@@ -47,7 +47,7 @@ The earlier 35-feature HGB experiment achieved 46.17% precision, 25.34% recall a
 
 ![Truth v3 ROC comparison with selected features](figures/truth_v3_optimal_features_roc.png)
 
-The chart uses all 449,045 Truth v3 reference labels, including inferred and rule-derived labels. Curves pool held-out scores; markers represent fold-specific decisions or binary rules. The ROC AUCs shown here use all records, whereas the precision, recall and F1 table above uses only the 362,608 records with direct manual labels. Rare clustering and the binary rules have operating points, not continuous-score ROC curves. A [transparent PNG](figures/truth_v3_optimal_features_roc_transparent.png) is available for presentations.
+The chart uses all 449,045 Truth v3 reference labels, including inferred and rule-derived labels. Curves pool held-out scores; markers represent fold-specific decisions or binary rules. The OR and AND ensembles combine only the Random Forest (RF) and Histogram Gradient Boosting (HGB) flags; Isolation Forest is a standalone baseline. The ROC AUCs shown here use all records, whereas the precision, recall and F1 table above uses only the 362,608 records with direct manual labels. Rare clustering and the binary rules have operating points, not continuous-score ROC curves. A [transparent PNG](figures/truth_v3_optimal_features_roc_transparent.png) is available for presentations.
 
 ## Latest feature and rule experiments
 

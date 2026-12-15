@@ -13,8 +13,8 @@ METHODS = (
     ("random_forest", "Random Forest", "#3767a6", "o"),
     ("knn", "KNN", "#8c4aa5", "s"),
     ("isolation_forest", "Isolation Forest", "#ad6a1a", "P"),
-    ("either_model", "Either tree", "#b84936", "^"),
-    ("both_models", "Both trees", "#79377a", "v"),
+    ("either_model", "RF or HGB (OR)", "#b84936", "^"),
+    ("both_models", "RF and HGB (AND)", "#79377a", "v"),
     ("truth_v1", "Truth v1", "#555b63", "+"),
     ("reachu", "ReachU", "#8c4b26", "X"),
     ("rare_cluster", "Rare cluster", "#637d28", "<"),
@@ -56,9 +56,12 @@ def main():
         ax.grid(alpha=.2)
         ax.legend(loc="lower right", fontsize=8, framealpha=0 if args.transparent else None)
         fig.suptitle("Truth v3 — 36-feature supervised comparison", fontsize=18, fontweight="bold")
-        fig.text(.5,.015,"Curves sweep pooled held-out scores; markers show the original fold-specific decisions (or binary rules).",
-                 ha="center",fontsize=10)
-        fig.tight_layout(rect=(0,.04,1,.94))
+        fig.text(
+            .5, .015, "Curves sweep pooled held-out scores; markers show the original fold-specific decisions (or binary rules).\n"
+            "Isolation Forest is a standalone baseline, not part of either ensemble.",
+            ha="center", fontsize=10,
+        )
+        fig.tight_layout(rect=(0, .065, 1, .94))
         output = args.output or args.root / (
             "truth_v3_optimal_features_roc_transparent.png" if args.transparent
             else "truth_v3_optimal_features_roc.png"

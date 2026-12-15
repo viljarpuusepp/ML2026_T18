@@ -23,8 +23,8 @@ METHODS = [
     ("random_forest", "Random forest", "#3767a6", "o", (0.25, 0.575, 0.90)),
     ("knn", "KNN", "#8c4aa5", "s", (0.25, 0.50, 0.90)),
     ("isolation_forest", "Isolation Forest", "#ad6a1a", "P", (0.45, 0.50, 0.55)),
-    ("either_model", "Either tree model", "#b84936", "^", ()),
-    ("both_models", "Both tree models", "#79377a", "v", ()),
+    ("either_model", "RF or HGB (OR)", "#b84936", "^", ()),
+    ("both_models", "RF and HGB (AND)", "#79377a", "v", ()),
     ("truth_v1", "Truth v1 rules", "#555b63", "+", ()),
     ("reachu", "ReachU filter", "#8c4b26", "X", ()),
     ("rare_cluster", "Rare cluster", "#637d28", "<", ()),
@@ -147,13 +147,17 @@ def plot_roc(truth, scores, rows, output, *, transparent=False):
         title="Markers show the original decisions for all nine methods",
     )
     fig.text(
-        .085, .063, "Curves sweep one cutoff across pooled held-out scores. "
+        .085, .069, "Curves sweep one cutoff across pooled held-out scores. "
         "The original decisions can use different thresholds by fold.",
         fontsize=9.5, color="#415464",
     )
     fig.text(
-        .085, .036, "Positive means suspicious under Truth v5. "
+        .085, .045, "Positive means suspicious under Truth v5. "
         "The dashed diagonal shows equal TPR and FPR.",
+        fontsize=9.5, color="#415464",
+    )
+    fig.text(
+        .085, .021, "Isolation Forest is a standalone baseline, not part of either ensemble.",
         fontsize=9.5, color="#415464",
     )
     fig.savefig(output, dpi=190, transparent=transparent,
