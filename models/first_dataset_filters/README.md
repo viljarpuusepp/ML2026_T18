@@ -23,7 +23,7 @@ python models/first_dataset_filters/train_attribute_filter.py
 ```
 
 The script only reads `outputs/v1_original/trajectory_results_network_accuracy/labeled_trajectory.csv`
-and writes to `models/first_dataset_filters/results/`. It never changes the ground-truth files.
+and writes new runs to `artifacts/reruns/first_dataset_filters/results/`, or to the path passed with `--output`. Existing output directories get a timestamped sibling. The committed `results/` directory remains the historical reference. It never changes the ground-truth files.
 
 ## Method
 - **Split:** chronological 70/30, the same as the ground-truth script (test starts at step 11113).

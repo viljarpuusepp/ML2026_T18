@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated experiment reruns; preserve the directory guide.
+/artifacts/reruns/*
+!/artifacts/reruns/README.md

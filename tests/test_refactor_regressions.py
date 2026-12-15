@@ -8,6 +8,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from core.dtype_conversions import boolvalues
+from core.paths import ARTIFACTS_DIR
+from core.validation import require_writable_run
 from labeling.trajectory_results_network_accuracy_build import add_radii_features
 from model_comparisons.make_summary import TEMPLATES, render
 
@@ -33,6 +35,16 @@ class RefactorRegressionTests(unittest.TestCase):
         self.assertEqual(frame.effective_outer_radius_m.tolist(), [400, 100])
         with self.assertRaises(ValueError):
             add_radii_features(frame, 0)
+
+    def test_archive_is_not_a_run_destination(self):
+        archive = ARTIFACTS_DIR / "originals"
+        for path in (archive, archive / "example" / "results"):
+            with self.assertRaisesRegex(ValueError, "Historical artifacts"):
+                require_writable_run(path)
+        run = ARTIFACTS_DIR / "reruns" / "example"
+        self.assertEqual(require_writable_run(run), run)
+        with self.assertRaisesRegex(ValueError, "path is required"):
+            require_writable_run(None)
 
     def test_all_summary_templates_available(self):
         for name in ("v2", "v2_runtime", "v3", "v4", "v5"):

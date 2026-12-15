@@ -1,7 +1,7 @@
 # Project completion assessment
 
 **T18.P9 — Improving trajectory data in mobile networks**
-**Assessment date:** 11 December 2026
+**Assessment date:** 11 December 2026; updated 15 December 2026
 **Scope:** Original project plan, saved experiment results, and later partner feedback discussed by the team.
 
 The team substantially completed the research task. It built labeled datasets, tested features and models across multiple trajectories, compared them with the ReachU baseline, and produced a database filtering prototype. The operational objective remains partly complete. The experiments show better agreement with some project labels, while reliable improvement in ReachU's workflow still depends on the removal policy, time coverage and input ordering.
@@ -14,7 +14,7 @@ The team substantially completed the research task. It built labeled datasets, t
 | Identify useful attributes and movement patterns | **Met** | The team tested distance, timing, cell-radius overlap, local trajectory consistency and cell context. The simple non-overlap rule reached about 76% precision and 27% recall against direct v3 manual labels. It identified a useful signal for individual jumps, with limited detection inside long suspicious runs. [Feature definitions](FEATURES.md) and [feature experiments](../models/feature_engineering_v3/README.md) |
 | Evaluate on unseen data and compare with ReachU | **Met within the study** | Five outer folds held out whole trajectories. Supervised thresholds were selected within the training portion of each fold. Results include confusion counts, ROC analysis and separate false-positive and false-negative exports. Earlier experiments on these trajectories informed model and feature choices, so a separate final evaluation on new trajectories remains open. [Evaluation methodology](model_comparisons/truth_v5_model_comparison.md) and [ROC comparison](figures/truth_v5_all_models_roc.png) |
 | Demonstrate an improvement over the existing filter | **Partly met** | Histogram Gradient Boosting reached 88.14% F1 against v5 compared with 41.20% for the ReachU baseline. Agreement was much lower on the direct v3 manual labels. The result demonstrates improvement for a particular reference policy and evaluation population. [Comparison results](summaries/truth_v5_COMPARISON_SUMMARY.md) |
-| Translate findings into a database query and support unsorted inputs | **Partly met** | A shallow-tree SQL prototype was produced for the first dataset. Its later time block yielded 37% recall and zero observed false positives against historical v1 labels. That test used one trajectory. Record-only and unsorted time-window approaches performed poorly in the multi-trajectory experiment. The stronger contextual methods rely on ordered observations, and a query validated for ReachU's unordered inputs remains open. [Multi-trajectory evidence](../models/feature_engineering_v3/README.md) |
+| Translate findings into a database query and support unsorted inputs | **Partly met** | A shallow-tree SQL prototype was produced for the first dataset. Its later time block yielded 37% recall and zero observed false positives against historical v1 labels. That test used one trajectory. Record-only and unsorted time-window approaches performed poorly in the multi-trajectory experiment. The stronger contextual methods rely on ordered observations, and The later majority-in-minute SQL prototype matched its Python implementation on all v3 records without sorting; validation on ReachU’s database remains open. [Multi-trajectory evidence](../models/feature_engineering_v3/README.md) |
 | Examine sampling intervals and incorporate partner feedback | **Met as an analysis, partly met as a filtering outcome** | The team measured the original 10-second target. A follow-up check measured the later 15-minute preference discussed by the team. The model with the highest v5 F1 preserved fewer occupied windows than the ReachU and Truth v1 rules. [10-second coverage and evaluation limits](summaries/truth_v5_COMPARISON_SUMMARY.md) |
 
 ## What the model comparisons establish
@@ -62,6 +62,33 @@ There were 132,852 occupied 10-second windows and 12,319 occupied 15-minute wind
 
 The project delivered evidence about which signals help detect suspicious records, how much the result changes with the labeling policy, and how much time coverage is lost. A production decision still requires an independently checked filter that meets ReachU's coverage and input ordering needs.
 
+## Later feature-selection and simple-filter experiments (15 December 2026)
+
+Ibrahim's grouped feature-set study compared Histogram Gradient Boosting with fewer features and with a record-level indicator for the first record of an episode. The v3 evaluation scores direct manual decisions; the v5 evaluation scores all combined labels. Both use five trajectory-held-out folds and thresholds chosen on training trajectories. The experiments informed feature selection, so a fresh independent test remains necessary.
+
+| Feature set | Count | v3 manual F1 | v5 F1 |
+|---|---:|---:|---:|
+| Original team features | 35 | 32.72% | 88.14% |
+| Without return gap, cell radius and indoor/cell-type context | 17 | 32.54% | 88.09% |
+| Only circle gap, speed, support and episode length | 11 | 32.67% | 74.33% |
+| Original features plus first record of episode | 36 | 40.41% | 88.03% |
+
+The 17-feature model nearly matches the full model on both references; a smaller input may reduce feature construction cost, but that saving has not been benchmarked. The first-record indicator raises v3 F1 (precision 83.25%, recall 26.68%) without materially improving v5 F1. It allows decisions to differ within an episode and is consistent with manual jump-endpoint labeling. It does not resolve the low recall on difficult trajectories. Sources: [v3 feature sets](../models/feature_engineering_v3/results/feature_sets_v3.csv), [v5 feature sets](../models/feature_engineering_v3/results/feature_sets_v5.csv).
+
+A separate simple-filter experiment uses the 449,045 application-filtered records of the 23 newer v3 trajectories, **not** the unfiltered v5 population. After filtering, it counts remaining consecutive retained transitions requiring over 1,000 km/h after subtracting both supplied radii, and the proportion of originally occupied 15-minute windows still containing a record.
+
+| Filter | Records removed | 15-minute windows retained | Extreme jumps remaining |
+|---|---:|---:|---:|
+| No filter | 0.00% | 100.00% | 3,901 |
+| ReachU baseline | 30.27% | 93.70% | 808 |
+| Truth v1 rules | 2.96% | 97.81% | 487 |
+| No overlap with prior record | 1.14% | 99.93% | 1,029 |
+| 300 km/h bound, 1.5× radii | 0.47% | 99.99% | 2,449 |
+| Away and back within 15 minutes | 1.54% | 100.00% | 102 |
+| Majority overlap in the same minute | 0.66% | 100.00% | 1,106 |
+
+The away-and-back filter shows a promising conservative cleanup trade-off, but needs ordering and can mistake legitimate return travel for error. The majority-in-minute filter requires no input sorting; the SQLite query matched the Python decisions on all 449,045 records, and the committed metrics were independently reproduced locally. The query has not been tested on ReachU's database. Filters were selected on these same trajectories; extreme-speed counts and coverage are diagnostics rather than physical ground truth. A flight, delayed timestamp, or incorrect radius may affect the speed diagnostic. Neither filter proves that a correct record is available in every 15-minute interval. Sources: [simple-filter metrics](../models/feature_engineering_v3/results/filter_results.csv), [methodology and SQL](../models/feature_engineering_v3/README.md).
+
 ## Computation time and processing cost
 
 The team also compared how long filters took to apply. An earlier benchmark ran the fitted methods sequentially on **455,740 application-filtered records** on one Windows machine. The times include reading the input CSVs and building the features needed by each method. Model loading is shown separately. [Benchmark and methodology](summaries/v1_v3_COMPARISON_SUMMARY.md#runtime-and-retained-data)
@@ -95,6 +122,10 @@ Histogram Gradient Boosting and Random Forest took about 17 seconds each for the
 - **Hidden Markov Model (HMM).** The team tested whether modeling transitions between normal and suspicious states improved detection. On held-out Truth v5 trajectories, the HMM posterior reached **44.54% F1**. The same Gaussian emission model used independently of state transitions reached **68.94% F1**. The tested transition model therefore did not improve the decision at the selected thresholds. [HMM experiment results](HMM_RESULTS.md)
 - **Trace tracker.** The team built a tool to inspect jumps, mark suspicious records, and compare retained trajectories. It supported the labeling and analysis work.
 - **Reusable training and prediction pipeline.** The shared Python package and configurable runner make it easier to rerun experiments and apply fitted models to new trajectories. [Pipeline guide](README_REFACTOR.md)
+
+## Team contributions
+
+See [Viljar’s contribution and evidence](../contributions/viljar.md) and the [team contribution overview](../contributions/CONTRIBUTIONS.md) for attribution, including Marielin’s labeling and refactoring and Ibrahim’s feature and SQL studies. The [AI disclosure](../contributions/AI_DISCLOSURE.md) describes assistance used.
 
 ## Supporting project files outside the repository
 

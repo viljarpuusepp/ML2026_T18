@@ -19,3 +19,5 @@
 3. Confirm a shared input/artifact location and review default machine-specific paths before another teammate runs a pipeline.
 
 - 2026-12-15: Legacy comparison folders removed after refactor. The shared predictor, application filter and comparison runner remain in src; the historical ROC figures, their generators, and experiment-specific documentation have been relocated. See [reproduction guide](../../../docs/reproduce.md).
+
+- 2026-12-15: After the archive move, protected `artifacts/originals/` from comparison summary/export and runner writes; redirected default V1 and first-dataset filter reruns to non-overwriting paths; verified the historical V1 reference and documented the 15 label differences with multiplier 1. The new 15-minute rule study reproduces its published metrics and SQLite/Python decisions. See [the updated project assessments](../../../docs/README.md#project-completion-assessments) and [team contributions](../../../contributions/CONTRIBUTIONS.md).

@@ -33,6 +33,7 @@ Run from the repository root:
 """
 
 from pathlib import Path
+import argparse
 import json
 
 import numpy as np
@@ -48,8 +49,7 @@ RANDOM_STATE = 42
 REPO = Path(__file__).resolve().parents[2]
 LABELS = REPO / "data" / "labels" / "GTruth_v2_manual" / "Labeled" / "ground_truth_v2_labeled.csv"
 RARE_CLUSTER = REPO / "artifacts" / "originals" / "Unsupervised models" / "rare_cluster_results" / "cluster_labeled.csv"
-OUT = Path(__file__).resolve().parent / "results_v2"
-OUT.mkdir(exist_ok=True)
+DEFAULT_OUTPUT = REPO / "artifacts" / "reruns" / "first_dataset_filters" / "results_v2"
 
 RAW_COLS = [
     "step", "eci_nci", "network", "timestamp", "latitude", "longitude",
@@ -354,7 +354,16 @@ def tree_to_sql(clf, feature_names, key):
 
 
 # ---------------------------------------------------------------- main
-def main():
+def main(argv=None):
+    from core.validation import require_writable_run
+    from trajectory_cleanup.output_paths import available_output_path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
+                        help="Output directory; an existing directory gets a timestamped sibling.")
+    args = parser.parse_args(argv)
+    out = available_output_path(require_writable_run(args.output))
+    out.mkdir(parents=True, exist_ok=False)
     df = load()
     X = build_features(df)
     y = df[TARGET].values
@@ -383,9 +392,9 @@ def main():
         importance += [{"feature_set": key, "feature": f, "importance": round(v, 4)}
                        for f, v in imp[imp > 0].sort_values(ascending=False).items()]
     metrics_test = pd.DataFrame(test_rows)
-    metrics_test.to_csv(OUT / "metrics_test.csv", index=False)
-    pd.DataFrame(importance).to_csv(OUT / "feature_importance.csv", index=False)
-    preds.to_csv(OUT / "predictions.csv", index=False)
+    metrics_test.to_csv(out / "metrics_test.csv", index=False)
+    pd.DataFrame(importance).to_csv(out / "feature_importance.csv", index=False)
+    preds.to_csv(out / "predictions.csv", index=False)
 
     # 2. Leave-one-day-out: every day is scored by a tree that never saw that day.
     fold = day_folds(df)
@@ -402,24 +411,24 @@ def main():
                                                  "suspicious_total", "normal_removed")}})
         cv_rows.append(evaluate(f"Model {name}", oof, df))
     metrics_cv = pd.DataFrame(cv_rows)
-    metrics_cv.to_csv(OUT / "metrics_cv_by_day.csv", index=False)
-    pd.DataFrame(per_day).to_csv(OUT / "cv_per_day.csv", index=False)
+    metrics_cv.to_csv(out / "metrics_cv_by_day.csv", index=False)
+    pd.DataFrame(per_day).to_csv(out / "cv_per_day.csv", index=False)
 
     # 3. Interpretability outputs for the trees fitted on the training period
     for key, (name, cols, clf) in fitted.items():
-        (OUT / f"tree_rules_{key}.txt").write_text(
+        (out / f"tree_rules_{key}.txt").write_text(
             export_text(clf, feature_names=list(cols), show_weights=True))
-        (OUT / f"sql_filter_{key}.sql").write_text(tree_to_sql(clf, list(cols), key))
+        (out / f"sql_filter_{key}.sql").write_text(tree_to_sql(clf, list(cols), key))
         plt.figure(figsize=(18, 8))
         plot_tree(clf, feature_names=list(cols), class_names=["keep", "suspicious"],
                   filled=True, rounded=True, fontsize=9)
         plt.title(f"Decision tree - {name} (trained on ground truth v2, first 70%)")
         plt.tight_layout()
-        plt.savefig(OUT / f"decision_tree_{key}.png", dpi=120)
+        plt.savefig(out / f"decision_tree_{key}.png", dpi=120)
         plt.close()
 
     events = df[df[TARGET]].groupby("event_id").step.agg(["min", "size"])
-    (OUT / "run_summary.json").write_text(json.dumps({
+    (out / "run_summary.json").write_text(json.dumps({
         "labels": "ground truth v2 (GTruth_v2_manual/ground_truth_v2_labeled.csv, column suspicious)",
         "rows": len(df), "suspicious_rows": int(y.sum()), "suspicious_events": int(len(events)),
         "largest_event_rows": int(events["size"].max()),
@@ -443,7 +452,7 @@ def main():
     print(metrics_cv[show].to_string(index=False))
     for key, (name, cols, clf) in fitted.items():
         print(f"\n--- {name}\n{export_text(clf, feature_names=list(cols), show_weights=True)}")
-    print(f"Outputs written to {OUT}")
+    print(f"Outputs written to {out}")
 
 
 if __name__ == "__main__":

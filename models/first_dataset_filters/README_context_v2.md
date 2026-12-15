@@ -19,16 +19,16 @@ python models/first_dataset_filters/train_context_filter.py
 
 The script reads `data/labels/GTruth_v2_manual/Labeled/ground_truth_v2_labeled.csv` and, as a
 reference, Viljar's `artifacts/originals/Unsupervised models/rare_cluster_results/cluster_labeled.csv`.
-It writes to `models/first_dataset_filters/results_v2/` and never changes the input files.
+It writes new runs to `artifacts/reruns/first_dataset_filters/results_v2/`, or to the path passed with `--output`. Existing output directories get a timestamped sibling. The committed `results_v2/` directory remains the historical reference. It never changes the input files.
 
 To check that the generated SQL removes exactly the same records as the Python trees
 (optional, needs `pip install duckdb`):
 
 ```bash
-python models/first_dataset_filters/verify_sql_filters.py
+python models/first_dataset_filters/verify_sql_filters.py --results artifacts/reruns/first_dataset_filters/results_v2
 ```
 
-All three filters match.
+Use the exact output directory printed by the training script (including any timestamp suffix). Omit `--results` to verify the committed historical results. All three filters matched in the original experiment.
 
 ## Feature sets (same tree for all three)
 - **A: single row.** The record's own network attributes (`server`, `message_name`,

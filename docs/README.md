@@ -16,3 +16,5 @@ Start with the [repository README](../README.md) for setup and the [reproduction
 
 - [Overall project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md) - results against Truth v5 and the original objectives.
 - [Truth v3 manual-label assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md) - direct manual-label results, coverage and trade-offs.
+
+- [Team contributions](../contributions/CONTRIBUTIONS.md) and [AI use disclosure](../contributions/AI_DISCLOSURE.md)

@@ -32,3 +32,16 @@ def validate_paths(
         path = _required_path(name, value)
         if path.exists() or path.is_symlink():
             raise FileExistsError(f"{name} already exists: {path}")
+
+
+def require_writable_run(path: Path | None) -> Path:
+    """Disallow writing into the repository's original experiment archive."""
+    from core.paths import ARTIFACTS_DIR
+
+    path = _required_path("Run output", path)
+    if path.resolve().is_relative_to((ARTIFACTS_DIR / "originals").resolve()):
+        raise ValueError(
+            "Historical artifacts are read-only; use a separate run directory "
+            "under artifacts/reruns or pass an external output path."
+        )
+    return path

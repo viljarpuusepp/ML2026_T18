@@ -23,6 +23,24 @@ python -m model_comparisons.run_comparison --version v5 --root artifacts/reruns/
 
 To rebuild V2 from raw inputs instead of the assembled archive, supply `--raw`, `--labels`, `--first-raw`, and `--first-labels`. The raw filtered inputs and original semicolon-delimited first trajectory CSV are external to the repository. The configurable `run.py` presets use a separate, editable external project root.
 
+To regenerate a summary or export for an existing **run**, pass its path explicitly:
+
+```sh
+python -m model_comparisons.make_summary --version v5 --root artifacts/reruns/v5_comparison
+python -m model_comparisons.export_results --version v5 --root artifacts/reruns/v5_comparison
+```
+
+Export requires an unused results directory. The comparison runner normally executes both stages itself; these commands are for separate stage execution. The original archive is protected from these writes.
+
+For Truth v1, the historical radius multiplier is 2; the current default is 1:
+
+```sh
+python -m labeling.trajectory_results_network_accuracy_build --radius-multiplier-4g 2
+python -m labeling.trajectory_results_network_accuracy_build
+```
+
+The default destination is under `artifacts/reruns/v1/`, with a timestamped sibling for repeat runs. See [the historical reference and checksums](labels/GROUND_TRUTH_v1.md).
+
 ## Apply saved comparison models
 
 Use `models.predict_new` with the version and the directory containing the fitted models. Use a relevant input trajectory and a fresh output directory. For example:

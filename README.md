@@ -19,3 +19,5 @@ Reference labels are under `data/labels/`. Archived experiment inputs and result
 - [Truth v3 manual-label assessment](docs/PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md)
 
 - [Shared project memory and agent documentation](production/agents/memory/README.md)
+
+- [Team contributions](contributions/CONTRIBUTIONS.md) and [AI use disclosure](contributions/AI_DISCLOSURE.md)

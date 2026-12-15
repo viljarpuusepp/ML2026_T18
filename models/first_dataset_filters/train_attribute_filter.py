@@ -22,7 +22,7 @@ This script:
   4. Compares the chosen model with rule-based baselines on the held-out test
      period (same chronological 70/30 split as the ground-truth script).
   5. Writes metrics, feature importances, the tree as text/PNG and the
-     tree converted to an SQL WHERE clause into models/first_dataset_filters/results/.
+     tree converted to an SQL WHERE clause into artifacts/reruns/first_dataset_filters/results/.
 
 Run from the repository root:
     pip install -e ".[plots]"
@@ -30,6 +30,7 @@ Run from the repository root:
 """
 
 from pathlib import Path
+import argparse
 import json
 
 import numpy as np
@@ -45,8 +46,7 @@ from sklearn.metrics import (precision_score, recall_score, f1_score,
 RANDOM_STATE = 42
 REPO = Path(__file__).resolve().parents[2]
 LABELS = REPO / "outputs" / "v1_original" / "trajectory_results_network_accuracy" / "labeled_trajectory.csv"
-OUT = Path(__file__).resolve().parent / "results"
-OUT.mkdir(exist_ok=True)
+DEFAULT_OUTPUT = REPO / "artifacts" / "reruns" / "first_dataset_filters" / "results"
 
 # Only original Reach-U columns are allowed in. Everything the labelling
 # script derived (episodes, separations, speeds, returns ...) stays out.
@@ -208,7 +208,16 @@ def tree_to_sql(clf, feature_names, threshold):
 
 
 # ---------------------------------------------------------------- main
-def main():
+def main(argv=None):
+    from core.validation import require_writable_run
+    from trajectory_cleanup.output_paths import available_output_path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
+                        help="Output directory; an existing directory gets a timestamped sibling.")
+    args = parser.parse_args(argv)
+    out = available_output_path(require_writable_run(args.output))
+    out.mkdir(parents=True, exist_ok=False)
     df = load()
     X = build_features(df)
     y = df[TARGET].values
@@ -234,7 +243,7 @@ def main():
         ablation.append(row)
         fitted[name] = (val_f1, cols, clf, depth, thr, proba)
     abl = pd.DataFrame(ablation)
-    abl.to_csv(OUT / "feature_set_comparison.csv", index=False)
+    abl.to_csv(out / "feature_set_comparison.csv", index=False)
 
     chosen = max(fitted, key=lambda k: fitted[k][0])
     _, cols, clf, depth, thr, proba_test = fitted[chosen]
@@ -244,24 +253,24 @@ def main():
     rows = [evaluate(n, m, y_test, ts) for n, m in baselines(test_df).items()]
     rows.append(evaluate(f"Model: Decision Tree [{chosen}]", proba_test >= thr, y_test, ts))
     metrics = pd.DataFrame(rows)
-    metrics.to_csv(OUT / "metrics_test.csv", index=False)
+    metrics.to_csv(out / "metrics_test.csv", index=False)
 
     # 3. Interpretability outputs
     imp = pd.Series(clf.feature_importances_, index=cols).sort_values(ascending=False)
-    imp[imp > 0].round(4).to_csv(OUT / "feature_importance.csv", header=["importance"])
-    (OUT / "tree_rules.txt").write_text(
+    imp[imp > 0].round(4).to_csv(out / "feature_importance.csv", header=["importance"])
+    (out / "tree_rules.txt").write_text(
         export_text(clf, feature_names=list(cols), show_weights=True))
-    (OUT / "sql_filter.sql").write_text(tree_to_sql(clf, list(cols), thr))
+    (out / "sql_filter.sql").write_text(tree_to_sql(clf, list(cols), thr))
 
     plt.figure(figsize=(18, 8))
     plot_tree(clf, feature_names=list(cols), class_names=["keep", "suspicious"],
               filled=True, rounded=True, fontsize=9, proportion=True)
     plt.title(f"Decision tree - {chosen} (remove if P(suspicious) >= {thr})")
     plt.tight_layout()
-    plt.savefig(OUT / "decision_tree.png", dpi=120)
+    plt.savefig(out / "decision_tree.png", dpi=120)
     plt.close()
 
-    (OUT / "run_summary.json").write_text(json.dumps({
+    (out / "run_summary.json").write_text(json.dumps({
         "labels": "ground truth v1 (labeled_trajectory.csv, column suspicious)",
         "train_rows": split, "test_rows": len(df) - split,
         "test_starts_at_step": int(df.step.iloc[split]),
@@ -278,7 +287,7 @@ def main():
     print(metrics.to_string(index=False))
     print("\nFeature importance:")
     print(imp[imp > 0].round(3).to_string())
-    print(f"\nOutputs written to {OUT}")
+    print(f"\nOutputs written to {out}")
 
 
 if __name__ == "__main__":

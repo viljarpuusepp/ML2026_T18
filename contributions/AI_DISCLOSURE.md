@@ -13,10 +13,13 @@ I used artificial intelligence (ChatGPT Sora-6.2) in this project in chat mode, 
 **Labeling**: I used AI as a reserach assistant. I also used AI to compile all of the code had written to create v6.
 
 
-## Viljar
+## Viljar Puusepp
 
-- **Tools and uses** [Which tools you used and for what.]
-- **What you kept and checked** [What you incorporated, changed, and verified.]
+**Tools and uses:** I used OpenAI ChatGPT and its Codex coding-agent functionality throughout the project. AI helped create, modify, explain and debug Python code for data preparation, feature construction, labeling, training/prediction, cross-validation, evaluation and plotting. I also used it to develop the separate Trace inspection tool, help analyze experiment outputs, draft repository documentation and assist with Git integration and refactoring. AI assistance was substantial, including generation of code and documentation, not merely language correction.
+
+**What I kept and checked:** I defined the filtering objectives and label policies, made and revised manual decisions by inspecting jumps on the map, selected the experiments and comparators to try, and reviewed the resulting paths, metrics and trade-offs. I requested corrections when labels, radii, timestamps, visualizations or results did not behave as expected. I used automated tests, comparison against saved labels and predictions, reproducibility checks and visual inspection to verify selected outputs. These checks do not amount to independent validation of every generated file or proof of actual device positions. The manual labeling decisions and partner requirements remain distinct from AI-generated rule labels and model predictions.
+
+See [my contribution and supporting evidence](viljar.md). This disclosure was drafted with ChatGPT from the documented project work.
 
 
 ## Ibrahim

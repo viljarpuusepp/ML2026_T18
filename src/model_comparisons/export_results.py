@@ -12,8 +12,7 @@ from tqdm import tqdm
 
 from core.config import configured_path, load_config
 from core.file_io import read_arrays
-from core.paths import ARTIFACTS_DIR
-from core.validation import validate_paths
+from core.validation import require_writable_run, validate_paths
 from trajectory_cleanup.pipelines import metrics
 
 from .constants import (
@@ -278,6 +277,8 @@ def trajectory_exports(root, output, manifest, features, predictions, methods, v
 
 
 def export_results(root, version, *, output, pbar=None):
+    require_writable_run(root)
+    require_writable_run(output)
 
     manifest = json.loads(
         (root / "prepared/manifest.json").read_text(encoding="utf-8"))
@@ -339,7 +340,10 @@ def main(argv=None, *, pbar=None):
     version = args.version
     config = args.config or (Path("v2_comparison.json") if version == "v2" else None)
     paths = load_config(config)["paths"] if config else {}
-    root = args.root or configured_path(paths, "root") or ARTIFACTS_DIR / "originals" / EXPERIMENT_DIRS[version]
+    root = args.root or configured_path(paths, "root")
+    if root is None:
+        parser.error("Pass --root or --config for an existing run directory")
+    require_writable_run(root)
 
     output = root / "results"
     validate_paths(new={"Results directory": output})

@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from tqdm import tqdm
 
 from core.config import configured_path, load_config
-from core.validation import validate_paths
+from core.validation import require_writable_run, validate_paths
 from model_comparisons.constants import EXPERIMENT_DIRS
 
 
@@ -249,6 +249,7 @@ def main(argv=None):
     root = args.root or configured_path(paths, "root")
     if root is None:
         parser.error("Configure paths.root or pass --root")
+    require_writable_run(root)
     if version == "v2":
         return run_v2(args, parser, root, config, paths)
 

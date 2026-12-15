@@ -14,7 +14,8 @@ import pandas as pd
 from tqdm import tqdm
 
 from core.config import configured_path, load_config
-from core.validation import validate_paths
+from core.validation import require_writable_run, validate_paths
+from trajectory_cleanup.output_paths import available_output_path
 
 
 def hav(a, b, c, e):
@@ -601,7 +602,10 @@ def main(argv=None, *, pbar=None):
     input_path = args.input or configured_path(paths, "input")
     output_dir = args.output or configured_path(paths, "output")
 
+    require_writable_run(output_dir)
+    output_dir = available_output_path(output_dir)
     validate_paths(files={"Labeling input CSV": input_path}, new={"Labeling output directory": output_dir})
+    print(f"Labeling output: {output_dir}", flush=True)
 
     if pbar is not None:
         pbar.update(1)

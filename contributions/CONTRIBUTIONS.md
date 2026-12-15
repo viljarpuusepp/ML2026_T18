@@ -1,8 +1,16 @@
 
-## Viljar
+# Team contributions — ML2026_T18
 
-- Main repository contibutor (n commits)
-- Project document contributor
+## Viljar Puusepp
+
+- Trajectory data investigation, Truth v1 labeling rules, manual Truth v2/v3 annotation, new-data label mapping and Truth v5 label union.
+- Episode-based anomaly features; rare-cluster and Isolation Forest experiments; supervised KNN, Random Forest and Histogram Gradient Boosting comparisons, ensembles, robustness and HMM experiments.
+- Model evaluation: grouped validation, metrics and ROC/AUC, retained-record and time-coverage analysis, computation-time benchmarks and assessment against the ReachU rule.
+- Designed and developed the separate Trace inspection tool used for visual review, annotation and comparison.
+- Introduced configurable training/prediction pipelines, integrated the subsequent refactor, and maintained reproducibility and project documentation.
+- Project document contributor; 49 Git-authored commits at reviewed revision `159856d` (two author identities; count does not measure contribution size).
+
+[Detailed contribution and evidence](viljar.md)
 
 ## Marielin
 

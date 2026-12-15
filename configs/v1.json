@@ -1,7 +1,7 @@
 {
   "paths": {
     "input": "data/labels/data_mod.csv",
-    "output": "outputs/v1_replay/trajectory_results_network_accuracy"
+    "output": "artifacts/reruns/v1/trajectory_results_network_accuracy"
   },
   "radius_multiplier_4g": 1.0
 }
