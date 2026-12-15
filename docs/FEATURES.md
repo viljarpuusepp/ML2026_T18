@@ -63,3 +63,7 @@ Rare cluster also uses eight episode-level cell-context values: `start_indoor`, 
 KNN, rare cluster and the tree ensembles also use eight episode-level cell-context values: `start_indoor`, `start_nonmacro`, `indoor_change_in_episode`, `macro_change_in_episode`, `prev_indoor_change`, `next_indoor_change`, `prev_macro_change`, and `next_macro_change`. They encode indoor/outdoor and macro/non-macro categories, changes between the first and last record in an episode, and changes between adjacent episodes. Each has a separate `_unknown` indicator. Known values are 0 or 1; for an unknown value the corresponding value is 0 and its unknown indicator is 1. Thus 16 columns are added to the original 19, for 35 numeric features. The clean Isolation Forest still uses its existing eight features. No network radius multiplier is applied.
 
 Random forest and histogram gradient boosting use the same 35 episode/context inputs as KNN and rare cluster, with training-fold median imputation and missingness indicators; they do not use the clean Isolation Forest feature subset.
+
+## Truth v3 36-feature supervised experiment
+
+The 36th predictor, `is_first_record_of_episode`, is 1 only for the first record in a consecutive location episode and 0 for later records. It is derived from file order without using any label. The supervised models use all 36 columns; rare-cluster and clean Isolation Forest controls retain their original episode-level definitions. See the [model guide](models/MODEL_GUIDE.md).

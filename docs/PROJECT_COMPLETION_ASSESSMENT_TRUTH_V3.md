@@ -4,11 +4,11 @@
 **Assessment date:** 11 December 2026; updated 15 December 2026
 **Scope:** Alternative to the [project completion assessment](PROJECT_COMPLETION_ASSESSMENT.md). Direct manual Truth v3 decisions are the primary reference for judging which records each method removes.
 
-The team substantially completed the research task. On the manual reference, the v3-trained Histogram Gradient Boosting model removed **2,114 manually accepted records**, compared with **103,942** for the ReachU baseline. It also found fewer manually flagged records, **1,813 versus 3,022**. The project therefore demonstrated a more selective filter that preserves substantially more observations, with lower recall at the tested threshold. Ibrahim’s subsequent first-record feature improved manual-label F1 to **40.41%**, and the simple-filter study delivered an order-free SQL prototype with full occupied 15-minute coverage on these inputs. Those additional deliverables strengthen the project completion assessment. Independent physical validation and production database testing remain open.
+The team substantially completed the research task. In the updated 36-feature comparison, Histogram Gradient Boosting (HGB) flagged **384 manually accepted records**, compared with **103,942** for the ReachU baseline, but detected fewer manually flagged records (**1,909 versus 3,022**). HGB achieved **83.25% precision, 26.68% recall and 40.41% F1**. The first-record-of-episode feature improved the earlier HGB result; the simple-filter study also delivered an order-free SQL prototype with full occupied 15-minute coverage on these inputs. Feature selection used these trajectories, so independent physical validation and production database testing remain open.
 
 ## Evidence and scope
 
-The main comparison uses the 23 newer, application-filtered v3 trajectories. The first dataset is excluded from this ensemble experiment. There are **449,045 input records**, of which **362,608 have direct manual decisions**, including **7,156 marked suspicious**. The accuracy measures below use those direct manual decisions. Model fitting also used inferred and rule-derived v3 labels, and thresholds were selected against direct manual labels within the training portion of each fold. Five outer folds held out whole trajectories. Because the project lacks verified device positions, the metrics measure agreement with human review. See the saved project report `truth_v3_ensemble_experiment/SUMMARY.md` and the [v3 label provenance](model_comparisons/truth_v3_model_comparison.md).
+The main comparison uses the 23 newer, application-filtered v3 trajectories. The first dataset is excluded from this ensemble experiment. There are **449,045 input records**, of which **362,608 have direct manual decisions**, including **7,156 marked suspicious**. The accuracy measures below use those direct manual decisions. Model fitting also used inferred and rule-derived v3 labels, and thresholds were selected against direct manual labels within the training portion of each fold. Five outer folds held out whole trajectories. Because the project lacks verified device positions, the metrics measure agreement with human review. The updated [comparison summary](summaries/truth_v3_OPTIMAL_FEATURES_SUMMARY.md) documents the common five-fold experiment and [model guide](models/MODEL_GUIDE.md) describes all nine methods. The 36-feature selection was demonstrated for HGB, not established as optimal for every model. See also [v3 label provenance](model_comparisons/truth_v3_model_comparison.md).
 
 ## Assessment against the original plan
 
@@ -25,31 +25,29 @@ The [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#additional-experiments
 
 ## Agreement with direct manual v3 decisions
 
+The updated comparison uses common held-out trajectory folds. KNN, Random Forest and HGB use 36 record features; rare clustering uses 35 episode features and Isolation Forest uses eight. Rule baselines use their historical v3 decisions. Thresholds for the supervised models were chosen within training groups. Feature selection used this same trajectory population, so these results are not an independent test of model selection. [Comparison details](summaries/truth_v3_OPTIMAL_FEATURES_SUMMARY.md)
+
 | Method | Precision | Recall | F1 | False removals |
 |---|---:|---:|---:|---:|
 | ReachU baseline | 2.83% | 42.23% | 5.30% | 103,942 |
-| Truth v1 rules | 28.65% | 44.19% | **34.76%** | 7,876 |
-| KNN | 24.51% | 25.77% | 25.12% | 5,679 |
-| Isolation Forest | 2.41% | 49.78% | 4.59% | 144,331 |
-| Rare cluster | 1.61% | 28.47% | 3.05% | 124,251 |
-| Random Forest | 40.44% | 24.93% | 30.85% | 2,627 |
-| Histogram Gradient Boosting | 46.17% | 25.34% | 32.72% | 2,114 |
-| Either tree model | 40.48% | 27.00% | 32.39% | 2,841 |
-| Both tree models | 46.70% | 23.27% | 31.06% | 1,900 |
+| Truth v1 rules | 28.65% | 44.19% | 34.76% | 7,876 |
+| Rare cluster | 2.02% | 28.41% | 3.76% | 98,825 |
+| Isolation Forest | 2.38% | 49.96% | 4.55% | 146,353 |
+| KNN | 39.98% | 25.07% | 30.82% | 2,693 |
+| Random Forest | 80.39% | 26.24% | 39.57% | 458 |
+| Histogram Gradient Boosting | 83.25% | 26.68% | **40.41%** | 384 |
+| Either tree model flags | 77.80% | 26.75% | 39.81% | 546 |
+| Both tree models flag | **86.35%** | 26.17% | 40.17% | 296 |
 
-False removals are records flagged by a method that the manual reference marked for retention. The baseline uses the missing cell-update flag and non-`ims` APN rule on the already application-filtered input. One trajectory contained about **77%** of manually flagged records. Histogram Gradient Boosting found **6.79%** of them on that trajectory and **87.84%** on the others combined. A pooled score alone conceals this difference. Source: `truth_v3_ensemble_experiment/SUMMARY.md`.
+False removals are records flagged as suspicious that the manual reference marked for retention. HGB has the highest F1; requiring both tree models has the highest precision and fewer false removals, but slightly lower recall. Both miss most manually flagged records. The ReachU baseline uses the missing cell-update flag and non-`ims` APN rule on the application-filtered input.
 
-KNN had the highest ROC AUC among the four scored methods in the full v3 comparison (0.723). On the direct manual subset its ROC AUC was 0.624 and its F1 was 25.12% at the saved fold-specific thresholds. KNN came from the earlier v3 run that included the first dataset in its training and validation pool. Its results here are restricted to the same 23 newer trajectories and matched by trajectory and step. Its folds differ from the tree experiment's. [Earlier v3 run](summaries/truth_v3_COMAPRISON_SUMMARY.md)
-
-Isolation Forest found 49.78% of manually flagged records, but it also removed 144,331 manually accepted records. Its ROC AUC was 0.576 on the manual subset and 0.485 on the full v3 label set. Like KNN, its saved held-out predictions come from the earlier v3 run and are matched to the same 23 newer trajectories.
-
-Rare clustering detected 28.47% of manually flagged records, with 1.61% precision. It flagged 124,251 manually accepted records. The rarity rule yields a binary decision for each cluster, so the chart shows a single operating point without an ROC AUC. The decisions come from the earlier v3 run and are matched to the same 23 newer trajectories.
+The earlier 35-feature HGB experiment achieved 46.17% precision, 25.34% recall and 32.72% F1, with 2,114 false removals. The first-record feature allows predictions to differ within an episode; it is a plausible explanation for the improvement, not independently established causation. Earlier KNN and unsupervised figures used different training populations and folds; they should not be mixed with the updated results. [Earlier comparison](summaries/truth_v3_COMAPRISON_SUMMARY.md)
 
 ## ROC comparison
 
-![Truth v3 ROC comparison across nine trajectory filters](figures/truth_v3_all_models_roc.png)
+![Truth v3 ROC comparison with selected features](figures/truth_v3_optimal_features_roc.png)
 
-This comparison uses all 449,045 v3-labeled records, including inferred and rule-derived labels. The report's precision, recall and F1 table uses only the 362,608 direct manual decisions. The chart pools held-out predictions from two experiments with different fold assignments.
+The chart uses all 449,045 Truth v3 reference labels, including inferred and rule-derived labels. Curves pool held-out scores; markers represent fold-specific decisions or binary rules. The ROC AUCs shown here use all records, whereas the precision, recall and F1 table above uses only the 362,608 records with direct manual labels. Rare clustering and the binary rules have operating points, not continuous-score ROC curves. A [transparent PNG](figures/truth_v3_optimal_features_roc_transparent.png) is available for presentations.
 
 ## Latest feature and rule experiments
 
@@ -71,14 +69,15 @@ Coverage uses all 449,045 input records because it measures how many observed ti
 |---|---:|---:|
 | ReachU baseline | 92.11% | 93.70% |
 | Truth v1 rules | 97.29% | 97.81% |
-| KNN | 98.34% | 98.92% |
-| Isolation Forest | 55.78% | 51.01% |
-| Rare cluster | 64.16% | 63.50% |
-| Random Forest | 99.43% | 99.99% |
-| Histogram Gradient Boosting | 99.40% | 99.98% |
-| Truth v3 reference decisions | 98.45% | 98.84% |
+| Rare cluster | 71.78% | 71.79% |
+| Isolation Forest | 55.42% | 51.10% |
+| KNN | 98.90% | 99.35% |
+| Random Forest | 99.65% | 99.99% |
+| Histogram Gradient Boosting | 99.62% | 99.98% |
+| Either tree model flags | 99.58% | 99.98% |
+| Both tree models flag | 99.68% | 99.99% |
 
-There were **127,274 occupied 10-second windows** and **11,619 occupied 15-minute windows**. At the 15-minute resolution, Random Forest emptied **1** occupied window, Histogram Gradient Boosting **2**, and ReachU **732**. The KNN, Isolation Forest and rare clustering results were computed from the earlier v3 run's held-out predictions on the same input rows. The other model and baseline counts were calculated using the saved v3 ensemble decisions in `truth_v3_ensemble_experiment/model_run/oof_predictions.npz` and the original timestamps under that run's `dataset/sources`.
+There were **127,274 occupied 10-second windows** and **11,619 occupied 15-minute windows**. These are the updated held-out comparison results; full-fit predictions are in-sample and should not be substituted for them. [Comparison summary](summaries/truth_v3_OPTIMAL_FEATURES_SUMMARY.md)
 
 Conservative filtering and complete coverage of observed 15-minute windows have now been demonstrated in the separate rule experiment. The remaining question is whether these rules generalize to new traces, recover more manually confirmed jumps (particularly long suspicious blocks), and satisfy the actual production database and ordering requirements. A separate partner-reviewed set and an agreed error trade-off would make that decision testable.
 

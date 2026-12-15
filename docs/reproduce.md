@@ -74,3 +74,31 @@ python -m preprocessing.filter_v3 --input "/path/to/raw-v3" --output "/path/to/n
 ```
 
 This retains the exact case-sensitive application names EMM, ESM, S1-AP, S1-AP-VOICE, 5GMM, 5GSM, Nsmf and NG-AP. It is not automatically applied to the historical unfiltered V5 population.
+
+
+## Selected Truth v3 feature-set comparison
+
+See the [model guide](models/MODEL_GUIDE.md). The new 36-feature supervised comparison uses all 23 newer v3 trajectories and the saved v3 ensemble run for the source population and deterministic baselines. It keeps the clean unsupervised model definitions. Run with a fresh output directory outside the historical archive:
+
+```sh
+python -m model_comparisons.optimal_v3 --repo . --original-run "/path/to/truth_v3_ensemble_experiment" --output "/path/to/truth_v3_model_comparison_optimal_features"
+```
+
+If the prior 36-feature HGB reproduction exists, add `--hgb-run "/path/to/truth_v3_hist_gradient_boosting_36_features"` to reuse its exactly matched predictions; otherwise the module trains HGB. The other fitted methods are newly fitted with grouped folds. The run checkpoints each method; `--resume` resumes completed method training when a run has been interrupted before export. Use a fresh output directory for a complete independent rerun.
+
+Generate the ROC comparison after completion:
+
+```sh
+python -m model_comparisons.plot_optimal_v3_roc --root "/path/to/truth_v3_model_comparison_optimal_features" --original-run "/path/to/truth_v3_ensemble_experiment"
+```
+
+The new outputs are outside the repository by default in the local project setup, and the old archived comparisons remain unchanged.
+
+
+Apply the saved selected-feature models to a new already application-filtered trajectory (full-fit predictions, not held-out scores):
+
+```sh
+python -m model_comparisons.predict_optimal_v3 --root "/path/to/truth_v3_model_comparison_optimal_features" --input "/path/to/trajectory.csv" --output "/path/to/new-predictions"
+```
+
+The predictor creates an unused or timestamp-suffixed output directory and writes CSV partitions for all nine methods. It uses radius multiplier 1 and mixed-format UTC timestamp parsing for new input.
