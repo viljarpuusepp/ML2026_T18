@@ -7,7 +7,7 @@
 - Episode-based anomaly features; rare-cluster and Isolation Forest experiments; supervised KNN, Random Forest and Histogram Gradient Boosting comparisons, ensembles, robustness and HMM experiments.
 - Model evaluation: grouped validation, metrics and ROC/AUC, retained-record and time-coverage analysis, computation-time benchmarks and assessment against the ReachU rule.
 - Designed and developed the separate Trace inspection tool used for visual review, annotation and comparison.
-- Introduced configurable training/prediction pipelines, integrated the subsequent refactor, and maintained reproducibility and project documentation.
+- Refactored my code to the configurable training/prediction pipelines and maintained reproducibility documentation.
 - Project document contributor; 49 Git-authored commits at reviewed revision `159856d` (two author identities; count does not measure contribution size).
 
 [Detailed contribution and evidence](viljar.md)
@@ -23,6 +23,8 @@
 - Reorganized the repository and refactored shared pipeline code, including configuration and path handling
 - Audited code quality and fixed PEP 8 issues
 - Reran the V2-V5 workflows and compared archived, original-script, and refactored outputs
+
+- Introduced the initial logic for the configurable training/prediction pipelines, integrated the subsequent refactor, and maintained reproducibility and project documentation.
 
 ## Ibrahim
 
