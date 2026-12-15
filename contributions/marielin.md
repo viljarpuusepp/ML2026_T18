@@ -17,7 +17,7 @@ The V4 model comparison used both sets as evaluation references. The V5 ground-t
 
 I separated source code, input data, historical outputs, and replay outputs so someone taking over the project could locate the right entry points and reproduce a run without relying on the original machine’s directory layout. I consolidated repeated preparation, training, prediction, export, and verification code, while preserving version-specific data and model choices. I added shared path and configuration handling and made the comparison runner resumable from intermediate stages.
 
-I also audited formatting and duplication. Across three jscpd snapshots, the share of duplicated Python lines in the scanned files fell from **24.85% to 8.81% to 3.17%**. The latest broad Ruff audit reported **2,276 findings**, down from **3,983** in the initial snapshot and **2,359** in the preceding audit. The scans covered different file sets. The [refactor overview](docs/refactor-overview.md) gives the profiling evidence, explains the handoff problems in the original repository, and records the remaining configuration work.
+I also audited formatting and duplication. Across three jscpd snapshots, the share of duplicated Python lines in the scanned files fell from **24.85% to 8.81% to 3.17%**. The latest broad Ruff audit reported **2,276 findings**, down from **3,983** in the initial snapshot and **2,359** in the preceding audit. The scans covered different file sets. The [refactor overview](../docs/refactor-overview.md) gives the profiling evidence, explains the handoff problems in the original repository, and records the remaining configuration work.
 
 ## Replay validation
 
