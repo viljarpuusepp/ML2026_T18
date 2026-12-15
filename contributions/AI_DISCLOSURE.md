@@ -22,10 +22,11 @@ I used artificial intelligence (ChatGPT Sora-6.2) in this project in chat mode, 
 See [my contribution and supporting evidence](viljar.md). This disclosure was drafted with ChatGPT from the documented project work.
 
 
-## Ibrahim
+## Ibrahim Alibayov
 
-- **Tools and uses** [Which tools you used and for what.]
-- **What you kept and checked** [What you incorporated, changed, and verified.]
+**Tools and uses:** I used Anthropic's Claude (Claude Code in the desktop app) as an assistant for my part of the project: feature engineering and the rule-based baseline. It helped me write, run and debug Python code for the features, filters, evaluation and SQL checks, explore the data and results, and draft my README files, progress summaries and contribution text from my notes and results. I also used it for Git tasks, such as moving my branch work into the refactored repository.
+
+**What I kept and checked:** I set the goals for my part from Reach-U's requirements (a simple filter, ideally SQL, that works on late and unsorted data and keeps the 15-minute windows) and the instructor's advice to use context features. I chose which features and filters to keep, reviewed the results, and asked for corrections when numbers or explanations did not match. I reran the scripts and compared the outputs with the saved results, checked the SQL filters against the Python versions, and ran the repository tests before pushing. These checks measure agreement with the team's labels, not verified physical locations.
 
 
 ## Umid
