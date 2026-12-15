@@ -62,7 +62,7 @@ def load_inputs(root):
     return truth, scores, rows
 
 
-def plot_roc(truth, scores, rows, output):
+def plot_roc(truth, scores, rows, output, *, transparent=False):
     """Draw score-based curves and the original decisions for all methods."""
     fig, (ax, table) = plt.subplots(
         1, 2, figsize=(14, 7.8), gridspec_kw={"width_ratios": [1.25, 1]}
@@ -128,9 +128,13 @@ def plot_roc(truth, scores, rows, output):
     grid.auto_set_font_size(False)
     grid.set_fontsize(9.4)
     for (row, col), cell in grid.get_celld().items():
-        cell.set_edgecolor("white")
-        band_color = "#f0f5f5" if (row - 1) // 3 % 2 == 0 else "white"
-        cell.set_facecolor("#e1ebee" if row == 0 else band_color)
+        shaded = (row - 1) // 3 % 2 == 0
+        if transparent:
+            cell.set_edgecolor("none")
+            cell.set_facecolor((.35, .50, .55, .22 if row == 0 else .10 if shaded else 0))
+        else:
+            cell.set_edgecolor("white")
+            cell.set_facecolor("#e1ebee" if row == 0 else "#f0f5f5" if shaded else "white")
         if col == 0:
             cell.get_text().set_ha("left")
         if row == 0 or (col == 0 and (row - 1) % 3 == 0):
@@ -152,7 +156,8 @@ def plot_roc(truth, scores, rows, output):
         "The dashed diagonal shows equal TPR and FPR.",
         fontsize=9.5, color="#415464",
     )
-    fig.savefig(output, dpi=190, facecolor="white")
+    fig.savefig(output, dpi=190, transparent=transparent,
+                facecolor="none" if transparent else "white")
     plt.close(fig)
 
 
@@ -163,10 +168,14 @@ def main():
         help="Folder containing prepared, model_run, ensemble_run and results.",
     )
     parser.add_argument("--output", type=Path, help="PNG destination.")
+    parser.add_argument("--transparent", action="store_true", help="Use a transparent background.")
     args = parser.parse_args()
-    output = args.output or args.results_root / "truth_v5_all_models_roc.png"
+    output = args.output or args.results_root / (
+        "truth_v5_all_models_roc_transparent.png" if args.transparent
+        else "truth_v5_all_models_roc.png"
+    )
     truth, scores, rows = load_inputs(args.results_root)
-    plot_roc(truth, scores, rows, output)
+    plot_roc(truth, scores, rows, output, transparent=args.transparent)
     print(f"Saved {output}")
 
 

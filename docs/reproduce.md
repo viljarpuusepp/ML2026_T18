@@ -63,6 +63,8 @@ python -m model_comparisons.plot_truth_v3_all_models_roc --results-root "/path/t
 python -m model_comparisons.plot_truth_v5_all_models_roc --results-root "/path/to/truth_v5_model_comparison" --output "/path/to/truth_v5_roc.png"
 ```
 
+For a [transparent Truth v5 PNG](figures/truth_v5_all_models_roc_transparent.png), add `--transparent` and choose a different `--output` path.
+
 For V3, the results root must contain both the original `truth_v3_model_comparison` and `truth_v3_ensemble_experiment` directories; the separate V3 ensemble results are not included in the repository. For V5, extract the archived run's prepared/model prediction arrays where needed. The generators validate the historical population and are not intended for arbitrary new experiments.
 
 ## Application allowlist
