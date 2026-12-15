@@ -8,6 +8,7 @@ Start with the [repository README](../README.md) for setup and the [reproduction
 - [Replay validation and comparison outcomes](replay-validation.md)
 - [Labeling logic](labels/labeling_logic.md) and [Truth V1 reference](labels/GROUND_TRUTH_v1.md)
 - [Fitted model features](FEATURES.md) and [rare-cluster feature dictionary](models/RARE_CLUSTER_FEATURE_DICTIONARY.md)
+- [Feature experiments and simple filters](../models/feature_engineering_v3/README.md): which features matter, and two filters that keep every 15-minute window
 - [Configurable training and prediction](README_REFACTOR.md)
 - [HMM experiment](HMM_EXPERIMENT.md) and [saved results](HMM_RESULTS.md)
 

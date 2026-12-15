@@ -1,0 +1,19 @@
+|--- message_name=5GMM-SEC-MODE-CNTRL <= 0.50
+|   |--- message_name=NsmfPDUSession_RetrieveSMContext <= 0.50
+|   |   |--- message_name=5GMM-REG-MOBILITY <= 0.50
+|   |   |   |--- weights: [9978.00, 1.00] class: False
+|   |   |--- message_name=5GMM-REG-MOBILITY >  0.50
+|   |   |   |--- weights: [325.00, 1.00] class: False
+|   |--- message_name=NsmfPDUSession_RetrieveSMContext >  0.50
+|   |   |--- server=W-AMF2 <= 0.50
+|   |   |   |--- weights: [621.00, 3.00] class: False
+|   |   |--- server=W-AMF2 >  0.50
+|   |   |   |--- weights: [17.00, 1.00] class: False
+|--- message_name=5GMM-SEC-MODE-CNTRL >  0.50
+|   |--- server=W-AMF2 <= 0.50
+|   |   |--- cell_updated_flag=missing <= 0.50
+|   |   |   |--- weights: [144.00, 6.00] class: False
+|   |   |--- cell_updated_flag=missing >  0.50
+|   |   |   |--- weights: [7.00, 0.00] class: False
+|   |--- server=W-AMF2 >  0.50
+|   |   |--- weights: [4.00, 4.00] class: False

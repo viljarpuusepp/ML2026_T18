@@ -1,0 +1,11 @@
+{
+  "labels": "ground truth v1 (labeled_trajectory.csv, column suspicious)",
+  "train_rows": 11112,
+  "test_rows": 4763,
+  "test_starts_at_step": 11113,
+  "chosen_feature_set": "A: network attributes",
+  "max_depth": 2,
+  "threshold": 0.55,
+  "n_features": 67,
+  "random_state": 42
+}

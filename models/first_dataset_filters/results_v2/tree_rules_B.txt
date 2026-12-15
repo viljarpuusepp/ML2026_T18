@@ -1,0 +1,13 @@
+|--- dist_to_sec_median_m <= 17099.69
+|   |--- dist_to_sec_median_m <= 12914.18
+|   |   |--- spread_in_sec_m <= 147018.08
+|   |   |   |--- weights: [11084.00, 2.00] class: False
+|   |   |--- spread_in_sec_m >  147018.08
+|   |   |   |--- weights: [6.00, 1.00] class: False
+|   |--- dist_to_sec_median_m >  12914.18
+|   |   |--- weights: [5.00, 1.00] class: False
+|--- dist_to_sec_median_m >  17099.69
+|   |--- cell_share_in_sec <= 0.35
+|   |   |--- weights: [0.00, 8.00] class: True
+|   |--- cell_share_in_sec >  0.35
+|   |   |--- weights: [1.00, 4.00] class: True

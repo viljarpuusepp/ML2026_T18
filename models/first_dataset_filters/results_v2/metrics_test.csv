@@ -1,0 +1,8 @@
+method,rows_removed,pct_rows_removed,suspicious_removed,suspicious_total,normal_removed,precision,recall,f1,events_caught,events_total,pct_seconds_kept,pct_10s_windows_kept
+Baseline 0: remove nothing,0,0.0,0,55,0,0.0,0.0,0.0,0,11,100.0,100.0
+Baseline 1: existing filter (keep flag IS NULL AND apn<>'ims'),2927,61.5,39,55,2888,0.013,0.709,0.026,8,11,87.7,89.7
+Baseline 2: first model (tree trained on ground truth v1),87,1.8,2,55,85,0.023,0.036,0.028,2,11,94.7,94.3
+"Reference: rare clusters (unsupervised, uses future records)",260,5.5,53,55,207,0.204,0.964,0.337,9,11,91.6,92.3
+Model A: single row (attributes only),1,0.0,1,55,0,1.0,0.018,0.036,1,11,100.0,100.0
+Model B: no sorting (attributes + time-bucket),46,1.0,43,55,3,0.935,0.782,0.851,4,11,99.5,99.8
+Model C: sorted (attributes + previous records),36,0.8,36,55,0,1.0,0.655,0.791,5,11,100.0,100.0

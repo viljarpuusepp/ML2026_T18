@@ -18,9 +18,10 @@
 
 ## Ibrahim
 
-- Context features (branch context-features-v2)
-- Feature engineering (branch feature-engineering-v3)
-- Attribute filter model (branch attribute-filter-model)
+- Feature engineering and rule-based baseline
+- Attribute filter and context-feature filters exported to SQL (models/first_dataset_filters)
+- Feature test on the 23 devices and the circle-overlap rule (models/feature_engineering_v3)
+- Filters that keep the 15-minute windows, including an SQL filter for unsorted records, and feature importance (models/feature_engineering_v3)
 
 ## Umid
 

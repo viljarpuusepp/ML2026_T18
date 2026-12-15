@@ -1,5 +1,7 @@
 # Features used by the fitted models
 
+This page defines the features. For which of them matter, see the [feature experiments](../models/feature_engineering_v3/README.md).
+
 Each trajectory is processed independently in file order. An episode is a consecutive run with unchanged `eci_nci`, `network`, latitude and longitude. Episode location is its first coordinate, radius its maximum nonnegative `outer_radius`, and times are the first and last timestamps. `log` below means `log1p`: natural logarithm of one plus the value. All records in an episode share its features. The maximum radius is used as supplied; it is not multiplied for 4G.
 
 ## KNN, rare cluster and tree ensembles
