@@ -11,7 +11,9 @@
 | V2–V3 | [Filtered V3 comparison using the V2 reference](model_comparisons/truth_v2_model_comparison_v3_with_first.md) | [Summary](summaries/v1_v3_COMPARISON_SUMMARY.md) |
 | V3 | [Updated V3 reference](model_comparisons/truth_v3_model_comparison.md) | [Summary](summaries/truth_v3_COMAPRISON_SUMMARY.md) |
 | V4 | [Unsupervised comparison](model_comparisons/teammate_v4_unsupervised.md) | [Summary](summaries/v4_SUMMARY.md) |
+| V4 trained on pattern labels | [Script](../production/rerun_scripts/run_v4_pattern_comparison.py) | [Summary](summaries/v4_pattern_trained_COMPARISON_SUMMARY.md) |
 | V5 | [V5 label union and comparison](model_comparisons/truth_v5_model_comparison.md) | [Summary](summaries/truth_v5_COMPARISON_SUMMARY.md) |
+| All versions | Overview of labels and best results | [Overview](summaries/ALL_VERSIONS_OVERVIEW.md) |
 
 ## Run with the archived inputs
 
