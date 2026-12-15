@@ -51,7 +51,11 @@ The chart uses the same final Truth v3 labels as the table. Curves sweep pooled 
 
 ## Retained trajectories in Trace
 
-These screenshots show records retained for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The ReachU view is the same baseline screenshot used in the [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#retained-trajectories-in-trace). The arcs connect retained observations in file order; they are not verified travel paths. Trace’s point jitter is visual only, and the screenshots illustrate one day rather than the full held-out evaluation.
+These screenshots compare the original track with the retained-record views for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The ReachU view is the same baseline screenshot used in the [overall assessment](PROJECT_COMPLETION_ASSESSMENT.md#retained-trajectories-in-trace). The arcs connect observations in file order; they are not verified travel paths. Trace’s point jitter is visual only, and the screenshots illustrate one day rather than the full held-out evaluation.
+
+**Original track — before the displayed filters**
+
+![Original track for trajectory e_6621_SC_1_128 on 20 October 2026, shown in Trace](figures/e_6621_SC_1_128_hist_gradient_boosting_labeled_hist_gradient_boosting_retained_2026-10-20_original.png)
 
 **ReachU baseline**
 

@@ -48,7 +48,11 @@ This chart evaluates held-out results against the combined Truth v5 labels. Curv
 
 ## Retained trajectories in Trace
 
-These screenshots show records retained by ReachU and Truth v5 HGB for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The ReachU screenshot is also used in the [Truth v3 assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md#retained-trajectories-in-trace); this does not imply identical evaluation populations. The arcs connect retained observations in file order, not verified travel paths. Trace’s point jitter is visual only, and these examples do not replace the held-out metrics.
+These screenshots compare the original track with records retained by ReachU and Truth v5 HGB for trajectory `e_6621_SC_1_128` on **20 October 2026 (UTC)**. The original and ReachU screenshots also appear in the [Truth v3 assessment](PROJECT_COMPLETION_ASSESSMENT_TRUTH_V3.md#retained-trajectories-in-trace); this does not imply identical evaluation populations. The arcs connect observations in file order, not verified travel paths. Trace’s point jitter is visual only, and these examples do not replace the held-out metrics.
+
+### Original track — before the displayed filters
+
+![Original track for trajectory e_6621_SC_1_128 on 20 October 2026, shown in Trace](figures/e_6621_SC_1_128_hist_gradient_boosting_labeled_hist_gradient_boosting_retained_2026-10-20_original.png)
 
 ### ReachU baseline — shared by v3 and v5
 
