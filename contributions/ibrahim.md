@@ -34,4 +34,4 @@ I measured how much each of the nine feature groups in the team's models adds ([
 
 ## Repository and team
 
-During the final refactor I moved the archived experiment results to `artifacts/originals`, renamed the label folder to `data/labels` and updated the paths, with a check that no file content changed. I also moved my November filters from their branches into `models/first_dataset_filters` and updated their paths to the new layout. I also prepared the input for my part of the intermediate presentation.
+During the final refactor I moved the archived experiment results to `artifacts/originals`, renamed the label folder to `data/labels` and updated the paths, with a check that no file content changed. I also moved my November filters from their branches into `models/first_dataset_filters` and updated their paths to the new layout.
