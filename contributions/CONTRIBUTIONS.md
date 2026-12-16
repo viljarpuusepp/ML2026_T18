@@ -35,4 +35,7 @@
 
 ## Umid
 
-- v3 evaluation logic
+- ML pipeline and model evaluation
+- Re-evaluated the rare cluster, Isolation Forest, KNN, Truth v1 and ReachU methods on the v3 labels (23 devices), with device-grouped folds and thresholds chosen on training devices only; added a random forest
+- Event-level and per-device metrics, bootstrap confidence intervals, and the finding that device e_6621 holds about 65% of the suspicious labels (evaluation_v3/ on branch evaluation-v3)
+- Reusable fit/predict pipeline with a saved model and a smoke test (pipeline.py)

@@ -31,5 +31,6 @@ See [my contribution and supporting evidence](viljar.md). This disclosure was dr
 
 ## Umid
 
-- **Tools and uses** [Which tools you used and for what.]
-- **What you kept and checked** [What you incorporated, changed, and verified.]
+**Tools and uses:** I used Anthropic's Claude for my part of the project: the evaluation and the reusable pipeline. It ran the Python code that I wrote for the evaluation, the pipeline and the charts, and drafted the README file. AI assistance was used, including testing of the code and language editing.
+
+**What I kept and checked:** I took the role of ML pipeline and evaluation, decided what to build, and chose to work on a separate branch for review. I reviewed the results and questioned the approach, for example whether the pipeline duplicated Viljar's predict_new.py, and what exactly was tuned in the KNN (only the decision threshold). The scores measure agreement with the team's labels, not verified physical locations.
